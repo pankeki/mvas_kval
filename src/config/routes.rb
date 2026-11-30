@@ -31,4 +31,6 @@ Rails.application.routes.draw do
 
   get "weight_records", to: "weight_record#index", as: :weight_records
   get "weight_records/new", to: "weight_record#new", as: :new_weight_record
+
+  get "notifications", to: "notification#index", as: :notifications
 end

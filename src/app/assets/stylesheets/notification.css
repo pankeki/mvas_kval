@@ -1,0 +1,339 @@
+.notification-page {
+    max-width: 1400px;
+}
+
+.notification-page .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.notification-read-all {
+    background: var(--color-primary);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.notification-read-all:hover {
+    background: var(--color-primary-hover);
+}
+
+.notification-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.notification-stat-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 82px;
+}
+
+.notification-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.notification-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 280px;
+    min-height: 76px;
+    padding: 14px 18px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.notification-stat-card strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.notification-stat-number {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.total-number {
+    background: #F3EFF8;
+    color: #8873A2;
+}
+
+.unread-number {
+    background: #F8EDEF;
+    color: #A86C7B;
+}
+
+.notification-stat-card:first-child .notification-stat-number {
+    background: #F3EFF8;
+    color: #8873A2;
+}
+
+.notification-stat-card:last-child .notification-stat-number {
+    background: #F8EDEF;
+    color: #A86C7B;
+}
+
+.notification-stat-card strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.notification-section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 26px;
+}
+
+.notification-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.notification-toolbar h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.notification-toolbar p {
+    color: var(--color-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.notification-filter {
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: white;
+    color: var(--color-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notification-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid #EEEEEE;
+    border-radius: 12px;
+    background: #FAFAFA;
+    transition: 0.2s ease;
+}
+
+.notification-card.unread {
+    background: #FCF2F4;
+    border: 1px solid #E8C8D0;
+}
+
+.notification-card:not(.unread) {
+    background: #FAFAFA;
+    border: 1px solid #EEEEEE;
+}
+
+.notification-card:not(.unread) h3 {
+    color: #777176;
+}
+
+.notification-card:not(.unread) .notification-icon {
+    opacity: 0.65;
+}
+
+.notification-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.vaccination-icon {
+    background: #F8EDEF;
+    color: #A86C7B;
+}
+
+.medication-icon {
+    background: #F3EFF8;
+    color: #8873A2;
+}
+
+.vet-icon {
+    background: #FCEFEA;
+    color: #B47E6D;
+}
+
+.weight-icon {
+    background: #EEF3EF;
+    color: #718D78;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-title-row h3 {
+    font-size: 14px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.notification-content p {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.notification-meta {
+    color: var(--color-muted);
+    font-size: 11px;
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+    background: #B77D8B;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.notification-mark-read {
+    border: none;
+    background: transparent;
+    color: #A77985;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.notification-mark-read:hover {
+    text-decoration: underline;
+    color: #895765;
+}
+
+.notification-read-label {
+    color: #929292;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    .notification-page .dashboard-header,
+    .notification-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .notification-card {
+        flex-wrap: wrap;
+    }
+
+    .notification-mark-read,
+    .notification-read-label {
+        margin-left: 64px;
+    }
+}
+
+@media (max-width: 550px) {
+    .notification-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .notification-section {
+        padding: 16px;
+    }
+
+    .notification-card {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .notification-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .notification-mark-read,
+    .notification-read-label {
+        margin-left: 52px;
+    }
+}
+
+.notification-card.unread {
+    background: #FCF2F4 !important;
+    border: 1px solid #E8C8D0 !important;
+}
+
+.notification-card.unread h3 {
+    color: #302B2D;
+    font-weight: 700;
+}
+
+.notification-card.unread .notification-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #B77D8B;
+    border-radius: 50%;
+}
+
+.notification-card:not(.unread) {
+    background: #FAFAFA;
+    border: 1px solid #EEEEEE;
+}
+
+.notification-card:not(.unread) .notification-dot {
+    display: none;
+}
+
+.notification-card:not(.unread) h3 {
+    color: #898389;
+    font-weight: 400;
+}

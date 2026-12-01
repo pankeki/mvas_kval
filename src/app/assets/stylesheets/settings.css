@@ -1,0 +1,334 @@
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.page-header p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+.settings-section {
+    margin-bottom: 30px;
+}
+
+.settings-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.settings-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #F3E8EB;
+    color: #A77D89;
+    font-size: 21px;
+}
+
+.settings-section-heading h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    font-weight: 650;
+    color: var(--color-text);
+}
+
+.settings-section-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.settings-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(50, 35, 40, 0.025);
+}
+
+.settings-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.settings-avatar {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F0DFE4;
+    color: #956B78;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.settings-profile strong {
+    display: block;
+    font-size: 15px;
+}
+
+.settings-profile p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.settings-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-field-full {
+    grid-column: 1 / -1;
+}
+
+.settings-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #62585C;
+}
+
+.settings-field input {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #E9DFE2;
+    border-radius: 9px;
+    background: #FFFEFE;
+    color: var(--color-text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.settings-field input:focus {
+    border-color: #CDAAB4;
+    box-shadow: 0 0 0 3px rgba(205, 170, 180, 0.15);
+}
+
+.settings-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.settings-save-button,
+.settings-secondary-button,
+.settings-delete-button {
+    min-height: 39px;
+    padding: 0 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.settings-save-button {
+    border: 1px solid #CBAAB3;
+    background: #D9BFC5;
+    color: #49363C;
+}
+
+.settings-save-button:hover {
+    background: #CBAAB3;
+}
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 17px 0;
+}
+
+.settings-option + .settings-option {
+    border-top: 1px solid var(--color-border);
+}
+
+.settings-option:first-child {
+    padding-top: 0;
+}
+
+.settings-option:last-child {
+    padding-bottom: 0;
+}
+
+.settings-option strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.settings-option p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.settings-switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.settings-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.settings-slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: #E8E2E4;
+    border-radius: 30px;
+    transition: 0.25s;
+}
+
+.settings-slider::before {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.25s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.settings-switch input:checked + .settings-slider {
+    background: #CDAAB4;
+}
+
+.settings-switch input:checked + .settings-slider::before {
+    transform: translateX(20px);
+}
+
+.settings-select {
+    min-width: 190px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #E9DFE2;
+    border-radius: 9px;
+    background: #FFFEFE;
+    color: var(--color-text);
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.settings-select:focus {
+    border-color: #CDAAB4;
+}
+
+.settings-secondary-button {
+    background: white;
+    border: 1px solid #E6DADD;
+    color: #625158;
+    flex-shrink: 0;
+}
+
+.settings-secondary-button:hover {
+    background: #FAF5F6;
+    border-color: #D9BFC5;
+}
+
+.settings-danger-option strong {
+    color: #A65E69;
+}
+
+.settings-delete-button {
+    flex-shrink: 0;
+    background: #FBF1F2;
+    border: 1px solid #F0D8DC;
+    color: #A65E69;
+}
+
+.settings-delete-button:hover {
+    background: #F6E3E6;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 24px 18px;
+    }
+
+    .settings-card {
+        padding: 18px;
+    }
+
+    .settings-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-field-full {
+        grid-column: auto;
+    }
+
+    .settings-option {
+        align-items: flex-start;
+    }
+
+    .settings-select {
+        min-width: 140px;
+        max-width: 45%;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-option {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .settings-option .settings-switch,
+    .settings-option .settings-select,
+    .settings-option button {
+        align-self: flex-start;
+    }
+}

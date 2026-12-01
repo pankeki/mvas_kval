@@ -5,6 +5,7 @@
 @import "medication.css";
 @import "weight_record.css";
 @import "notification.css";
+@import "settings.css";
 
 /* Reusable components */
 @import "components/buttons.css";

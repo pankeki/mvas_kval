@@ -1,0 +1,197 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">♡</span>
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+
+      <%= link_to pets_path, class: "sidebar-link" do %>
+        <span>♡</span> Mājdzīvnieki
+      <% end %>
+
+      <%= link_to vaccinations_path, class: "sidebar-link" do %>
+        <span>✚</span> Vakcinācijas
+      <% end %>
+
+      <%= link_to vet_visits_path, class: "sidebar-link" do %>
+        <span>▣</span> Veterinārārsta apmeklējumi
+      <% end %>
+
+      <%= link_to medications_path, class: "sidebar-link" do %>
+        <span>♧</span> Medikamenti
+      <% end %>
+
+      <%= link_to weight_records_path, class: "sidebar-link" do %>
+        <span>⌁</span> Svara uzskaite
+      <% end %>
+
+      <%= link_to notifications_path, class: "sidebar-link" do %>
+        <span>♧</span> Paziņojumi
+      <% end %>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <%= link_to settings_path, class: "sidebar-link active" do %>
+        <span>⚙</span> Iestatījumi
+      <% end %>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">B</div>
+        <div>
+          <strong>Lietotājs</strong>
+          <small>Mājdzīvnieka īpašnieks</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1>Iestatījumi</h1>
+        <p>Pārvaldi sava profila un sistēmas iestatījumus.</p>
+      </div>
+    </div>
+
+    <section class="settings-section">
+      <div class="settings-section-heading">
+        <div class="settings-icon">♙</div>
+        <div>
+          <h2>Profila informācija</h2>
+          <p>Personīgā informācija par tavu kontu.</p>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-profile">
+          <div class="settings-avatar">B</div>
+          <div>
+            <strong>Barbara Graudiņa</strong>
+            <p>Mājdzīvnieka īpašnieks</p>
+          </div>
+        </div>
+
+        <div class="settings-fields">
+          <div class="settings-field">
+            <label>Vārds</label>
+            <input type="text" value="Barbara">
+          </div>
+
+          <div class="settings-field">
+            <label>Uzvārds</label>
+            <input type="text" value="Graudiņa">
+          </div>
+
+          <div class="settings-field settings-field-full">
+            <label>E-pasta adrese</label>
+            <input type="email" value="barbara@example.com">
+          </div>
+        </div>
+
+        <div class="settings-card-footer">
+          <button type="button" class="settings-save-button">
+            Saglabāt izmaiņas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-heading">
+        <div class="settings-icon">♧</div>
+        <div>
+          <h2>Paziņojumi</h2>
+          <p>Izvēlies, kādus paziņojumus vēlies saņemt.</p>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-option">
+          <div>
+            <strong>E-pasta paziņojumi</strong>
+            <p>Saņemt atgādinājumus un svarīgu informāciju e-pastā.</p>
+          </div>
+          <label class="settings-switch">
+            <input type="checkbox" checked>
+            <span class="settings-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-option">
+          <div>
+            <strong>Vakcinācijas atgādinājumi</strong>
+            <p>Saņemt paziņojumus par tuvojošos vakcināciju.</p>
+          </div>
+          <label class="settings-switch">
+            <input type="checkbox" checked>
+            <span class="settings-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-heading">
+        <div class="settings-icon">◷</div>
+        <div>
+          <h2>Atgādinājumi</h2>
+          <p>Pielāgo atgādinājumu saņemšanas laiku.</p>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-option">
+          <div>
+            <strong>Atgādināt par vakcināciju</strong>
+            <p>Cik dienas pirms vakcinācijas nosūtīt atgādinājumu?</p>
+          </div>
+
+          <select class="settings-select">
+            <option>1 dienu iepriekš</option>
+            <option selected>3 dienas iepriekš</option>
+            <option>5 dienas iepriekš</option>
+            <option>7 dienas iepriekš</option>
+            <option>14 dienas iepriekš</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-heading">
+        <div class="settings-icon">⚿</div>
+        <div>
+          <h2>Konta drošība</h2>
+          <p>Pārvaldi sava konta piekļuves informāciju.</p>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-option">
+          <div>
+            <strong>Paroles maiņa</strong>
+            <p>Atjaunini sava konta paroli.</p>
+          </div>
+          <button type="button" class="settings-secondary-button">
+            Mainīt paroli
+          </button>
+        </div>
+
+        <div class="settings-option settings-danger-option">
+          <div>
+            <strong>Dzēst kontu</strong>
+            <p>Neatgriezeniski dzēst savu kontu un ar to saistītos datus.</p>
+          </div>
+          <button type="button" class="settings-delete-button">
+            Dzēst kontu
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

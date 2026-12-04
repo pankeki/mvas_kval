@@ -35,4 +35,8 @@ Rails.application.routes.draw do
   get "notifications", to: "notification#index", as: :notifications
 
   get "settings", to: "settings#index", as: :settings
+
+#   Authentification
+  get "login", to: "authentication#login", as: :login
+  get "register", to: "authentication#register", as: :register
 end

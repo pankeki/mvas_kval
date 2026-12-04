@@ -1,0 +1,42 @@
+<div class="auth-page">
+  <div class="auth-brand">
+    <div class="auth-logo">♡</div>
+    <span>PetCare</span>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-heading">
+      <h1>Prieks tevi atkal redzēt!</h1>
+      <p>Pieslēdzies savam PetCare kontam.</p>
+    </div>
+
+    <%= form_with url: "#", method: :post, local: true do |form| %>
+      <div class="auth-field">
+        <%= form.label :email, "E-pasta adrese" %>
+        <%= form.email_field :email, placeholder: "Tavs e-pasts", required: true %>
+      </div>
+
+      <label class="auth-remember">
+        <input type="checkbox">
+        <span>Atcerēties mani</span>
+      </label>
+
+      <%= form.submit "Pieslēgties", class: "auth-submit" %>
+    <% end %>
+
+    <div class="auth-divider">
+      <span></span>
+      <p>Vai</p>
+      <span></span>
+    </div>
+
+    <div class="auth-footer">
+      Vēl nav konta?
+      <%= link_to "Reģistrēties", register_path %>
+    </div>
+  </div>
+
+  <p class="auth-bottom-text">
+    Rūpes par tavu mīluli vienuviet ♡
+  </p>
+</div>

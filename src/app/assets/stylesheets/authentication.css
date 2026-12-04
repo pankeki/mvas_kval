@@ -1,0 +1,236 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: #F7F1F2;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #302B2D;
+}
+
+.auth-logo {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #D9BFC5;
+    color: white;
+    font-size: 26px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px;
+    background: white;
+    border: 1px solid #F0E7E9;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(70, 45, 55, 0.05);
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+    margin: 0 0 9px;
+    font-size: 24px;
+    color: #302B2D;
+}
+
+.auth-heading p {
+    margin: 0;
+    color: #8A8185;
+    font-size: 14px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.auth-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #51474B;
+}
+
+.auth-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #E9DFE2;
+    border-radius: 9px;
+    background: #FFFEFE;
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-field input:focus {
+    border-color: #CBAAB3;
+    box-shadow: 0 0 0 3px rgba(203, 170, 179, 0.15);
+}
+
+.auth-password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth-password-label a,
+.auth-footer a {
+    color: #A77D89;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-password-label a:hover,
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 4px 0 22px;
+    color: #62585C;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.auth-remember input {
+    accent-color: #CBAAB3;
+    width: 15px;
+    height: 15px;
+}
+
+.auth-submit {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 9px;
+    background: #D9BFC5;
+    color: #49363C;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.auth-submit:hover {
+    background: #CBAAB3;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 25px 0;
+}
+
+.auth-divider span {
+    flex: 1;
+    height: 1px;
+    background: #F0E7E9;
+}
+
+.auth-divider p {
+    margin: 0;
+    color: #A49A9E;
+    font-size: 12px;
+}
+
+.auth-footer {
+    text-align: center;
+    color: #8A8185;
+    font-size: 13px;
+}
+
+.auth-bottom-text {
+    margin-top: 25px;
+    color: #A49A9E;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 27px 22px;
+    }
+
+    .auth-heading h1 {
+        font-size: 21px;
+    }
+}
+
+/* REGISTRATION PAGE */
+.auth-page:has(.auth-card .auth-field:nth-child(5)) {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.auth-page:has(.auth-card .auth-field:nth-child(5)) .auth-card {
+    max-width: 470px;
+    padding: 32px 38px;
+}
+
+.auth-page:has(.auth-card .auth-field:nth-child(5)) .auth-heading {
+    margin-bottom: 24px;
+}
+
+.auth-page:has(.auth-card .auth-field:nth-child(5)) .auth-field {
+    margin-bottom: 15px;
+}
+
+.auth-page:has(.auth-card .auth-field:nth-child(5)) .auth-divider {
+    margin: 20px 0;
+}
+
+/* FORGOT PASSWORD PAGE */
+.auth-back {
+    margin-bottom: 25px;
+}
+
+.auth-back a {
+    color: #A77D89;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-back a:hover {
+    text-decoration: underline;
+}
+
+.auth-reset-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 17px;
+    background: #F5EAED;
+    color: #A77D89;
+    font-size: 25px;
+}
+
+.auth-reset-footer {
+    margin-top: 25px;
+}

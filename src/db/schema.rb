@@ -17,11 +17,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_202524) do
   create_table "medication_courses", force: :cascade do |t|
     t.bigint "pet_id", null: false
     t.bigint "medication_id", null: false
-    t.string "dose"
-    t.string "frequency"
-    t.date "start_date"
+    t.string "dose", limit: 100, null: false
+    t.string "frequency", limit: 150, null: false
+    t.date "start_date", null: false
     t.date "end_date"
-    t.text "notes"
+    t.string "notes", limit: 150
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "vet_visit_id"
@@ -30,7 +30,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_202524) do
   end
 
   create_table "medications", force: :cascade do |t|
-    t.string "name", null: false
+    t.string "name", limit: 150, null: false
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -51,20 +51,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_202524) do
 
   create_table "pets", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.string "name", null: false
-    t.string "species", null: false
-    t.string "breed"
-    t.string "gender"
+    t.string "name", limit: 150, null: false
+    t.string "species", limit: 100, null: false
+    t.string "breed", limit: 100
+    t.string "gender", limit: 15
     t.date "birth_date"
-    t.string "microchip_number"
-    t.string "photo"
+    t.text "microchip_number"
+    t.string "photo", limit: 250
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_pets_on_user_id"
   end
 
   create_table "system_configurations", force: :cascade do |t|
-    t.string "name", null: false
+    t.string "name", limit: 100, null: false
     t.text "value"
     t.text "description"
     t.datetime "created_at", null: false
@@ -73,12 +73,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_202524) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "email", default: "", null: false
-    t.string "encrypted_password", default: "", null: false
+    t.string "email", limit: 254, default: "", null: false
+    t.string "encrypted_password", limit: 250, default: "", null: false
     t.datetime "remember_created_at"
-    t.string "first_name", null: false
-    t.string "last_name", null: false
-    t.string "role", default: "owner", null: false
+    t.string "first_name", limit: 100, null: false
+    t.string "last_name", limit: 100, null: false
+    t.string "role", limit: 25, default: "owner", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
@@ -92,15 +92,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_202524) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "clinic"
-    t.bigint "vet_visit_id"
+    t.string "clinic", limit: 150
+    t.bigint "vet_visit_id", null: false
     t.index ["pet_id"], name: "index_vaccinations_on_pet_id"
     t.index ["vaccine_id"], name: "index_vaccinations_on_vaccine_id"
   end
 
   create_table "vaccines", force: :cascade do |t|
-    t.string "name", null: false
-    t.text "description"
+    t.string "name", limit: 150, null: false
+    t.string "description", limit: 1000
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -108,10 +108,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_202524) do
   create_table "vet_visits", force: :cascade do |t|
     t.bigint "pet_id", null: false
     t.date "visit_date", null: false
-    t.string "veterinarian"
-    t.string "clinic"
-    t.text "diagnosis"
-    t.text "treatment"
+    t.string "veterinarian", limit: 150, null: false
+    t.string "clinic", limit: 150, null: false
+    t.string "diagnosis", limit: 150
+    t.string "treatment", limit: 150
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

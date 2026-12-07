@@ -62,60 +62,7 @@
           </div>
         </div>
 
-        <% if @pet.errors.any? %>
-          <div class="form-errors">
-            <strong>Neizdevās saglabāt mājdzīvnieku:</strong>
-            <ul>
-              <% @pet.errors.full_messages.each do |message| %>
-                <li><%= message %></li>
-              <% end %>
-            </ul>
-          </div>
-        <% end %>
-
-        <%= form_with model: @pet, url: pets_path do |f| %>
-          <div class="pet-form-grid">
-            <div class="form-field">
-              <%= f.label :name, "Vārds *" %>
-              <%= f.text_field :name, placeholder: "Piemēram, Minka" %>
-            </div>
-
-            <div class="form-field">
-              <%= f.label :species, "Suga *" %>
-              <%= f.select :species,
-                           [["Suns", "Suns"], ["Kaķis", "Kaķis"], ["Cits", "Cits"]],
-                           { prompt: "Izvēlies sugu" } %>
-            </div>
-
-            <div class="form-field">
-              <%= f.label :breed, "Šķirne" %>
-              <%= f.text_field :breed, placeholder: "Piemēram, Labradors" %>
-            </div>
-
-            <div class="form-field">
-              <%= f.label :birth_date, "Dzimšanas datums" %>
-              <%= f.date_field :birth_date %>
-            </div>
-
-            <div class="form-field">
-              <%= f.label :gender, "Dzimums" %>
-              <%= f.select :gender,
-                           [["Mātīte", "Mātīte"], ["Tēviņš", "Tēviņš"], ["Nav zināms", "Nav zināms"]],
-                           { prompt: "Izvēlies dzimumu" } %>
-            </div>
-
-            <div class="form-field">
-              <%= f.label :microchip_number, "Mikročipa numurs" %>
-              <%= f.text_field :microchip_number,
-                               placeholder: "Mikročipa numurs" %>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <%= link_to "Atcelt", pets_path, class: "cancel-button" %>
-            <%= f.submit "Saglabāt mājdzīvnieku", class: "primary-button" %>
-          </div>
-        <% end %>
+        <%= render "form" %>
       </div>
     </div>
   </main>

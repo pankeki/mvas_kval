@@ -182,6 +182,14 @@
     flex-shrink: 0;
 }
 
+.pet-list-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+}
+
 .pet-cat {
     background: #F8E9ED;
 }

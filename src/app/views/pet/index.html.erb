@@ -97,7 +97,11 @@
         <% @pets.each do |pet| %>
           <%= link_to pet_path(pet), class: "pet-card pet-list-card pet-card-link" do %>
             <div class="pet-avatar <%= pet.species == 'Kaķis' ? 'pet-cat' : 'pet-dog' %>">
-              <%= pet.species == "Kaķis" ? "🐱" : pet.species == "Suns" ? "🐶" : "🐾" %>
+              <% if pet.image.attached? %>
+                <%= image_tag pet.image, alt: pet.name, class: "pet-list-photo" %>
+              <% else %>
+                <%= pet.species == "Kaķis" ? "🐱" : pet.species == "Suns" ? "🐶" : "🐾" %>
+              <% end %>
             </div>
 
             <div class="pet-info">
@@ -115,7 +119,6 @@
         <% end %>
       <% else %>
         <div class="empty-state">
-          <div class="stat-icon pink">♡</div>
           <h3>Te vēl nav neviena mājdzīvnieka</h3>
           <p>Pievieno savu pirmo mīluli, lai sāktu veidot tā aprūpes vēsturi.</p>
           <%= link_to "Pievienot mājdzīvnieku", new_pet_path, class: "primary-button" %>

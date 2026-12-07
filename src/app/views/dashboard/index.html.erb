@@ -1,7 +1,6 @@
 <div class="app-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <span class="logo-icon">♡</span>
       <span>PetCare</span>
     </div>
 
@@ -101,25 +100,35 @@
       </div>
 
       <div class="pets-grid">
-        <article class="pet-card">
-          <div class="pet-avatar pet-cat">🐱</div>
-          <div class="pet-info">
-            <span class="pet-type">KAĶIS</span>
-            <h3>Minka</h3>
-            <p>3 gadi · Sieviešu</p>
-          </div>
-          <span class="pet-status">Vesels</span>
-        </article>
+        <% if @pets.any? %>
+          <% @pets.each do |pet| %>
+            <%= link_to pet_path(pet), class: "pet-card pet-card-link" do %>
+              <div class="pet-avatar <%= pet.species == 'Kaķis' ? 'pet-cat' : 'pet-dog' %>">
+                <% if pet.image.attached? %>
+                  <%= image_tag pet.image,
+                                alt: pet.name,
+                                class: "pet-list-photo" %>
+                <% else %>
+                  <%= pet.species == "Kaķis" ? "🐱" : pet.species == "Suns" ? "🐶" : "🐾" %>
+                <% end %>
+              </div>
 
-        <article class="pet-card">
-          <div class="pet-avatar pet-dog">🐶</div>
-          <div class="pet-info">
-            <span class="pet-type">SUNS</span>
-            <h3>Riko</h3>
-            <p>5 gadi · Vīriešu</p>
-          </div>
-          <span class="pet-status">Vesels</span>
-        </article>
+              <div class="pet-info">
+                <span class="pet-type"><%= pet.species.upcase %></span>
+                <h3><%= pet.name %></h3>
+                <p>
+                  <%= pet.breed.presence || "Šķirne nav norādīta" %>
+                  <% if pet.gender.present? %>
+                    · <%= pet.gender %>
+                  <% end %>
+                </p>
+              </div>
+              <span class="pet-status">Profils izveidots</span>
+            <% end %>
+          <% end %>
+        <% else %>
+          <p>Te vēl nav pievienots neviens mājdzīvnieks.</p>
+        <% end %>
       </div>
     </section>
 

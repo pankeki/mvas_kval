@@ -60,7 +60,7 @@ class PetController < ApplicationController
       :gender,
       :birth_date,
       :microchip_number,
-      :photo
+      :image
     )
   end
 end

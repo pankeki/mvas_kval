@@ -44,7 +44,19 @@
       <%= f.label :microchip_number, "Mikročipa numurs" %>
       <%= f.text_field :microchip_number, placeholder: "Mikročipa numurs" %>
     </div>
+
+    <div class="form-field">
+      <%= f.label :image, "Mājdzīvnieka fotoattēls" %>
+      <%= f.file_field :image, accept: "image/*" %>
+    </div>
   </div>
+
+  <% if @pet.image.attached? %>
+    <div class="form-field">
+      <p>Pašreizējais fotoattēls:</p>
+      <%= image_tag @pet.image, alt: "Mājdzīvnieka fotoattēls", width: 160 %>
+    </div>
+  <% end %>
 
   <div class="form-actions">
     <%= link_to "Atcelt", @pet.persisted? ? pet_path(@pet) : pets_path,

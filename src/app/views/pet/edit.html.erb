@@ -1,0 +1,65 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+      <%= link_to pets_path, class: "sidebar-link active" do %>
+        <span>♡</span> Mājdzīvnieki
+      <% end %>
+      <%= link_to vaccinations_path, class: "sidebar-link" do %>
+        <span>✚</span> Vakcinācijas
+      <% end %>
+      <%= link_to vet_visits_path, class: "sidebar-link" do %>
+        <span>▣</span> Veterinārārsta apmeklējumi
+      <% end %>
+      <%= link_to medications_path, class: "sidebar-link" do %>
+        <span>♧</span> Medikamenti
+      <% end %>
+      <%= link_to notifications_path, class: "sidebar-link" do %>
+        <span>♧</span> Paziņojumi
+      <% end %>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <%= link_to settings_path, class: "sidebar-link" do %>
+        <span>⚙</span> Iestatījumi
+      <% end %>
+      <div class="sidebar-profile">
+        <div class="profile-avatar"><%= current_user.first_name.first.upcase %></div>
+        <div>
+          <strong><%= current_user.first_name %></strong>
+          <small>Mājdzīvnieka īpašnieks</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">MĀJDZĪVNIEKU PĀRVALDĪBA</p>
+        <h1>Rediģēt <%= @pet.name %> </h1>
+        <p class="header-description">Atjaunini sava mīluļa informāciju.</p>
+      </div>
+    </header>
+
+    <div class="pet-form-container">
+      <div class="form-card">
+        <div class="form-card-heading">
+          <div class="form-heading-icon">♡</div>
+          <div>
+            <h2>Pamatinformācija</h2>
+            <p>Informācija par tavu mājdzīvnieku</p>
+          </div>
+        </div>
+
+        <%= render "form" %>
+      </div>
+    </div>
+  </main>
+</div>

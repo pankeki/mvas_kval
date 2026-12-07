@@ -1,7 +1,6 @@
 <div class="app-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <span class="logo-icon">♡</span>
       <span>PetCare</span>
     </div>
 
@@ -25,14 +24,17 @@
         <span>♧</span> Paziņojumi
       <% end %>
     </nav>
+
     <div class="sidebar-bottom">
       <%= link_to settings_path, class: "sidebar-link" do %>
         <span>⚙</span> Iestatījumi
       <% end %>
       <div class="sidebar-profile">
-        <div class="profile-avatar">B</div>
+        <div class="profile-avatar">
+          <%= current_user.first_name.first.upcase %>
+        </div>
         <div>
-          <strong>Lietotājs</strong>
+          <strong><%= current_user.first_name %></strong>
           <small>Mājdzīvnieka īpašnieks</small>
         </div>
       </div>
@@ -43,7 +45,7 @@
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">MĀJDZĪVNIEKU PĀRVALDĪBA</p>
-        <h1>Pievienot mājdzīvnieku <span>♡</span></h1>
+        <h1>Pievienot mājdzīvnieku</h1>
         <p class="header-description">
           Pievieno informāciju par savu mīluli.
         </p>
@@ -60,71 +62,60 @@
           </div>
         </div>
 
-        <div class="pet-photo-upload">
-          <div class="photo-placeholder">🐾</div>
-          <div>
-            <strong>Mājdzīvnieka attēls</strong>
-            <p>Izvēlies sava mīluļa fotoattēlu</p>
-            <label class="upload-button">
-              Pievienot attēlu
-              <input type="file" accept="image/*">
-            </label>
+        <% if @pet.errors.any? %>
+          <div class="form-errors">
+            <strong>Neizdevās saglabāt mājdzīvnieku:</strong>
+            <ul>
+              <% @pet.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
           </div>
-        </div>
+        <% end %>
 
-        <div class="pet-form-grid">
-          <div class="form-field">
-            <label for="pet_name">Vārds *</label>
-            <input type="text" id="pet_name" placeholder="Piemēram, Minka">
+        <%= form_with model: @pet, url: pets_path do |f| %>
+          <div class="pet-form-grid">
+            <div class="form-field">
+              <%= f.label :name, "Vārds *" %>
+              <%= f.text_field :name, placeholder: "Piemēram, Minka" %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :species, "Suga *" %>
+              <%= f.select :species,
+                           [["Suns", "Suns"], ["Kaķis", "Kaķis"], ["Cits", "Cits"]],
+                           { prompt: "Izvēlies sugu" } %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :breed, "Šķirne" %>
+              <%= f.text_field :breed, placeholder: "Piemēram, Labradors" %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :birth_date, "Dzimšanas datums" %>
+              <%= f.date_field :birth_date %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :gender, "Dzimums" %>
+              <%= f.select :gender,
+                           [["Mātīte", "Mātīte"], ["Tēviņš", "Tēviņš"], ["Nav zināms", "Nav zināms"]],
+                           { prompt: "Izvēlies dzimumu" } %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :microchip_number, "Mikročipa numurs" %>
+              <%= f.text_field :microchip_number,
+                               placeholder: "Mikročipa numurs" %>
+            </div>
           </div>
 
-          <div class="form-field">
-            <label for="pet_species">Suga *</label>
-            <select id="pet_species">
-              <option value="">Izvēlies sugu</option>
-              <option>Suns</option>
-              <option>Kaķis</option>
-              <option>Cits</option>
-            </select>
+          <div class="form-actions">
+            <%= link_to "Atcelt", pets_path, class: "cancel-button" %>
+            <%= f.submit "Saglabāt mājdzīvnieku", class: "primary-button" %>
           </div>
-
-          <div class="form-field">
-            <label for="pet_breed">Šķirne</label>
-            <input type="text" id="pet_breed" placeholder="Piemēram, Labradors">
-          </div>
-
-          <div class="form-field">
-            <label for="pet_birth_date">Dzimšanas datums</label>
-            <input type="date" id="pet_birth_date">
-          </div>
-
-          <div class="form-field">
-            <label for="pet_gender">Dzimums</label>
-            <select id="pet_gender">
-              <option value="">Izvēlies dzimumu</option>
-              <option>Mātīte</option>
-              <option>Tēviņš</option>
-              <option>Nav zināms</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="pet_weight">Svars (kg)</label>
-            <input type="number" id="pet_weight" min="0" step="0.01" placeholder="Piemēram, 4.5">
-          </div>
-        </div>
-
-        <div class="form-field description-field">
-          <label for="pet_description">Papildu informācija</label>
-          <textarea id="pet_description" rows="4" placeholder="Uzraksti kaut ko par savu mājdzīvnieku..."></textarea>
-        </div>
-
-        <div class="form-actions">
-          <%= link_to "Atcelt", pets_path, class: "cancel-button" %>
-          <button type="button" class="primary-button">
-            Saglabāt mājdzīvnieku
-          </button>
-        </div>
+        <% end %>
       </div>
     </div>
   </main>

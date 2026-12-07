@@ -1,5 +1,6 @@
 class PetController < ApplicationController
   before_action :authenticate_user!
+  before_action :set_pet, only: [:show, :edit, :update, :destroy]
 
   def index
     @pets = current_user.pets.order(:name)
@@ -24,10 +25,32 @@ class PetController < ApplicationController
   end
 
   def show
-    @pet = current_user.pets.find(params[:id])
+  end
+
+  def edit
+  end
+
+  def update
+    if @pet.update(pet_params)
+      redirect_to pet_path(@pet), notice: "Mājdzīvnieka informācija veiksmīgi atjaunināta!"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    if @pet.destroy
+      redirect_to pets_path, notice: "Mājdzīvnieks veiksmīgi dzēsts!"
+    else
+      redirect_to pet_path(@pet), alert: "Mājdzīvnieku nevar izdzēst."
+    end
   end
 
   private
+
+  def set_pet
+    @pet = current_user.pets.find(params[:id])
+  end
 
   def pet_params
     params.require(:pet).permit(

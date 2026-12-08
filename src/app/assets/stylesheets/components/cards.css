@@ -170,6 +170,14 @@
     font-size: 28px;
 }
 
+.vaccination-pet-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+}
+
 .vaccination-info {
     flex: 1;
 }

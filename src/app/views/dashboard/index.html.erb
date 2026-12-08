@@ -8,18 +8,23 @@
       <%= link_to root_path, class: "sidebar-link active" do %>
         <span>⌂</span> Sākums
       <% end %>
+
       <%= link_to pets_path, class: "sidebar-link" do %>
         <span>♡</span> Mājdzīvnieki
       <% end %>
+
       <%= link_to vaccinations_path, class: "sidebar-link" do %>
         <span>✚</span> Vakcinācijas
       <% end %>
+
       <%= link_to vet_visits_path, class: "sidebar-link" do %>
         <span>▣</span> Veterinārārsta apmeklējumi
       <% end %>
+
       <%= link_to medications_path, class: "sidebar-link" do %>
         <span>♧</span> Medikamenti
       <% end %>
+
       <%= link_to notifications_path, class: "sidebar-link" do %>
         <span>♧</span> Paziņojumi
       <% end %>
@@ -29,10 +34,13 @@
       <%= link_to settings_path, class: "sidebar-link" do %>
         <span>⚙</span> Iestatījumi
       <% end %>
+
       <div class="sidebar-profile">
-        <div class="profile-avatar">B</div>
+        <div class="profile-avatar">
+          <%= current_user.first_name.first.upcase %>
+        </div>
         <div>
-          <strong>Lietotājs</strong>
+          <strong><%= current_user.first_name %></strong>
           <small>Mājdzīvnieka īpašnieks</small>
         </div>
       </div>
@@ -43,13 +51,17 @@
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">TAVA MĀJDZĪVNIEKU APRŪPE</p>
-        <h1>Sveicināti, Barbara! <span>♡</span></h1>
+        <h1>
+          Sveicināti, <%= current_user.first_name %>!
+        </h1>
         <p class="header-description">
           Šeit vari pārskatīt visu svarīgāko par saviem mīluļiem.
         </p>
       </div>
 
-      <button class="notification-button">♧</button>
+      <%= link_to notifications_path, class: "notification-button" do %>
+        ♧
+      <% end %>
     </header>
 
     <section class="stats-grid">
@@ -57,7 +69,7 @@
         <div class="stat-icon pink">♡</div>
         <div>
           <p>Mājdzīvnieki</p>
-          <h2>2</h2>
+          <h2><%= @pets.count %></h2>
           <small>Reģistrēti profili</small>
         </div>
       </div>
@@ -66,7 +78,7 @@
         <div class="stat-icon peach">✚</div>
         <div>
           <p>Vakcinācijas</p>
-          <h2>1</h2>
+          <h2><%= @upcoming_vaccination_count %></h2>
           <small>Gaidāmās vakcinācijas</small>
         </div>
       </div>
@@ -75,7 +87,7 @@
         <div class="stat-icon lavender">▣</div>
         <div>
           <p>Apmeklējumi</p>
-          <h2>3</h2>
+          <h2><%= @total_vet_visits %></h2>
           <small>Reģistrētie apmeklējumi</small>
         </div>
       </div>
@@ -83,9 +95,9 @@
       <div class="stat-card">
         <div class="stat-icon green">♡</div>
         <div>
-          <p>Atgādinājumi</p>
-          <h2>2</h2>
-          <small>Aktīvie atgādinājumi</small>
+          <p>Tuvākie notikumi</p>
+          <h2><%= @upcoming_event_count %></h2>
+          <small>Gaidāmie aprūpes uzdevumi</small>
         </div>
       </div>
     </section>
@@ -96,7 +108,10 @@
           <h2>Mani mājdzīvnieki</h2>
           <p>Informācija par taviem mīluļiem</p>
         </div>
-        <%= link_to "+ Pievienot", "#", class: "primary-button" %>
+
+        <%= link_to "+ Pievienot",
+                    new_pet_path,
+                    class: "primary-button" %>
       </div>
 
       <div class="pets-grid">
@@ -123,6 +138,7 @@
                   <% end %>
                 </p>
               </div>
+
               <span class="pet-status">Profils izveidots</span>
             <% end %>
           <% end %>
@@ -138,27 +154,40 @@
           <h2>Tuvākie notikumi</h2>
           <p>Neaizmirsti par svarīgajiem aprūpes uzdevumiem</p>
         </div>
-        <%= link_to "Skatīt visus", "#", class: "text-link" %>
+
+        <%= link_to "Skatīt vakcinācijas",
+                    vaccinations_path,
+                    class: "text-link" %>
       </div>
 
       <div class="events-card">
-        <div class="event-item">
-          <div class="event-icon">✚</div>
-          <div class="event-details">
-            <strong>Minkas vakcinācija</strong>
-            <small>Plānotā vakcinācija</small>
-          </div>
-          <span class="event-date">25. novembris</span>
-        </div>
+        <% if @upcoming_events.any? %>
+          <% @upcoming_events.each do |event| %>
+            <div class="event-item">
+              <div class="event-icon">
+                <%= event[:icon] %>
+              </div>
 
-        <div class="event-item">
-          <div class="event-icon">▣</div>
-          <div class="event-details">
-            <strong>Riko veterinārārsta apmeklējums</strong>
-            <small>Regulārā veselības pārbaude</small>
+              <div class="event-details">
+                <strong><%= event[:title] %></strong>
+                <small><%= event[:description] %></small>
+              </div>
+
+              <span class="event-date">
+                <%= event[:date].strftime("%d.%m.%Y") %>
+              </span>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="event-item">
+            <div class="event-details">
+              <strong>Nav tuvāko notikumu</strong>
+              <small>
+                Pašlaik nav ieplānotu vakcināciju vai veterinārārsta apmeklējumu.
+              </small>
+            </div>
           </div>
-          <span class="event-date">2. decembris</span>
-        </div>
+        <% end %>
       </div>
     </section>
   </main>

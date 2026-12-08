@@ -25,6 +25,7 @@ Rails.application.routes.draw do
 
   get "vaccinations", to: "vaccination#index", as: :vaccinations
   get "vaccinations/new", to: "vaccination#new", as: :new_vaccination
+  post "vaccinations", to: "vaccination#create"
 
   get "vet_visits", to: "vet_visit#index", as: :vet_visits
   get "vet_visits/new", to: "vet_visit#new", as: :new_vet_visit

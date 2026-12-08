@@ -1,7 +1,6 @@
 <div class="app-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <span class="logo-icon">♡</span>
       <span>PetCare</span>
     </div>
 
@@ -59,7 +58,7 @@
         <div class="stat-icon pink">▣</div>
         <div>
           <p>Kopā apmeklējumi</p>
-          <h2>3</h2>
+          <h2><%= @total_visits %></h2>
           <small>Reģistrētie apmeklējumi</small>
         </div>
       </div>
@@ -68,8 +67,13 @@
         <div class="stat-icon green">♡</div>
         <div>
           <p>Pēdējais apmeklējums</p>
-          <h2>12.10.</h2>
-          <small>2026. gada 12. oktobris</small>
+          <% if @last_visit %>
+            <h2><%= @last_visit.visit_date.strftime("%d.%m.") %></h2>
+            <small><%= l(@last_visit.visit_date, format: "%Y. gada %-d. %B") %></small>
+          <% else %>
+            <h2>—</h2>
+            <small>Nav iepriekšēju apmeklējumu</small>
+          <% end %>
         </div>
       </div>
 
@@ -77,8 +81,13 @@
         <div class="stat-icon peach">⌁</div>
         <div>
           <p>Tuvākais apmeklējums</p>
-          <h2>05.12.</h2>
-          <small>2026. gada 5. decembris</small>
+          <% if @next_visit %>
+            <h2><%= @next_visit.visit_date.strftime("%d.%m.") %></h2>
+            <small><%= l(@next_visit.visit_date, format: "%Y. gada %-d. %B") %></small>
+          <% else %>
+            <h2>—</h2>
+            <small>Nav plānotu apmeklējumu</small>
+          <% end %>
         </div>
       </div>
     </section>
@@ -92,54 +101,63 @@
       </div>
 
       <div class="vet-visit-list">
+        <% if @vet_visits.any? %>
+          <% @vet_visits.each do |visit| %>
+            <div class="vet-visit-card">
+              <div class="vet-visit-icon">
+                <%= visit.pet.species == "Kaķis" ? "🐱" : visit.pet.species == "Suns" ? "🐶" : "🐾" %>
+              </div>
 
-        <div class="vet-visit-card">
-          <div class="vet-visit-icon">🐱</div>
+              <div class="vet-visit-info">
+          <span class="pet-type">
+            <%= visit.pet.name.upcase %> · <%= visit.pet.species.upcase %>
+          </span>
 
-          <div class="vet-visit-info">
-            <span class="pet-type">MINKA · KAĶIS</span>
-            <h3>Profilaktiskā pārbaude</h3>
-            <p>Datums: 2026. gada 12. oktobris</p>
-            <p>Veterinārārsts: Dr. Kalniņa</p>
-            <p>Klīnika: Dzīvnieku veselības centrs</p>
-            <p>Diagnoze: Veselības stāvoklis normāls</p>
-            <p>Ārstēšana: Nav nepieciešama</p>
+                <h3><%= visit.diagnosis.presence || "Veterinārārsta apmeklējums" %></h3>
+
+                <p>Datums: <%= l(visit.visit_date, format: "%Y. gada %-d. %B") %></p>
+
+                <% if visit.veterinarian.present? %>
+                  <p>Veterinārārsts: <%= visit.veterinarian %></p>
+                <% end %>
+
+                <% if visit.clinic.present? %>
+                  <p>Klīnika: <%= visit.clinic %></p>
+                <% end %>
+
+                <% if visit.diagnosis.present? %>
+                  <p>Diagnoze: <%= visit.diagnosis %></p>
+                <% end %>
+
+                <% if visit.treatment.present? %>
+                  <p>Ārstēšana: <%= visit.treatment %></p>
+                <% end %>
+
+                <% if visit.notes.present? %>
+                  <p>Piezīmes: <%= visit.notes %></p>
+                <% end %>
+              </div>
+
+              <%= link_to "Rediģēt",
+                          edit_vet_visit_path(visit),
+                          class: "vet-visit-edit-link" %>
+              <% if visit.visit_date < Date.current %>
+                <span class="vet-visit-status completed">Apmeklēts</span>
+              <% elsif visit.visit_date == Date.current %>
+                <span class="vet-visit-status planned">Šodien</span>
+              <% else %>
+                <span class="vet-visit-status planned">Plānots</span>
+              <% end %>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="vet-visit-card">
+            <div class="vet-visit-info">
+              <h3>Nav reģistrētu apmeklējumu</h3>
+              <p>Šeit parādīsies tavi mājdzīvnieku veterinārārsta apmeklējumi.</p>
+            </div>
           </div>
-
-          <span class="vet-visit-status completed">Apmeklēts</span>
-        </div>
-
-        <div class="vet-visit-card">
-          <div class="vet-visit-icon">🐶</div>
-
-          <div class="vet-visit-info">
-            <span class="pet-type">RIKO · SUNS</span>
-            <h3>Veterinārā pārbaude</h3>
-            <p>Datums: 2026. gada 4. septembris</p>
-            <p>Veterinārārsts: Dr. Bērziņš</p>
-            <p>Klīnika: PetCity veterinārā klīnika</p>
-            <p>Diagnoze: Neliels ādas kairinājums</p>
-            <p>Ārstēšana: Ieteikta ādas kopšana</p>
-          </div>
-
-          <span class="vet-visit-status completed">Apmeklēts</span>
-        </div>
-
-        <div class="vet-visit-card">
-          <div class="vet-visit-icon">🐱</div>
-
-          <div class="vet-visit-info">
-            <span class="pet-type">MINKA · KAĶIS</span>
-            <h3>Regulārā veselības pārbaude</h3>
-            <p>Datums: 2026. gada 5. decembris</p>
-            <p>Klīnika: Dzīvnieku veselības centrs</p>
-            <p>Diagnoze: Vēl nav noteikta</p>
-            <p>Ārstēšana: Vēl nav noteikta</p>
-          </div>
-
-          <span class="vet-visit-status planned">Plānots</span>
-        </div>
-
+        <% end %>
       </div>
     </section>
   </main>

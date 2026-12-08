@@ -1,0 +1,110 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+      <%= link_to pets_path, class: "sidebar-link" do %>
+        <span>♡</span> Mājdzīvnieki
+      <% end %>
+      <%= link_to vaccinations_path, class: "sidebar-link" do %>
+        <span>✚</span> Vakcinācijas
+      <% end %>
+      <%= link_to vet_visits_path, class: "sidebar-link active" do %>
+        <span>▣</span> Veterinārārsta apmeklējumi
+      <% end %>
+      <%= link_to medications_path, class: "sidebar-link" do %>
+        <span>♧</span> Medikamenti
+      <% end %>
+      <%= link_to notifications_path, class: "sidebar-link" do %>
+        <span>♧</span> Paziņojumi
+      <% end %>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <%= link_to settings_path, class: "sidebar-link" do %>
+        <span>⚙</span> Iestatījumi
+      <% end %>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">VESELĪBAS APRŪPE</p>
+        <h1>Rediģēt apmeklējumu</h1>
+        <p class="header-description">
+          Maini veterinārārsta apmeklējuma informāciju.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="pet-form-container">
+        <div class="form-card">
+          <div class="form-card-heading">
+            <div class="form-heading-icon">▣</div>
+            <div>
+              <h2>Apmeklējuma informācija</h2>
+              <p>Atjaunini sava mājdzīvnieka vizītes datus.</p>
+            </div>
+          </div>
+
+          <%= form_with model: @vet_visit,
+                        url: "/vet_visits/#{@vet_visit.id}",
+                        method: :patch do |form| %>
+
+            <% if @vet_visit.errors.any? %>
+              <div class="form-errors">
+                <% @vet_visit.errors.full_messages.each do |message| %>
+                  <p><%= message %></p>
+                <% end %>
+              </div>
+            <% end %>
+
+            <div class="pet-form-grid">
+              <div class="form-field">
+                <%= form.label :visit_date, "Apmeklējuma datums" %>
+                <%= form.date_field :visit_date %>
+              </div>
+
+              <div class="form-field">
+                <%= form.label :veterinarian, "Veterinārārsts" %>
+                <%= form.text_field :veterinarian %>
+              </div>
+
+              <div class="form-field full-width">
+                <%= form.label :clinic, "Klīnika" %>
+                <%= form.text_field :clinic %>
+              </div>
+
+              <div class="form-field full-width">
+                <%= form.label :diagnosis, "Diagnoze" %>
+                <%= form.text_area :diagnosis %>
+              </div>
+
+              <div class="form-field full-width">
+                <%= form.label :treatment, "Ārstēšana" %>
+                <%= form.text_area :treatment %>
+              </div>
+
+              <div class="form-field full-width">
+                <%= form.label :notes, "Piezīmes" %>
+                <%= form.text_area :notes %>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <%= link_to "Atcelt", vet_visits_path, class: "cancel-button" %>
+              <%= form.submit "Saglabāt izmaiņas", class: "primary-button" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

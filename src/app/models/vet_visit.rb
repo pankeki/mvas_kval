@@ -4,4 +4,16 @@ class VetVisit < ApplicationRecord
   has_many :vaccinations, dependent: :destroy
 
   validates :visit_date, presence: true
+
+  validates :veterinarian,
+            presence: true,
+            length: { maximum: 150 }
+
+  validates :clinic,
+            presence: true,
+            length: { maximum: 150 }
+
+  validates :diagnosis, length: { maximum: 150 }
+  validates :treatment, length: { maximum: 150 }
+  validates :notes, length: { maximum: 1000 }
 end

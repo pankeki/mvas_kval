@@ -13,19 +13,20 @@
   <div class="pet-form-grid">
     <div class="form-field">
       <%= f.label :name, "Vārds *" %>
-      <%= f.text_field :name, placeholder: "Piemēram, Minka" %>
+      <%= f.text_field :name, placeholder: "Piemēram, Minka", maxlength: 100, required: true %>
     </div>
 
     <div class="form-field">
       <%= f.label :species, "Suga *" %>
       <%= f.select :species,
                    [["Suns", "Suns"], ["Kaķis", "Kaķis"], ["Cits", "Cits"]],
-                   { prompt: "Izvēlies sugu" } %>
+                   { prompt: "Izvēlies sugu" },
+                   { required: true } %>
     </div>
 
     <div class="form-field">
       <%= f.label :breed, "Šķirne" %>
-      <%= f.text_field :breed, placeholder: "Piemēram, Labradors" %>
+      <%= f.text_field :breed, placeholder: "Piemēram, Labradors", maxlength: 100 %>
     </div>
 
     <div class="form-field">
@@ -34,10 +35,11 @@
     </div>
 
     <div class="form-field">
-      <%= f.label :gender, "Dzimums" %>
+      <%= f.label :gender, "Dzimums *" %>
       <%= f.select :gender,
-                   [["Mātīte", "Mātīte"], ["Tēviņš", "Tēviņš"], ["Nav zināms", "Nav zināms"]],
-                   { prompt: "Izvēlies dzimumu" } %>
+                   [["Mātīte", "mātīte"], ["Tēviņš", "tēviņš"], ["Nav norādīts", "nav norādīts"]],
+                   { prompt: "Izvēlies dzimumu" },
+                   { required: true } %>
     </div>
 
     <div class="form-field">

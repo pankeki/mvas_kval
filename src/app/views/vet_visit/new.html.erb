@@ -1,7 +1,6 @@
 <div class="app-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <span class="logo-icon">♡</span>
       <span>PetCare</span>
     </div>
 
@@ -64,55 +63,78 @@
           <span>▣</span>
         </div>
 
-        <form>
+        <%= form_with model: @vet_visit, url: vet_visits_path do |form| %>
+
+          <% if @vet_visit.errors.any? %>
+            <div class="form-errors">
+              <strong>Lūdzu, pārbaudi ievadītos datus:</strong>
+              <ul>
+                <% @vet_visit.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
           <div class="pet-form-grid">
             <div class="form-field">
-              <label for="pet">Mājdzīvnieks *</label>
-              <select id="pet" required>
-                <option value="">Izvēlies mājdzīvnieku</option>
-                <option value="1">Minka (kaķis)</option>
-                <option value="2">Riko (suns)</option>
-              </select>
+              <%= form.label :pet_id, "Mājdzīvnieks *" %>
+              <%= form.collection_select :pet_id, @pets, :id, :name,
+                                         { prompt: "Izvēlies mājdzīvnieku" },
+                                         { required: true } %>
             </div>
 
             <div class="form-field">
-              <label for="visit_date">Apmeklējuma datums *</label>
-              <input type="date" id="visit_date" required>
+              <%= form.label :visit_date, "Apmeklējuma datums *" %>
+              <%= form.date_field :visit_date, required: true %>
             </div>
 
             <div class="form-field">
-              <label for="veterinarian">Veterinārārsts *</label>
-              <input type="text" id="veterinarian" placeholder="Vārds, uzvārds" required>
+              <%= form.label :veterinarian, "Veterinārārsts *" %>
+              <%= form.text_field :veterinarian,
+                                  placeholder: "Vārds, uzvārds",
+                                  maxlength: 150,
+                                  required: true %>
             </div>
 
             <div class="form-field">
-              <label for="clinic">Veterinārā klīnika *</label>
-              <input type="text" id="clinic" placeholder="Klīnikas nosaukums" required>
+              <%= form.label :clinic, "Veterinārā klīnika *" %>
+              <%= form.text_field :clinic,
+                                  placeholder: "Klīnikas nosaukums",
+                                  maxlength: 150,
+                                  required: true %>
             </div>
 
             <div class="form-field full-width">
-              <label for="diagnosis">Diagnoze</label>
-              <textarea id="diagnosis" rows="3" placeholder="Norādi noteikto diagnozi..."></textarea>
+              <%= form.label :diagnosis, "Diagnoze" %>
+              <%= form.text_area :diagnosis,
+                                 rows: 3,
+                                 maxlength: 150,
+                                 placeholder: "Norādi noteikto diagnozi..." %>
             </div>
 
             <div class="form-field full-width">
-              <label for="treatment">Ārstēšana</label>
-              <textarea id="treatment" rows="3" placeholder="Norādi ieteikto vai veikto ārstēšanu..."></textarea>
+              <%= form.label :treatment, "Ārstēšana" %>
+              <%= form.text_area :treatment,
+                                 rows: 3,
+                                 maxlength: 150,
+                                 placeholder: "Norādi ieteikto vai veikto ārstēšanu..." %>
             </div>
 
             <div class="form-field full-width">
-              <label for="notes">Piezīmes</label>
-              <textarea id="notes" rows="4" placeholder="Papildu informācija par apmeklējumu..."></textarea>
+              <%= form.label :notes, "Piezīmes" %>
+              <%= form.text_area :notes,
+                                 rows: 4,
+                                 maxlength: 1000,
+                                 placeholder: "Papildu informācija par apmeklējumu..." %>
             </div>
           </div>
 
           <div class="form-actions">
             <%= link_to "Atcelt", vet_visits_path, class: "cancel-button" %>
-            <button type="button" class="primary-button">
-              Saglabāt apmeklējumu
-            </button>
+            <%= form.submit "Saglabāt apmeklējumu", class: "primary-button" %>
           </div>
-        </form>
+        <% end %>
       </div>
     </div>
   </main>

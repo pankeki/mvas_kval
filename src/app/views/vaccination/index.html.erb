@@ -46,7 +46,7 @@
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">VESELĪBAS APRŪPE</p>
-        <h1>Vakcinācijas <span>♡</span></h1>
+        <h1>Vakcinācijas</h1>
         <p class="header-description">
           Šeit vari apskatīt un pārvaldīt savu mājdzīvnieku vakcinācijas.
         </p>
@@ -134,9 +134,27 @@
                 <% end %>
               </div>
 
-              <span class="vaccination-status completed">
-                Veikta
-              </span>
+              <% if vaccination.vaccination_date <= Date.current %>
+                <span class="vaccination-status completed">
+                  Veikta
+                </span>
+              <% else %>
+                <span class="vaccination-status planned">
+                  Plānota
+                </span>
+              <% end %>
+              <%= link_to "Rediģēt",
+                          edit_vaccination_path(vaccination),
+                          class: "cancel-button" %>
+              <%= button_to "Dzēst",
+                            vaccination_path(vaccination),
+                            method: :delete,
+                            class: "delete-button",
+                            form: {
+                              data: {
+                                turbo_confirm: "Vai tiešām vēlies dzēst šo vakcināciju?"
+                              }
+                            } %>
             </div>
           <% end %>
         <% else %>

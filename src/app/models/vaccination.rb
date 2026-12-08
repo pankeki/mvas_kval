@@ -5,14 +5,9 @@ class Vaccination < ApplicationRecord
 
   validates :vaccination_date, presence: true
 
-  validate :vaccination_date_not_is_blank
   validate :next_vaccination_date_after_vaccination_date
 
   private
-
-  def vaccination_date_not_is_blank
-    return if vaccination_date.blank?
-  end
 
   def next_vaccination_date_after_vaccination_date
     return if vaccination_date.blank? || next_vaccination_date.blank?

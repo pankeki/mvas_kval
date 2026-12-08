@@ -1,0 +1,57 @@
+lv:
+  activerecord:
+    models:
+      vet_visit: "Veterinārārsta apmeklējums"
+      pet: "Mājdzīvnieks"
+    attributes:
+      vet_visit:
+        visit_date: "Apmeklējuma datums"
+        veterinarian: "Veterinārārsts"
+        clinic: "Klīnika"
+        diagnosis: "Diagnoze"
+        treatment: "Ārstēšana"
+        notes: "Piezīmes"
+      pet:
+        name: "Vārds"
+        species: "Suga"
+        breed: "Šķirne"
+        gender: "Dzimums"
+        birth_date: "Dzimšanas datums"
+        microchip_number: "Mikroshēmas numurs"
+
+    errors:
+      models:
+        vet_visit:
+          attributes:
+            visit_date:
+              blank: "nedrīkst būt tukšs"
+            veterinarian:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            clinic:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            diagnosis:
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            treatment:
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            notes:
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "nedrīkst būt tukšs"
+      required: "ir obligāts"
+      too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+      too_short: "ir pārāk īss (minimums %{count} rakstzīmes)"
+      invalid: "nav derīgs"
+      taken: "jau tiek izmantots"
+      inclusion: "nav iekļauts atļauto vērtību sarakstā"
+      exclusion: "ir rezervēta vērtība"
+      greater_than: "jābūt lielākam par %{count}"
+      greater_than_or_equal_to: "jābūt lielākam vai vienādam ar %{count}"
+      less_than: "jābūt mazākam par %{count}"
+      less_than_or_equal_to: "jābūt mazākam vai vienādam ar %{count}"
+      not_a_number: "nav skaitlis"
+      not_an_integer: "jābūt veselam skaitlim"

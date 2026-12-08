@@ -35,6 +35,12 @@
         <span>⚙</span> Iestatījumi
       <% end %>
 
+      <%= button_to destroy_user_session_path,
+                    method: :delete,
+                    class: "sidebar-link logout-link" do %>
+        <span>↪</span> Izrakstīties
+      <% end %>
+
       <div class="sidebar-profile">
         <div class="profile-avatar">
           <%= current_user.first_name.first.upcase %>

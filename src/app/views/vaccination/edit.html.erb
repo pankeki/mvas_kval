@@ -1,0 +1,149 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+      <%= link_to pets_path, class: "sidebar-link" do %>
+        <span>♡</span> Mājdzīvnieki
+      <% end %>
+      <%= link_to vaccinations_path, class: "sidebar-link active" do %>
+        <span>✚</span> Vakcinācijas
+      <% end %>
+      <%= link_to vet_visits_path, class: "sidebar-link" do %>
+        <span>▣</span> Veterinārārsta apmeklējumi
+      <% end %>
+      <%= link_to medications_path, class: "sidebar-link" do %>
+        <span>♧</span> Medikamenti
+      <% end %>
+      <%= link_to notifications_path, class: "sidebar-link" do %>
+        <span>♧</span> Paziņojumi
+      <% end %>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <%= link_to settings_path, class: "sidebar-link" do %>
+        <span>⚙</span> Iestatījumi
+      <% end %>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">
+          <%= current_user.first_name.first.upcase %>
+        </div>
+        <div>
+          <strong><%= current_user.first_name %></strong>
+          <small>Mājdzīvnieka īpašnieks</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <%= link_to "← Atpakaļ uz vakcinācijām",
+                vaccinations_path,
+                class: "back-link" %>
+
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">VESELĪBAS APRŪPE</p>
+        <h1>Rediģēt vakcināciju <span>♡</span></h1>
+        <p class="header-description">
+          Veic izmaiņas mājdzīvnieka vakcinācijas informācijā.
+        </p>
+      </div>
+    </header>
+
+    <div class="pet-form-container">
+      <div class="form-card">
+        <div class="form-card-heading">
+          <div>
+            <h2>Vakcinācijas informācija</h2>
+            <p>Atjaunini informāciju par vakcināciju.</p>
+          </div>
+          <span>✚</span>
+        </div>
+
+        <%= form_with model: @vaccination,
+                      url: vaccination_path(@vaccination),
+                      method: :patch do |f| %>
+
+          <% if @vaccination.errors.any? %>
+            <div class="form-errors">
+              <strong>Neizdevās atjaunināt vakcināciju:</strong>
+              <ul>
+                <% @vaccination.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="pet-form-grid">
+            <div class="form-field">
+              <%= f.label :pet_id, "Mājdzīvnieks *" %>
+              <%= f.collection_select :pet_id,
+                                      @pets,
+                                      :id,
+                                      :name,
+                                      { prompt: "Izvēlies mājdzīvnieku" },
+                                      { required: true } %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :vaccine_id, "Vakcīna *" %>
+              <%= f.collection_select :vaccine_id,
+                                      @vaccines,
+                                      :id,
+                                      :name,
+                                      { prompt: "Izvēlies vakcīnu" },
+                                      { required: true } %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :vet_visit_id, "Veterinārārsta apmeklējums *" %>
+              <%= f.collection_select :vet_visit_id,
+                                      @vet_visits,
+                                      :id,
+                                      ->(visit) {
+                                        "#{visit.pet.name} · #{visit.visit_date.strftime('%d.%m.%Y')} · #{visit.clinic}"
+                                      },
+                                      { prompt: "Izvēlies apmeklējumu" },
+                                      { required: true } %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :vaccination_date, "Vakcinācijas datums *" %>
+              <%= f.date_field :vaccination_date, required: true %>
+            </div>
+
+            <div class="form-field">
+              <%= f.label :next_vaccination_date, "Nākamās vakcinācijas datums" %>
+              <%= f.date_field :next_vaccination_date %>
+            </div>
+
+            <div class="form-field full-width">
+              <%= f.label :notes, "Piezīmes" %>
+              <%= f.text_area :notes,
+                              rows: 4,
+                              placeholder: "Papildu informācija par vakcināciju..." %>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <%= link_to "Atcelt",
+                        vaccinations_path,
+                        class: "cancel-button" %>
+
+            <%= f.submit "Saglabāt izmaiņas",
+                         class: "primary-button" %>
+          </div>
+
+        <% end %>
+      </div>
+    </div>
+  </main>
+</div>

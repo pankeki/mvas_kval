@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_172339) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_172829) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -79,15 +79,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_172339) do
 
   create_table "pets", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.string "name", limit: 150, null: false
+    t.string "name", limit: 100, null: false
     t.string "species", limit: 100, null: false
     t.string "breed", limit: 100
-    t.string "gender", limit: 15
+    t.string "gender", limit: 15, null: false
     t.date "birth_date"
     t.text "microchip_number"
     t.string "photo", limit: 250
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["microchip_number"], name: "index_pets_on_unique_microchip_number", unique: true, where: "((microchip_number IS NOT NULL) AND (microchip_number <> ''::text))"
     t.index ["user_id"], name: "index_pets_on_user_id"
   end
 

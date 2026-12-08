@@ -206,6 +206,11 @@
     color: #63866B;
 }
 
+.vaccination-status.planned {
+    background: #FFF4DF;
+    color: #B58A45;
+}
+
 @media (max-width: 700px) {
     .vaccination-card {
         align-items: flex-start;
@@ -249,6 +254,7 @@
 .vet-visit-info {
     flex: 1;
     min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .vet-visit-info h3 {
@@ -289,4 +295,45 @@
     .vet-visit-status {
         margin-left: 72px;
     }
+}
+.vet-visit-edit-link {
+    margin-left: auto;
+    padding: 8px 14px;
+    color: var(--color-primary);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.vet-visit-edit-link:hover {
+    background: var(--color-surface);
+    border-color: var(--color-primary);
+}
+
+.delete-button {
+    border: none;
+    background: #FCEBEC;
+    color: #B85C65;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-button:hover {
+    background: #F7D9DC;
+    color: #963F49;
+}
+
+.delete-button:focus-visible {
+    outline: 2px solid #B85C65;
+    outline-offset: 3px;
 }

@@ -59,6 +59,18 @@ class VetVisitController < ApplicationController
     end
   end
 
+  def destroy
+    @vet_visit = VetVisit
+                   .joins(:pet)
+                   .where(pets: { user_id: current_user.id })
+                   .find(params[:id])
+
+    @vet_visit.destroy
+
+    redirect_to vet_visits_path,
+                notice: "Veterinārārsta apmeklējums veiksmīgi dzēsts!"
+  end
+
   private
 
   def vet_visit_params

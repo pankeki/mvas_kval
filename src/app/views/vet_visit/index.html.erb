@@ -141,6 +141,15 @@
               <%= link_to "Rediģēt",
                           edit_vet_visit_path(visit),
                           class: "vet-visit-edit-link" %>
+              <%= button_to "Dzēst",
+                            vet_visit_path(visit),
+                            method: :delete,
+                            class: "delete-button",
+                            form: {
+                              data: {
+                                turbo_confirm: "Vai tiešām vēlies dzēst šo veterinārārsta apmeklējumu? Saistītās vakcinācijas arī tiks dzēstas."
+                              }
+                            } %>
               <% if visit.visit_date < Date.current %>
                 <span class="vet-visit-status completed">Apmeklēts</span>
               <% elsif visit.visit_date == Date.current %>

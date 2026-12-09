@@ -1,12 +1,12 @@
 FactoryBot.define do
   factory :pet do
-    user { nil }
-    name { "MyString" }
-    species { "MyString" }
-    breed { "MyString" }
-    gender { "MyString" }
-    birth_date { "2026-12-04" }
-    microchip_number { "MyString" }
-    photo { "MyString" }
+    association :user
+
+    name { "Testa mājdzīvnieks" }
+    species { "Suns" }
+    breed { "Labradors" }
+    gender { "tēviņš" }
+    birth_date { Date.current - 2.years }
+    microchip_number { nil }
   end
 end

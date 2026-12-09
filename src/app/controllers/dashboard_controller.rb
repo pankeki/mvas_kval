@@ -3,14 +3,11 @@ class DashboardController < ApplicationController
 
   def index
     @pets = current_user.pets.order(:name)
-  end
-end
 
-class DashboardController < ApplicationController
-  before_action :authenticate_user!
+    @homepage_information_text = SystemConfiguration.find_by(
+      name: "homepage_information_text"
+    )&.value
 
-  def index
-    @pets = current_user.pets.order(:name)
     pet_ids = @pets.select(:id)
 
     # Gaidāmās vakcinācijas

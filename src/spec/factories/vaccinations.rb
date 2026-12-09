@@ -1,9 +1,11 @@
 FactoryBot.define do
   factory :vaccination do
-    pet { nil }
-    vaccine { nil }
-    vaccination_date { "2026-12-04" }
-    next_vaccination_date { "2026-12-04" }
-    notes { "MyText" }
+    association :pet
+    association :vaccine
+    association :vet_visit
+
+    vaccination_date { Date.current }
+    next_vaccination_date { Date.current + 1.year }
+    notes { "Testa piezīmes" }
   end
 end

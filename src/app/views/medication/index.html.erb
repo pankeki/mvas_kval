@@ -1,7 +1,6 @@
 <div class="app-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <span class="logo-icon">♡</span>
       <span>PetCare</span>
     </div>
 
@@ -9,7 +8,7 @@
       <%= link_to root_path, class: "sidebar-link" do %>
         <span>⌂</span> Sākums
       <% end %>
-      <%= link_to pets_path, class: "sidebar-link active" do %>
+      <%= link_to pets_path, class: "sidebar-link" do %>
         <span>♡</span> Mājdzīvnieki
       <% end %>
       <%= link_to vaccinations_path, class: "sidebar-link" do %>
@@ -18,7 +17,7 @@
       <%= link_to vet_visits_path, class: "sidebar-link" do %>
         <span>▣</span> Veterinārārsta apmeklējumi
       <% end %>
-      <%= link_to medications_path, class: "sidebar-link" do %>
+      <%= link_to medications_path, class: "sidebar-link active" do %>
         <span>♧</span> Medikamenti
       <% end %>
       <%= link_to notifications_path, class: "sidebar-link" do %>
@@ -40,6 +39,7 @@
       </div>
     </div>
   </aside>
+
   <div class="medication-page">
     <div class="page-header">
       <div>
@@ -55,11 +55,86 @@
         <h2>Medikamentu saraksts</h2>
       </div>
 
-      <div class="empty-state">
-        <div class="empty-state-icon">♡</div>
-        <h3>Vēl nav pievienotu medikamentu</h3>
-        <p>Pievieno pirmo medikamentu, lai sāktu uzskaitīt sava mājdzīvnieka ārstēšanu.</p>
-      </div>
+      <% if @medication_courses.any? %>
+        <div class="medication-list">
+          <% @medication_courses.each do |course| %>
+            <div class="medication-card">
+              <div class="medication-card-header">
+                <div>
+                  <h3><%= course.medication.name %></h3>
+                  <p><%= course.pet.name %></p>
+                </div>
+
+                <% if course.end_date.present? && course.end_date < Date.current %>
+                  <span class="medication-status completed">Pabeigts</span>
+                <% elsif course.start_date > Date.current %>
+                  <span class="medication-status planned">Plānots</span>
+                <% else %>
+                  <span class="medication-status active">Aktīvs</span>
+                <% end %>
+              </div>
+
+              <div class="medication-details">
+                <div>
+                  <span>Deva</span>
+                  <strong><%= course.dose %></strong>
+                </div>
+
+                <div>
+                  <span>Lietošanas biežums</span>
+                  <strong><%= course.frequency %></strong>
+                </div>
+
+                <div>
+                  <span>Sākuma datums</span>
+                  <strong><%= course.start_date.strftime("%d.%m.%Y") %></strong>
+                </div>
+
+                <div>
+                  <span>Beigu datums</span>
+                  <strong><%= course.end_date&.strftime("%d.%m.%Y") || "Nav norādīts" %></strong>
+                </div>
+              </div>
+
+              <% if course.notes.present? %>
+                <div class="medication-notes">
+                  <span>Piezīmes</span>
+                  <p><%= course.notes %></p>
+                </div>
+              <% end %>
+
+              <% if course.vet_visit.present? %>
+                <div class="medication-vet-visit">
+                  Veterinārārsta apmeklējums:
+                  <%= course.vet_visit.visit_date.strftime("%d.%m.%Y") %>
+                  — <%= course.vet_visit.clinic %>
+                </div>
+              <% end %>
+              <div class="medication-actions">
+                <%= link_to "Rediģēt",
+                            edit_medication_path(course),
+                            class: "edit-button" %>
+
+                <%= button_to "Dzēst",
+                              medication_course_path(course),
+                              method: :delete,
+                              class: "delete-button",
+                              form: {
+                                data: {
+                                  turbo_confirm: "Vai tiešām vēlies dzēst šo medikamenta kursu?"
+                                }
+                              } %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <div class="empty-state-icon">♡</div>
+          <h3>Vēl nav pievienotu medikamentu</h3>
+          <p>Pievieno pirmo medikamentu, lai sāktu uzskaitīt sava mājdzīvnieka ārstēšanu.</p>
+        </div>
+      <% end %>
     </div>
   </div>
 </div>

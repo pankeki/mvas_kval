@@ -1,7 +1,6 @@
 <div class="app-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <span class="logo-icon">♡</span>
       <span>PetCare</span>
     </div>
 
@@ -9,7 +8,7 @@
       <%= link_to root_path, class: "sidebar-link" do %>
         <span>⌂</span> Sākums
       <% end %>
-      <%= link_to pets_path, class: "sidebar-link active" do %>
+      <%= link_to pets_path, class: "sidebar-link" do %>
         <span>♡</span> Mājdzīvnieki
       <% end %>
       <%= link_to vaccinations_path, class: "sidebar-link" do %>
@@ -18,13 +17,14 @@
       <%= link_to vet_visits_path, class: "sidebar-link" do %>
         <span>▣</span> Veterinārārsta apmeklējumi
       <% end %>
-      <%= link_to medications_path, class: "sidebar-link" do %>
+      <%= link_to medications_path, class: "sidebar-link active" do %>
         <span>♧</span> Medikamenti
       <% end %>
       <%= link_to notifications_path, class: "sidebar-link" do %>
         <span>♧</span> Paziņojumi
       <% end %>
     </nav>
+
     <div class="sidebar-bottom">
       <%= link_to settings_path, class: "sidebar-link" do %>
         <span>⚙</span> Iestatījumi
@@ -39,6 +39,7 @@
       </div>
     </div>
   </aside>
+
   <div class="medication-page">
     <div class="page-header">
       <div>
@@ -52,53 +53,84 @@
     <div class="content-card">
       <h2>Medikamenta informācija</h2>
 
-      <form>
+      <% if @medication_course.errors.any? %>
+        <div class="form-errors">
+          <% @medication_course.errors.full_messages.each do |message| %>
+            <p><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= form_with model: @medication_course,
+                    url: medications_path,
+                    scope: :medication_course do |f| %>
+
         <div class="form-group">
-          <label>Mājdzīvnieks</label>
-          <select>
-            <option>Izvēlies mājdzīvnieku</option>
-            <option>Minka</option>
-            <option>Riko</option>
-          </select>
+          <%= f.label :pet_id, "Mājdzīvnieks" %>
+          <%= f.collection_select :pet_id, @pets, :id, :name,
+                                  { prompt: "Izvēlies mājdzīvnieku" },
+                                  { required: true } %>
         </div>
 
         <div class="form-group">
-          <label>Medikamenta nosaukums</label>
-          <input type="text" placeholder="Piemēram, Antibiotikas">
+          <%= f.label :medication_name, "Medikamenta nosaukums" %>
+          <%= f.text_field :medication_name,
+                           name: "medication_course[medication_name]",
+                           placeholder: "Piemēram, Antibiotikas",
+                           maxlength: 150,
+                           required: true %>
         </div>
 
         <div class="form-group">
-          <label>Deva</label>
-          <input type="text" placeholder="Piemēram, 1 tablete">
+          <%= f.label :dose, "Deva" %>
+          <%= f.text_field :dose,
+                           placeholder: "Piemēram, 1 tablete",
+                           maxlength: 100,
+                           required: true %>
         </div>
 
         <div class="form-group">
-          <label>Lietošanas biežums</label>
-          <input type="text" placeholder="Piemēram, 2 reizes dienā">
+          <%= f.label :frequency, "Lietošanas biežums" %>
+          <%= f.text_field :frequency,
+                           placeholder: "Piemēram, 2 reizes dienā",
+                           maxlength: 150,
+                           required: true %>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Sākuma datums</label>
-            <input type="date">
+            <%= f.label :start_date, "Sākuma datums" %>
+            <%= f.date_field :start_date, required: true %>
           </div>
 
           <div class="form-group">
-            <label>Beigu datums</label>
-            <input type="date">
+            <%= f.label :end_date, "Beigu datums" %>
+            <%= f.date_field :end_date %>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Piezīmes</label>
-          <textarea rows="4" placeholder="Papildu informācija..."></textarea>
+          <%= f.label :vet_visit_id, "Saistītais veterinārārsta apmeklējums" %>
+          <%= f.collection_select :vet_visit_id,
+                                  VetVisit.joins(:pet).where(pets: { user_id: current_user.id }).includes(:pet).order(visit_date: :desc),
+                                  :id,
+                                  ->(visit) { "#{visit.pet.name} — #{visit.visit_date.strftime('%d.%m.%Y')}" },
+                                  { include_blank: "Nav norādīts" } %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :notes, "Piezīmes" %>
+          <%= f.text_area :notes,
+                          rows: 4,
+                          maxlength: 150,
+                          placeholder: "Papildu informācija..." %>
         </div>
 
         <div class="form-actions">
           <%= link_to "Atcelt", medications_path, class: "cancel-button" %>
-          <button type="button" class="primary-button">Saglabāt medikamentu</button>
+          <%= f.submit "Saglabāt medikamentu", class: "primary-button" %>
         </div>
-      </form>
+      <% end %>
     </div>
   </div>
 </div>

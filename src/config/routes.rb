@@ -31,6 +31,9 @@ Rails.application.routes.draw do
   delete "vaccinations/:id", to: "vaccination#destroy"
 
   get "vet_visits", to: "vet_visit#index", as: :vet_visits
+  get "vet_visits/pets/:pet_id/health_history",
+      to: "vet_visit#health_history",
+      as: :pet_health_history
   get "vet_visits/new", to: "vet_visit#new", as: :new_vet_visit
   post "vet_visits", to: "vet_visit#create"
   get "vet_visits/:id/edit", to: "vet_visit#edit", as: :edit_vet_visit
@@ -39,6 +42,10 @@ Rails.application.routes.draw do
 
   get "medications", to: "medication#index", as: :medications
   get "medications/new", to: "medication#new", as: :new_medication
+  post "medications", to: "medication#create"
+  get "medications/:id/edit", to: "medication#edit", as: :edit_medication
+  patch "medications/:id", to: "medication#update", as: :medication
+  delete "medications/:id", to: "medication#destroy", as: :medication_course
 
   get "notifications", to: "notification#index", as: :notifications
 

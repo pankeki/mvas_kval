@@ -8,9 +8,26 @@ class VetVisitController < ApplicationController
                     .includes(:pet)
                     .order(visit_date: :desc)
 
+    @pets = current_user.pets.order(:name)
+
     @total_visits = @vet_visits.count
     @last_visit = @vet_visits.where("visit_date <= ?", Date.current).first
     @next_visit = @vet_visits.where("visit_date > ?", Date.current).order(:visit_date).first
+  end
+
+  def health_history
+    @pet = current_user.pets.find(params[:pet_id])
+
+    @vaccinations = @pet.vaccinations
+                        .includes(:vaccine)
+                        .order(vaccination_date: :desc)
+
+    @vet_visits = @pet.vet_visits
+                      .order(visit_date: :desc)
+
+    @medication_courses = @pet.medication_courses
+                              .includes(:medication)
+                              .order(start_date: :desc)
   end
 
   def new

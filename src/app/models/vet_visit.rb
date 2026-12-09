@@ -2,6 +2,7 @@ class VetVisit < ApplicationRecord
   belongs_to :pet
 
   has_many :vaccinations, dependent: :destroy
+  has_many :medication_courses, dependent: :nullify
 
   validates :visit_date, presence: true
 

@@ -1,0 +1,128 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+      <%= link_to pets_path, class: "sidebar-link" do %>
+        <span>♡</span> Mājdzīvnieki
+      <% end %>
+      <%= link_to vaccinations_path, class: "sidebar-link" do %>
+        <span>✚</span> Vakcinācijas
+      <% end %>
+      <%= link_to vet_visits_path, class: "sidebar-link active" do %>
+        <span>▣</span> Veterinārārsta apmeklējumi
+      <% end %>
+      <%= link_to medications_path, class: "sidebar-link" do %>
+        <span>♧</span> Medikamenti
+      <% end %>
+      <%= link_to notifications_path, class: "sidebar-link" do %>
+        <span>♧</span> Paziņojumi
+      <% end %>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <%= link_to settings_path, class: "sidebar-link" do %>
+        <span>⚙</span> Iestatījumi
+      <% end %>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">VESELĪBAS APRŪPE</p>
+        <h1><%= @pet.name %> — veselības vēsture ♡</h1>
+        <p class="header-description">
+          Visa reģistrētā informācija par mājdzīvnieka veselību.
+        </p>
+      </div>
+
+      <%= link_to "← Atpakaļ",
+                  vet_visits_path,
+                  class: "secondary-button" %>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Veselības notikumi</h2>
+          <p>Vakcinācijas, veterinārārsta apmeklējumi un medikamentu kursi.</p>
+        </div>
+      </div>
+
+      <div class="health-history-list">
+        <% if @vaccinations.any? || @vet_visits.any? || @medication_courses.any? %>
+
+          <% events = [] %>
+
+          <% @vaccinations.each do |vaccination| %>
+            <% events << {
+              date: vaccination.vaccination_date,
+              type: "Vakcinācija",
+              title: vaccination.vaccine.name,
+              details: [
+                ("Nākamā vakcinācija: #{l(vaccination.next_vaccination_date, format: "%d.%m.%Y")}" if vaccination.next_vaccination_date.present?)
+              ].compact
+            } %>
+          <% end %>
+
+          <% @vet_visits.each do |visit| %>
+            <% events << {
+              date: visit.visit_date,
+              type: "Veterinārārsta apmeklējums",
+              title: visit.diagnosis.presence || "Veterinārārsta apmeklējums",
+              details: [
+                ("Veterinārārsts: #{visit.veterinarian}" if visit.veterinarian.present?),
+                ("Klīnika: #{visit.clinic}" if visit.clinic.present?),
+                ("Ārstēšana: #{visit.treatment}" if visit.treatment.present?),
+                ("Piezīmes: #{visit.notes}" if visit.notes.present?)
+              ].compact
+            } %>
+          <% end %>
+
+          <% @medication_courses.each do |course| %>
+            <% events << {
+              date: course.start_date,
+              type: "Medikamentu kurss",
+              title: course.medication.name,
+              details: [
+                "Deva: #{course.dose}",
+                "Lietošanas biežums: #{course.frequency}",
+                ("Kursa beigu datums: #{l(course.end_date, format: "%d.%m.%Y")}" if course.end_date.present?),
+                ("Piezīmes: #{course.notes}" if course.notes.present?)
+              ].compact
+            } %>
+          <% end %>
+
+          <% events.sort_by { |event| event[:date] }.reverse.each do |event| %>
+            <article class="health-history-card">
+              <div class="health-history-date">
+                <%= l(event[:date], format: "%d.%m.%Y") %>
+              </div>
+
+              <div class="health-history-content">
+                <span class="health-history-type"><%= event[:type] %></span>
+                <h3><%= event[:title] %></h3>
+
+                <% event[:details].each do |detail| %>
+                  <p><%= detail %></p>
+                <% end %>
+              </div>
+            </article>
+          <% end %>
+
+        <% else %>
+          <div class="health-history-empty">
+            <h3>Veselības vēsture vēl ir tukša</h3>
+            <p>Šeit parādīsies reģistrētās vakcinācijas, veterinārārsta apmeklējumi un medikamentu kursi.</p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </main>
+</div>

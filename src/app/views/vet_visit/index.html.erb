@@ -100,6 +100,25 @@
         </div>
       </div>
 
+      <div class="health-history-selector">
+        <div>
+          <h3>Mājdzīvnieka veselības vēsture</h3>
+          <p>Apskati visu reģistrēto veselības informāciju par konkrētu mājdzīvnieku.</p>
+        </div>
+
+        <% if @pets.any? %>
+          <div class="health-history-pet-links">
+            <% @pets.each do |pet| %>
+              <%= link_to "Apskatīt #{pet.name}",
+                          pet_health_history_path(pet),
+                          class: "health-history-button" %>
+            <% end %>
+          </div>
+        <% else %>
+          <p>Vispirms pievieno mājdzīvnieku.</p>
+        <% end %>
+      </div>
+
       <div class="vet-visit-list">
         <% if @vet_visits.any? %>
           <% @vet_visits.each do |visit| %>

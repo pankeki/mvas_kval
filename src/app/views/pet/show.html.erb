@@ -106,7 +106,7 @@
         <div class="profile-detail">
           <span>Dzimšanas datums</span>
           <strong>
-            <%= @pet.birth_date ? l(@pet.birth_date, format: :default) : "Nav norādīts" %>
+            <%= @pet.birth_date ? @pet.birth_date.strftime("%d.%m.%Y") : "Nav norādīts" %>
           </strong>
         </div>
 

@@ -1,0 +1,118 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+
+      <%= link_to admin_users_path, class: "sidebar-link active" do %>
+        <span>♙</span> Lietotāji
+      <% end %>
+
+      <%= link_to pets_path, class: "sidebar-link" do %>
+        <span>♡</span> Mājdzīvnieki
+      <% end %>
+
+      <%= link_to vaccinations_path, class: "sidebar-link" do %>
+        <span>✚</span> Vakcinācijas
+      <% end %>
+
+      <%= link_to vet_visits_path, class: "sidebar-link" do %>
+        <span>▣</span> Veterinārārsta apmeklējumi
+      <% end %>
+
+      <%= link_to medications_path, class: "sidebar-link" do %>
+        <span>＋</span> Medikamenti
+      <% end %>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <%= link_to settings_path, class: "sidebar-link" do %>
+        <span>⚙</span> Iestatījumi
+      <% end %>
+
+      <%= button_to destroy_user_session_path,
+                    method: :delete,
+                    class: "sidebar-link logout-link" do %>
+        <span>↪</span> Izrakstīties
+      <% end %>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">
+          <%= current_user.first_name.first.upcase %>
+        </div>
+        <div>
+          <strong><%= current_user.first_name %></strong>
+          <small>Administrators</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Lietotāju pārvaldība</h1>
+        <p class="header-description">
+          Apskati un pārvaldi PetCare sistēmā reģistrētos lietotājus.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Reģistrētie lietotāji</h2>
+          <p>Kopā sistēmā: <%= @users.count %> lietotāji</p>
+        </div>
+      </div>
+
+      <div class="admin-users-list">
+        <% @users.each do |user| %>
+          <article class="admin-user-card">
+            <div class="admin-user-info">
+              <div class="admin-user-avatar">
+                <%= user.first_name.first.upcase %>
+              </div>
+
+              <div>
+                <h3><%= user.first_name %> <%= user.last_name %></h3>
+                <p><%= user.email %></p>
+                <span class="admin-user-role">
+                  <%= user.admin? ? "Administrators" : "Lietotājs" %>
+                </span>
+              </div>
+            </div>
+
+            <div class="admin-user-actions">
+              <span class="admin-user-date">
+                Reģistrēts: <%= l(user.created_at.to_date, format: "%d.%m.%Y") %>
+              </span>
+
+              <%= link_to "Apskatīt profilu",
+                          admin_user_path(user),
+                          class: "admin-view-button" %>
+
+              <% unless user.admin? %>
+                <%= button_to "Dzēst kontu",
+                              admin_user_path(user),
+                              method: :delete,
+                              class: "danger-button",
+                              form: {
+                                data: {
+                                  turbo_confirm: "Vai tiešām vēlies dzēst šo lietotāja kontu? Neatgriezeniski tiks dzēsti arī visi tā mājdzīvnieki, vakcinācijas, veterinārārsta apmeklējumi, medikamentu kursi un paziņojumi."
+                                }
+                              } %>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    </section>
+  </main>
+</div>

@@ -48,6 +48,14 @@ Rails.application.routes.draw do
   delete "medications/:id", to: "medication#destroy", as: :medication_course
 
   get "notifications", to: "notification#index", as: :notifications
+  patch "notifications/:id/read", to: "notification#mark_as_read", as: :mark_notification_as_read
+  patch "notifications/read_all", to: "notification#mark_all_as_read", as: :mark_all_notifications_as_read
 
   get "settings", to: "settings#index", as: :settings
+
+  namespace :admin do
+    resources :users, only: [:index, :show, :edit, :update, :destroy]
+
+    resources :system_configurations, only: [:index, :update]
+  end
 end

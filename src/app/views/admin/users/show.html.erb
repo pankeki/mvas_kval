@@ -1,0 +1,124 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+
+      <%= link_to admin_users_path, class: "sidebar-link active" do %>
+        <span>♙</span> Lietotāji
+      <% end %>
+
+      <%= link_to pets_path, class: "sidebar-link" do %>
+        <span>♡</span> Mājdzīvnieki
+      <% end %>
+
+      <%= link_to vaccinations_path, class: "sidebar-link" do %>
+        <span>✚</span> Vakcinācijas
+      <% end %>
+
+      <%= link_to vet_visits_path, class: "sidebar-link" do %>
+        <span>▣</span> Veterinārārsta apmeklējumi
+      <% end %>
+
+      <%= link_to medications_path, class: "sidebar-link" do %>
+        <span>＋</span> Medikamenti
+      <% end %>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <%= link_to settings_path, class: "sidebar-link" do %>
+        <span>⚙</span> Iestatījumi
+      <% end %>
+
+      <%= button_to destroy_user_session_path,
+                    method: :delete,
+                    class: "sidebar-link logout-link" do %>
+        <span>↪</span> Izrakstīties
+      <% end %>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">
+          <%= current_user.first_name.first.upcase %>
+        </div>
+        <div>
+          <strong><%= current_user.first_name %></strong>
+          <small>Administrators</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Lietotāja profils</h1>
+        <p class="header-description">
+          Lietotāja konta informācija un iestatījumi.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2><%= @user.first_name %> <%= @user.last_name %></h2>
+          <p>Informācija par reģistrēto lietotāju.</p>
+        </div>
+
+        <%= link_to "Rediģēt lietotāju",
+                    edit_admin_user_path(@user),
+                    class: "admin-view-button" %>
+      </div>
+
+      <div class="admin-profile-card">
+        <div class="admin-profile-avatar">
+          <%= @user.first_name.first.upcase %>
+        </div>
+
+        <div class="admin-profile-details">
+          <div>
+            <span>Vārds</span>
+            <strong><%= @user.first_name %></strong>
+          </div>
+
+          <div>
+            <span>Uzvārds</span>
+            <strong><%= @user.last_name %></strong>
+          </div>
+
+          <div>
+            <span>E-pasta adrese</span>
+            <strong><%= @user.email %></strong>
+          </div>
+
+          <div>
+            <span>Loma</span>
+            <strong>
+              <%= @user.admin? ? "Administrators" : "Mājdzīvnieka īpašnieks" %>
+            </strong>
+          </div>
+
+          <div>
+            <span>Reģistrācijas datums</span>
+            <strong><%= l(@user.created_at.to_date, format: "%d.%m.%Y") %></strong>
+          </div>
+
+          <div>
+            <span>Pēdējo reizi atjaunināts</span>
+            <strong><%= l(@user.updated_at.to_date, format: "%d.%m.%Y") %></strong>
+          </div>
+        </div>
+      </div>
+
+      <%= link_to "← Atpakaļ uz lietotāju sarakstu",
+                  admin_users_path,
+                  class: "admin-back-link" %>
+    </section>
+  </main>
+</div>

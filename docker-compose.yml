@@ -16,3 +16,20 @@ services:
       - "3000:3000"
     tty: true
     stdin_open: true
+
+  worker:
+    image: ruby:3.4
+    working_dir: /app
+    volumes:
+      - ./src:/app
+      - bundle:/usr/local/bundle
+    command: bash -lc "bundle install && bin/jobs start"
+    environment:
+      DB_HOST: db
+      DB_USER: postgres
+      DB_PASSWORD: mvas123
+    depends_on:
+      - db
+
+volumes:
+   bundle:

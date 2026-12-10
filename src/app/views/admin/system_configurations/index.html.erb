@@ -1,0 +1,83 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+
+      <%= link_to admin_users_path, class: "sidebar-link" do %>
+        <span>♙</span> Lietotāji
+      <% end %>
+
+      <%= link_to admin_system_configurations_path, class: "sidebar-link active" do %>
+        <span>⚙</span> Sistēmas konfigurācija
+      <% end %>
+    </nav>
+  </aside>
+
+  <main class="main-content admin-config-page">
+    <header class="dashboard-header">
+      <div>
+        <h1>Sistēmas konfigurācija</h1>
+        <p>Pārvaldi visai PetCare sistēmai kopīgos iestatījumus.</p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <h2>Vispārīgie iestatījumi</h2>
+        <p>Šīs vērtības nosaka sistēmas automātisko darbību.</p>
+      </div>
+
+      <% @configurations.each do |configuration| %>
+        <div class="admin-config-card">
+          <div class="admin-config-info">
+            <% case configuration.name %>
+            <% when "vaccination_reminder_days" %>
+              <h3>Vakcinācijas atgādinājums</h3>
+              <p>Cik dienas pirms vakcinācijas nosūtīt atgādinājumu.</p>
+            <% when "email_notifications_enabled" %>
+              <h3>E-pasta paziņojumi</h3>
+              <p>Globāli ieslēgt vai izslēgt e-pasta paziņojumu nosūtīšanu.</p>
+            <% when "event_check_interval_minutes" %>
+              <h3>Notikumu pārbaudes biežums</h3>
+              <p>Cik bieži sistēmai jāpārbauda tuvojošies notikumi (minūtēs).</p>
+            <% when "homepage_information_text" %>
+              <h3>Sākumlapas informatīvais teksts</h3>
+              <p>Teksts, kuru paredzēts attēlot sistēmas sākumlapā.</p>
+            <% end %>
+          </div>
+
+          <%= form_with model: [:admin, configuration],
+                        method: :patch,
+                        class: "admin-config-form" do |form| %>
+
+            <% if configuration.name == "email_notifications_enabled" %>
+              <%= form.select :value,
+                              [["Ieslēgts", "true"], ["Izslēgts", "false"]],
+                              {},
+                              class: "admin-config-input" %>
+
+            <% elsif configuration.name == "homepage_information_text" %>
+              <%= form.text_area :value,
+                                 rows: 3,
+                                 class: "admin-config-input" %>
+
+            <% else %>
+              <%= form.number_field :value,
+                                    min: (configuration.name == "vaccination_reminder_days" ? 0 : 1),
+                                    max: (configuration.name == "event_check_interval_minutes" ? 60 : nil),
+                                    class: "admin-config-input" %>
+            <% end %>
+
+            <%= form.submit "Saglabāt", class: "admin-config-save" %>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+  </main>
+</div>

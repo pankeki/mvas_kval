@@ -1,7 +1,6 @@
 <div class="app-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <span class="logo-icon">♡</span>
       <span>PetCare</span>
     </div>
 
@@ -50,20 +49,26 @@
         </p>
       </div>
 
-      <button class="notification-read-all" type="button"
-              onclick="document.querySelectorAll('.notification-card').forEach(card => card.classList.remove('unread'))">
-        Atzīmēt visus kā izlasītus
-      </button>
+      <% if @unread_count.positive? %>
+        <%= button_to "Atzīmēt visus kā izlasītus",
+                      mark_all_notifications_as_read_path,
+                      method: :patch,
+                      class: "notification-read-all" %>
+      <% end %>
     </div>
 
     <div class="notification-stats">
       <div class="notification-stat-card">
-        <div class="notification-stat-number total-number">4</div>
+        <div class="notification-stat-number total-number">
+          <%= @total_count %>
+        </div>
         <strong>Kopā paziņojumi</strong>
       </div>
 
       <div class="notification-stat-card">
-        <div class="notification-stat-number unread-number" id="unread-count">3</div>
+        <div class="notification-stat-number unread-number">
+          <%= @unread_count %>
+        </div>
         <strong>Neizlasīti</strong>
       </div>
     </div>
@@ -83,56 +88,73 @@
       </div>
 
       <div class="notification-list">
-        <article class="notification-card unread" data-status="unread">
-          <div class="notification-icon vaccination-icon">✚</div>
-          <div class="notification-content">
-            <div class="notification-title-row">
-              <h3>Tuvojas vakcinācija</h3>
-              <span class="notification-dot"></span>
-            </div>
-            <p>Minkai tuvojas nākamās vakcinācijas termiņš. Neaizmirsti pieteikt vizīti pie veterinārārsta!</p>
-            <span class="notification-meta">Minka · Vakcinācija · Pirms 2 stundām</span>
-          </div>
-          <button class="notification-mark-read" type="button">Atzīmēt kā izlasītu</button>
-        </article>
+        <% if @notifications.any? %>
+          <% @notifications.each do |notification| %>
+            <% category =
+                 if notification.vaccination
+                   ["Vakcinācija", "✚", "vaccination-icon"]
+                 elsif notification.medication_course
+                   ["Medikamenti", "♧", "medication-icon"]
+                 elsif notification.vet_visit
+                   ["Veterinārārsts", "♡", "vet-icon"]
+                 else
+                   ["Paziņojums", "ⓘ", "weight-icon"]
+                 end %>
 
-        <article class="notification-card unread" data-status="unread">
-          <div class="notification-icon medication-icon">♧</div>
-          <div class="notification-content">
-            <div class="notification-title-row">
-              <h3>Medikamentu lietošanas atgādinājums</h3>
-              <span class="notification-dot"></span>
-            </div>
-            <p>Riko šodien nepieciešams saņemt paredzēto medikamentu devu.</p>
-            <span class="notification-meta">Riko · Medikamenti · Pirms 5 stundām</span>
-          </div>
-          <button class="notification-mark-read" type="button">Atzīmēt kā izlasītu</button>
-        </article>
+            <article class="notification-card <%= 'unread' unless notification.read? %>"
+                     data-status="<%= notification.read? ? 'read' : 'unread' %>">
 
-        <article class="notification-card unread" data-status="unread">
-          <div class="notification-icon vet-icon">♡</div>
-          <div class="notification-content">
-            <div class="notification-title-row">
-              <h3>Veterinārārsta apmeklējums</h3>
-              <span class="notification-dot"></span>
-            </div>
-            <p>Atgādinājums par plānoto veterinārārsta apmeklējumu.</p>
-            <span class="notification-meta">Minka · Veterinārārsts · Vakar</span>
-          </div>
-          <button class="notification-mark-read" type="button">Atzīmēt kā izlasītu</button>
-        </article>
+              <div class="notification-icon <%= category[2] %>">
+                <%= category[1] %>
+              </div>
 
-        <article class="notification-card" data-status="read">
-          <div class="notification-icon weight-icon">⌁</div>
-          <div class="notification-content">
-            <div class="notification-title-row">
-              <h3>Svara ieraksts pievienots</h3>
-            </div>
-            <p>Riko svara ieraksts veiksmīgi pievienots svara uzskaites sadaļā.</p>
-            <span class="notification-meta">Riko · Svara uzskaite · Pirms 2 dienām</span>
-          </div>
-          <span class="notification-read-label">Izlasīts</span>
-        </article>
+              <div class="notification-content">
+                <div class="notification-title-row">
+                  <h3><%= category[0] %></h3>
+
+                  <% unless notification.read? %>
+                    <span class="notification-dot"></span>
+                  <% end %>
+                </div>
+
+                <p><%= notification.message %></p>
+
+                <span class="notification-meta">
+                  <%= notification.pet&.name || "Mājdzīvnieks nav norādīts" %>
+                  · <%= category[0] %>
+                  · <%= notification.created_at.strftime("%d.%m.%Y %H:%M") %>
+                </span>
+
+                <% if notification.vaccination %>
+                  <%= link_to "Atvērt vakcināciju",
+                              edit_vaccination_path(notification.vaccination),
+                              class: "notification-open-link" %>
+                <% elsif notification.vet_visit %>
+                  <%= link_to "Atvērt apmeklējumu",
+                              edit_vet_visit_path(notification.vet_visit),
+                              class: "notification-open-link" %>
+                <% elsif notification.medication_course %>
+                  <%= link_to "Atvērt medikamentu",
+                              edit_medication_path(notification.medication_course),
+                              class: "notification-open-link" %>
+                <% end %>
+              </div>
+
+              <% if notification.read? %>
+                <span class="notification-read-label">Izlasīts</span>
+              <% else %>
+                <%= button_to "Atzīmēt kā izlasītu",
+                              mark_notification_as_read_path(notification),
+                              method: :patch,
+                              class: "notification-mark-read" %>
+              <% end %>
+            </article>
+          <% end %>
+        <% else %>
+          <p class="notification-content">
+            Pašlaik tev nav neviena paziņojuma.
+          </p>
+        <% end %>
       </div>
     </section>
   </main>
@@ -142,73 +164,21 @@
     document.addEventListener("DOMContentLoaded", function () {
         const filter = document.getElementById("notification-filter");
         const list = document.querySelector(".notification-list");
-        const count = document.getElementById("unread-count");
-        const readAllButton = document.querySelector(".notification-read-all");
 
-        if (!filter || !list || !count || !readAllButton) return;
+        if (!filter || !list) return;
 
         const cards = list.querySelectorAll(".notification-card");
 
-        function updateCount() {
-            const unreadCards = list.querySelectorAll(".notification-card.unread");
-            count.textContent = unreadCards.length;
-        }
-
         function updateFilter() {
             cards.forEach(card => {
-                const status = card.classList.contains("unread") ? "unread" : "read";
+                const status = card.dataset.status;
 
                 card.style.display =
                     filter.value === "all" || filter.value === status ? "flex" : "none";
             });
         }
 
-        function markAsRead(card) {
-            card.classList.remove("unread");
-            card.dataset.status = "read";
-
-            const button = card.querySelector(".notification-mark-read");
-
-            if (button) {
-                button.remove();
-            }
-
-            if (!card.querySelector(".notification-read-label")) {
-                const label = document.createElement("span");
-                label.className = "notification-read-label";
-                label.textContent = "Izlasīts";
-                card.appendChild(label);
-            }
-        }
-
-        // Atzīmēt vienu paziņojumu kā izlasītu
-        list.addEventListener("click", function (event) {
-            const button = event.target.closest(".notification-mark-read");
-
-            if (!button) return;
-
-            const card = button.closest(".notification-card");
-
-            if (!card) return;
-
-            markAsRead(card);
-            updateCount();
-            updateFilter();
-        });
-
-        // Atzīmēt visus paziņojumus kā izlasītus
-        readAllButton.addEventListener("click", function () {
-            cards.forEach(card => markAsRead(card));
-
-            updateCount();
-            updateFilter();
-        });
-
-        // Filtrēšana
         filter.addEventListener("change", updateFilter);
-
-        updateCount();
         updateFilter();
     });
-
 </script>

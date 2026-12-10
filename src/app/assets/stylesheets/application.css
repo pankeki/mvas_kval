@@ -8,6 +8,9 @@
 @import "settings.css";
 @import "health_history.css";
 
+@import "admin.css";
+@import "flash.css";
+
 @import "authentication.css";
 
 /* Reusable components */

@@ -1,0 +1,138 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>PetCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <%= link_to root_path, class: "sidebar-link" do %>
+        <span>⌂</span> Sākums
+      <% end %>
+
+      <%= link_to admin_users_path, class: "sidebar-link active" do %>
+        <span>♙</span> Lietotāji
+      <% end %>
+
+      <%= link_to pets_path, class: "sidebar-link" do %>
+        <span>♡</span> Mājdzīvnieki
+      <% end %>
+
+      <%= link_to vaccinations_path, class: "sidebar-link" do %>
+        <span>✚</span> Vakcinācijas
+      <% end %>
+
+      <%= link_to vet_visits_path, class: "sidebar-link" do %>
+        <span>▣</span> Veterinārārsta apmeklējumi
+      <% end %>
+
+      <%= link_to medications_path, class: "sidebar-link" do %>
+        <span>＋</span> Medikamenti
+      <% end %>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <%= link_to settings_path, class: "sidebar-link" do %>
+        <span>⚙</span> Iestatījumi
+      <% end %>
+
+      <%= button_to destroy_user_session_path,
+                    method: :delete,
+                    class: "sidebar-link logout-link" do %>
+        <span>↪</span> Izrakstīties
+      <% end %>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">
+          <%= current_user.first_name.first.upcase %>
+        </div>
+        <div>
+          <strong><%= current_user.first_name %></strong>
+          <small>Administrators</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content admin-edit-page">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Rediģēt lietotāju</h1>
+        <p class="header-description">
+          Maini lietotāja konta informāciju un piekļuves tiesības.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2><%= @user.first_name %> <%= @user.last_name %></h2>
+          <p>Rediģē lietotāja profila informāciju.</p>
+        </div>
+      </div>
+
+      <div class="admin-edit-card">
+        <%= form_with model: [:admin, @user], local: true do |form| %>
+          <% if @user.errors.any? %>
+            <div class="admin-form-errors">
+              <strong>Neizdevās saglabāt izmaiņas:</strong>
+              <ul>
+                <% @user.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="admin-form-grid">
+            <div class="admin-form-field">
+              <%= form.label :first_name, "Vārds" %>
+              <%= form.text_field :first_name, required: true %>
+            </div>
+
+            <div class="admin-form-field">
+              <%= form.label :last_name, "Uzvārds" %>
+              <%= form.text_field :last_name, required: true %>
+            </div>
+
+            <div class="admin-form-field">
+              <%= form.label :email, "E-pasta adrese" %>
+              <%= form.email_field :email, required: true %>
+            </div>
+
+            <div class="admin-form-field">
+              <%= form.label :role, "Lietotāja loma" %>
+              <% if @user == current_user %>
+                <%= form.select :role,
+                                [["Administrators", "admin"]],
+                                {},
+                                disabled: true %>
+                <p class="admin-form-hint">
+                  Savu administratora lomu mainīt nevar.
+                </p>
+              <% else %>
+                <%= form.select :role,
+                                [["Mājdzīvnieka īpašnieks", "owner"],
+                                 ["Administrators", "admin"]] %>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="admin-form-actions">
+            <%= link_to "Atcelt",
+                        admin_user_path(@user),
+                        class: "admin-cancel-button" %>
+
+            <%= form.submit "Saglabāt izmaiņas",
+                            class: "admin-save-button" %>
+          </div>
+        <% end %>
+      </div>
+
+      <%= link_to "← Atpakaļ uz lietotāja profilu",
+                  admin_user_path(@user),
+                  class: "admin-back-link" %>
+    </section>
+  </main>
+</div>

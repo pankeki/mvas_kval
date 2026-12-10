@@ -1,0 +1,23 @@
+.flash-message {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 9999;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.flash-notice {
+    background: #edf7ef;
+    color: #356b42;
+    border: 1px solid #cce5d1;
+}
+
+.flash-alert {
+    background: #fff1f1;
+    color: #a64b4b;
+    border: 1px solid #edcccc;
+}

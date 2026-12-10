@@ -24,6 +24,18 @@
   </head>
 
   <body>
-    <%= yield %>
+  <% if notice.present? %>
+    <div class="flash-message flash-notice">
+      <%= notice %>
+    </div>
+  <% end %>
+
+  <% if alert.present? %>
+    <div class="flash-message flash-alert">
+      <%= alert %>
+    </div>
+  <% end %>
+
+  <%= yield %>
   </body>
 </html>

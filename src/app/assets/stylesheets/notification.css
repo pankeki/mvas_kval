@@ -337,3 +337,18 @@
     color: #898389;
     font-weight: 400;
 }
+
+.notification-open-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.notification-open-link:hover {
+    color: #334155;
+    text-decoration: underline;
+}

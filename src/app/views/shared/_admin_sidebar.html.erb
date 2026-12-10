@@ -1,0 +1,68 @@
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span>PetCare</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <%= link_to admin_root_path, class: "sidebar-link #{current_page?(root_path) ? 'active' : ''}" do %>
+      <span>⌂</span> Sākums
+    <% end %>
+
+    <%= link_to admin_pets_path, class: "sidebar-link #{controller_path == 'admin/pets' ? 'active' : ''}" do %>
+      <span>♡</span> Mājdzīvnieki
+    <% end %>
+
+    <%= link_to admin_vaccinations_path, class: "sidebar-link #{controller_path == 'admin/vaccinations' ? 'active' : ''}" do %>
+      <span>✚</span> Vakcinācijas
+    <% end %>
+
+    <%= link_to admin_vet_visits_path, class: "sidebar-link #{controller_path == 'admin/vet_visits' ? 'active' : ''}" do %>
+      <span>▣</span> Veterinārārsta apmeklējumi
+    <% end %>
+
+    <%= link_to admin_medication_courses_path, class: "sidebar-link #{controller_path == 'admin/medication_courses' ? 'active' : ''}" do %>
+      <span>♧</span> Medikamenti
+    <% end %>
+
+    <%= link_to admin_notifications_path, class: "sidebar-link #{controller_path == 'admin/notifications' ? 'active' : ''}" do %>
+      <span>♧</span> Paziņojumi
+    <% end %>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <%= link_to admin_users_path, class: "sidebar-link #{controller_path == 'admin/users' ? 'active' : ''}" do %>
+      <span>♙</span> Lietotāji
+    <% end %>
+
+    <%= link_to admin_system_configurations_path, class: "sidebar-link #{controller_path == 'admin/system_configurations' ? 'active' : ''}" do %>
+      <span>⚙</span> Sistēmas konfigurācija
+    <% end %>
+
+    <div class="sidebar-user-menu">
+      <div class="sidebar-profile" tabindex="0">
+        <div class="profile-avatar">
+          <%= current_user.first_name.to_s.first&.upcase || "L" %>
+        </div>
+
+        <div>
+          <strong><%= current_user.first_name %></strong>
+          <small>Administrators</small>
+        </div>
+
+        <span class="sidebar-profile-arrow">⌃</span>
+      </div>
+
+      <div class="sidebar-user-dropdown">
+        <%= link_to edit_user_registration_path, class: "sidebar-dropdown-link" do %>
+          <span>♙</span> Rediģēt profilu
+        <% end %>
+
+        <%= button_to destroy_user_session_path,
+                      method: :delete,
+                      class: "sidebar-dropdown-link logout-dropdown-link" do %>
+          <span>↪</span> Iziet no sistēmas
+        <% end %>
+      </div>
+    </div>
+  </div>
+</aside>

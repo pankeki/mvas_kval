@@ -1,42 +1,90 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+<div class="profile-page">
+  <div class="profile-header">
+    <div>
+      <h1>Mana profila iestatījumi</h1>
+      <p>Pārvaldi sava konta informāciju un drošības iestatījumus.</p>
+    </div>
   </div>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
+  <div class="profile-card">
+    <h2>Personīgā informācija</h2>
+    <p class="profile-card-description">
+      Atjauno savu vārdu, uzvārdu vai e-pasta adresi.
+    </p>
 
-  <div class="field">
-    <p><%= f.label :password %> <i>(leave blank if you don't want to change it)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-    <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> characters minimum</em></p>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="profile-form-grid">
+        <div class="profile-field">
+          <%= f.label :first_name, "Vārds" %>
+          <%= f.text_field :first_name, autofocus: true, autocomplete: "given-name" %>
+        </div>
+
+        <div class="profile-field">
+          <%= f.label :last_name, "Uzvārds" %>
+          <%= f.text_field :last_name, autocomplete: "family-name" %>
+        </div>
+
+        <div class="profile-field profile-field-full">
+          <%= f.label :email, "E-pasta adrese" %>
+          <%= f.email_field :email, autocomplete: "email" %>
+        </div>
+      </div>
+
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <p class="profile-notice">
+          Gaida apstiprinājumu: <%= resource.unconfirmed_email %>
+        </p>
+      <% end %>
+
+      <div class="profile-divider"></div>
+
+      <h2>Paroles maiņa</h2>
+      <p class="profile-card-description">
+        Ja nevēlies mainīt paroli, atstāj šos laukus tukšus.
+      </p>
+
+      <div class="profile-form-grid">
+        <div class="profile-field">
+          <%= f.label :password, "Jaunā parole" %>
+          <%= f.password_field :password, autocomplete: "new-password" %>
+          <% if @minimum_password_length %>
+            <small>Vismaz <%= @minimum_password_length %> rakstzīmes.</small>
+          <% end %>
+        </div>
+
+        <div class="profile-field">
+          <%= f.label :password_confirmation, "Apstiprini jauno paroli" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+        </div>
+
+        <div class="profile-field profile-field-full">
+          <%= f.label :current_password, "Pašreizējā parole" %>
+          <%= f.password_field :current_password, autocomplete: "current-password", required: true %>
+          <small>Lai apstiprinātu izmaiņas, ievadi pašreizējo paroli.</small>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <%= f.submit "Saglabāt izmaiņas", class: "profile-save-button" %>
+      </div>
     <% end %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+  <div class="profile-card profile-danger-card">
+    <h2>Konta dzēšana</h2>
+    <p class="profile-card-description">
+      Dzēšot kontu, tiks dzēsta arī ar to saistītā informācija.
+      Šo darbību nevar atsaukt.
+    </p>
+
+    <%= button_to "Dzēst manu kontu",
+                  registration_path(resource_name),
+                  method: :delete,
+                  class: "profile-delete-button",
+                  form: { data: { turbo_confirm: "Vai tiešām vēlies neatgriezeniski dzēst savu kontu?" } } %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+  <%= link_to "← Atgriezties", :back, class: "profile-back-link" %>
+</div>

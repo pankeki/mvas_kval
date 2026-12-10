@@ -1,0 +1,62 @@
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span>PetCare</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <%= link_to root_path, class: "sidebar-link #{current_page?(root_path) ? 'active' : ''}" do %>
+      <span>⌂</span> Sākums
+    <% end %>
+
+    <%= link_to pets_path, class: "sidebar-link #{controller_name == 'pet' ? 'active' : ''}" do %>
+      <span>♡</span> Mājdzīvnieki
+    <% end %>
+
+    <%= link_to vaccinations_path, class: "sidebar-link #{controller_name == 'vaccination' ? 'active' : ''}" do %>
+      <span>✚</span> Vakcinācijas
+    <% end %>
+
+    <%= link_to vet_visits_path, class: "sidebar-link #{controller_name == 'vet_visit' ? 'active' : ''}" do %>
+      <span>▣</span> Veterinārārsta apmeklējumi
+    <% end %>
+
+    <%= link_to medications_path, class: "sidebar-link #{controller_name == 'medication' ? 'active' : ''}" do %>
+      <span>♧</span> Medikamenti
+    <% end %>
+
+    <%= link_to notifications_path, class: "sidebar-link #{controller_name == 'notification' ? 'active' : ''}" do %>
+      <span>♧</span> Paziņojumi
+    <% end %>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-user-menu">
+      <div class="sidebar-profile" tabindex="0">
+        <div class="profile-avatar">
+          <%= current_user.first_name.to_s.first&.upcase || "L" %>
+        </div>
+
+        <div>
+          <strong><%= current_user.first_name %></strong>
+          <small>
+            <%= current_user.admin? ? "Administrators" : "Mājdzīvnieka īpašnieks" %>
+          </small>
+        </div>
+
+        <span class="sidebar-profile-arrow">⌃</span>
+      </div>
+
+      <div class="sidebar-user-dropdown">
+        <%= link_to edit_user_registration_path, class: "sidebar-dropdown-link" do %>
+          <span>♙</span> Rediģēt profilu
+        <% end %>
+
+        <%= button_to destroy_user_session_path,
+                      method: :delete,
+                      class: "sidebar-dropdown-link logout-dropdown-link" do %>
+          <span>↪</span> Iziet no sistēmas
+        <% end %>
+      </div>
+    </div>
+  </div>
+</aside>

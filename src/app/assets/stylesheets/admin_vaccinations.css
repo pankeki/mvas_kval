@@ -1,0 +1,263 @@
+.admin-vaccine-form-page {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.admin-vaccine-form-page .dashboard-header {
+    margin-bottom: 28px;
+}
+
+.admin-vaccine-form-page .dashboard-section {
+    width: 100%;
+}
+
+.admin-vaccine-form-page .section-heading {
+    margin-bottom: 18px;
+}
+
+.admin-vaccine-form-page .section-heading h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.admin-vaccine-form-page .admin-form-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.admin-vaccine-form-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.admin-vaccine-form-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.admin-vaccine-form-page .form-group label {
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-vaccine-form-page .form-group input,
+.admin-vaccine-form-page .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-vaccine-form-page .form-group input:focus,
+.admin-vaccine-form-page .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(201, 158, 158, 0.12);
+}
+
+.admin-vaccine-form-page .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.admin-vaccine-form-page .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    padding-top: 22px;
+    border-top: 1px solid #f0e8e8;
+}
+
+.admin-vaccine-form-page .primary-button,
+.admin-vaccine-form-page .admin-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-vaccine-form-page .primary-button {
+    border: 1px solid #e8cccc;
+    background: #f7eeee;
+    color: var(--color-text);
+}
+
+.admin-vaccine-form-page .primary-button:hover {
+    background: #f0e2e2;
+}
+
+.admin-vaccine-form-page .admin-view-button {
+    border: 1px solid var(--color-border);
+    background: #fff;
+    color: var(--color-text);
+}
+
+.admin-vaccine-form-page .admin-view-button:hover {
+    background: #f8f2f2;
+}
+
+.admin-vaccine-form-page .form-errors {
+    padding: 16px;
+    border: 1px solid #edcccc;
+    border-radius: 10px;
+    background: #fff1f1;
+    color: #a64b4b;
+    font-size: 13px;
+}
+
+.admin-vaccine-form-page .form-errors ul {
+    margin-bottom: 0;
+}
+
+@media (max-width: 650px) {
+    .admin-vaccine-form-page .admin-form-card {
+        padding: 20px;
+    }
+
+    .admin-vaccine-form-page .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .admin-vaccine-form-page .form-actions > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+.admin-vaccination-show-page {
+    min-width: 0;
+}
+
+.admin-vaccination-show-page .dashboard-header,
+.admin-vaccination-show-page .dashboard-section {
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.admin-vaccination-show-page .dashboard-header {
+    margin-bottom: 28px;
+}
+
+.admin-vaccination-show-page .details-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #eee4e4;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.admin-vaccination-show-page .details-card h2 {
+    margin: 0 0 26px;
+    color: #403737;
+    font-size: 20px;
+}
+
+.admin-vaccination-show-page .details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+}
+
+.admin-vaccination-show-page .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-vaccination-show-page .detail-item span {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.admin-vaccination-show-page .detail-item strong {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-vaccination-show-page .detail-item a {
+    color: #9b7079;
+    text-decoration: none;
+}
+
+.admin-vaccination-show-page .detail-item a:hover {
+    text-decoration: underline;
+}
+
+.admin-vaccination-show-page .vaccination-notes {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #f0e8e8;
+}
+
+.admin-vaccination-show-page .vaccination-notes p {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.admin-vaccination-show-page .details-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #f0e8e8;
+}
+
+.admin-vaccination-show-page .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.admin-vaccination-show-page .btn-secondary:hover {
+    background: #f7eeee;
+}
+
+@media (max-width: 650px) {
+    .admin-vaccination-show-page .details-card {
+        padding: 20px;
+    }
+
+    .admin-vaccination-show-page .details-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

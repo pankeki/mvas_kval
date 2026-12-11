@@ -31,7 +31,7 @@
           <p>Pēdējais apmeklējums</p>
           <% if @last_visit %>
             <h2><%= @last_visit.visit_date.strftime("%d.%m.") %></h2>
-            <small><%= l(@last_visit.visit_date, format: "%Y. gada %-d. %B") %></small>
+            <small><%= @last_visit.visit_date.strftime("%d.%m.%Y") %></small>
           <% else %>
             <h2>—</h2>
             <small>Nav iepriekšēju apmeklējumu</small>
@@ -45,7 +45,7 @@
           <p>Tuvākais apmeklējums</p>
           <% if @next_visit %>
             <h2><%= @next_visit.visit_date.strftime("%d.%m.") %></h2>
-            <small><%= l(@next_visit.visit_date, format: "%Y. gada %-d. %B") %></small>
+            <small><%= @next_visit.visit_date.strftime("%d.%m.%Y") %></small>
           <% else %>
             <h2>—</h2>
             <small>Nav plānotu apmeklējumu</small>
@@ -96,7 +96,7 @@
 
                 <h3><%= visit.diagnosis.presence || "Veterinārārsta apmeklējums" %></h3>
 
-                <p>Datums: <%= l(visit.visit_date, format: "%Y. gada %-d. %B") %></p>
+                <p>Datums: <%= visit.visit_date.strftime("%d.%m.%Y") %></p>
 
                 <% if visit.veterinarian.present? %>
                   <p>Veterinārārsts: <%= visit.veterinarian %></p>

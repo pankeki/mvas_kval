@@ -1,0 +1,92 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-pet-show-page">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1><%= @pet.name %></h1>
+        <p class="header-description">
+          Mājdzīvnieka informācija un tā īpašnieka dati.
+        </p>
+      </div>
+    </header>
+
+    <section class="admin-pet-show-card">
+      <div class="admin-pet-profile">
+        <% if @pet.image.attached? %>
+          <%= image_tag @pet.image, class: "admin-pet-profile-image", alt: @pet.name %>
+        <% else %>
+          <div class="admin-pet-profile-avatar">
+            <%= @pet.name.first.upcase %>
+          </div>
+        <% end %>
+
+        <div class="admin-pet-profile-info">
+          <h2><%= @pet.name %></h2>
+          <p><%= @pet.species %></p>
+          <span class="admin-pet-breed">
+            <%= @pet.breed.presence || "Šķirne nav norādīta" %>
+          </span>
+        </div>
+      </div>
+
+      <div class="admin-pet-info-section">
+        <h2>Pamatinformācija</h2>
+
+        <div class="admin-pet-info-grid">
+          <div class="admin-pet-info-item">
+            <span>Suga</span>
+            <strong><%= @pet.species %></strong>
+          </div>
+
+          <div class="admin-pet-info-item">
+            <span>Šķirne</span>
+            <strong><%= @pet.breed.presence || "Nav norādīta" %></strong>
+          </div>
+
+          <div class="admin-pet-info-item">
+            <span>Dzimums</span>
+            <strong><%= @pet.gender %></strong>
+          </div>
+
+          <div class="admin-pet-info-item">
+            <span>Dzimšanas datums</span>
+            <strong>
+              <%= @pet.birth_date.present? ? l(@pet.birth_date, format: "%d.%m.%Y") : "Nav norādīts" %>
+            </strong>
+          </div>
+
+          <div class="admin-pet-info-item">
+            <span>Mikročipa numurs</span>
+            <strong><%= @pet.microchip_number.presence || "Nav norādīts" %></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-pet-info-section">
+        <h2>Īpašnieks</h2>
+
+        <div class="admin-pet-owner">
+          <div class="admin-pet-owner-avatar">
+            <%= @pet.user.first_name.first.upcase %>
+          </div>
+
+          <div class="admin-pet-owner-info">
+            <strong>
+              <%= @pet.user.first_name %> <%= @pet.user.last_name %>
+            </strong>
+            <span><%= @pet.user.email %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-pet-show-actions">
+        <%= link_to "Atpakaļ uz sarakstu",
+                    admin_pets_path,
+                    class: "admin-view-button" %>
+      </div>
+    </section>
+  </main>
+</div>

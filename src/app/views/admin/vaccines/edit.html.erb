@@ -1,0 +1,26 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-vaccine-form-page">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Rediģēt vakcīnu</h1>
+        <p class="header-description">
+          Maini vakcīnas nosaukumu vai aprakstu.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <h2><%= @vaccine.name %></h2>
+      </div>
+
+      <div class="admin-form-card">
+        <%= render "form", vaccine: @vaccine %>
+      </div>
+    </section>
+  </main>
+</div>

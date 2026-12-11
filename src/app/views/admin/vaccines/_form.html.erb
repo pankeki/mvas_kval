@@ -1,0 +1,35 @@
+<%= form_with model: [:admin, vaccine] do |form| %>
+  <% if vaccine.errors.any? %>
+    <div class="form-errors">
+      <h3>Neizdevās saglabāt vakcīnu:</h3>
+      <ul>
+        <% vaccine.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name, "Vakcīnas nosaukums" %>
+    <%= form.text_field :name,
+                        placeholder: "Ievadi vakcīnas nosaukumu",
+                        required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :description, "Apraksts" %>
+    <%= form.text_area :description,
+                       rows: 4,
+                       placeholder: "Papildu informācija par vakcīnu..." %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit vaccine.new_record? ? "Pievienot vakcīnu" : "Saglabāt izmaiņas",
+                    class: "primary-button" %>
+
+    <%= link_to "Atcelt",
+                admin_vaccines_path,
+                class: "admin-view-button" %>
+  </div>
+<% end %>

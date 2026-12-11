@@ -1,11 +1,15 @@
 .sidebar {
     width: var(--sidebar-width);
+    height: 100vh;
     min-height: 100vh;
+    box-sizing: border-box;
+    overflow-y: auto;
     background-color: var(--color-surface);
     border-right: 1px solid var(--color-border);
     padding: 28px 18px;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 }
 
 .sidebar-logo {
@@ -81,4 +85,95 @@
     color: var(--color-muted);
     font-size: 11px;
     margin-top: 4px;
+}
+
+.sidebar-user-menu {
+    position: relative;
+    margin-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.sidebar-profile {
+    cursor: pointer;
+    position: relative;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.sidebar-profile:hover,
+.sidebar-user-menu:focus-within .sidebar-profile {
+    background: var(--color-background);
+}
+
+.sidebar-profile-arrow {
+    margin-left: auto;
+    color: var(--color-muted);
+    font-size: 15px;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-user-menu:hover .sidebar-profile-arrow,
+.sidebar-user-menu:focus-within .sidebar-profile-arrow {
+    transform: rotate(180deg);
+}
+
+
+.sidebar-user-menu {
+    position: relative;
+    margin-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.sidebar-user-dropdown {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    padding: 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    z-index: 20;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.sidebar-user-menu:hover .sidebar-user-dropdown,
+.sidebar-user-menu:focus-within .sidebar-user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.sidebar-dropdown-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    color: var(--color-muted);
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-dropdown-link:hover {
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.logout-dropdown-link {
+    margin-top: 2px;
 }

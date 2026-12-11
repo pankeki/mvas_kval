@@ -1,0 +1,96 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-vaccination-show-page">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Vakcinācijas informācija</h1>
+        <p class="header-description">
+          Detalizēta informācija par reģistrēto vakcināciju.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="details-card">
+        <h2>Vakcinācijas dati</h2>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span>Vakcīna</span>
+            <strong><%= @vaccination.vaccine.name %></strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Mājdzīvnieks</span>
+            <strong>
+              <%= link_to @vaccination.pet.name,
+                          admin_pet_path(@vaccination.pet) %>
+            </strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Suga</span>
+            <strong><%= @vaccination.pet.species %></strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Īpašnieks</span>
+            <strong>
+              <%= @vaccination.pet.user.first_name %>
+              <%= @vaccination.pet.user.last_name %>
+            </strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Īpašnieka e-pasts</span>
+            <strong><%= @vaccination.pet.user.email %></strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Vakcinācijas datums</span>
+            <strong>
+              <%= l(@vaccination.vaccination_date, format: "%d.%m.%Y") %>
+            </strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Nākamās vakcinācijas datums</span>
+            <strong>
+              <%= @vaccination.next_vaccination_date.present? ? l(@vaccination.next_vaccination_date, format: "%d.%m.%Y") : "Nav norādīts" %>
+            </strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Veterinārārsts</span>
+            <strong>
+              <%= @vaccination.vet_visit&.veterinarian.presence || "Nav norādīts" %>
+            </strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Klīnika</span>
+            <strong>
+              <%= @vaccination.vet_visit&.clinic.presence || "Nav norādīta" %>
+            </strong>
+          </div>
+        </div>
+
+        <div class="detail-item vaccination-notes">
+          <span>Piezīmes</span>
+          <p>
+            <%= @vaccination.notes.presence || "Nav norādītas piezīmes" %>
+          </p>
+        </div>
+
+        <div class="details-actions">
+          <%= link_to "Atpakaļ uz vakcinācijām",
+                      admin_vaccinations_path,
+                      class: "btn-secondary" %>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,102 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-dashboard-page">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">PETCARE ADMINISTRĀCIJA</p>
+        <h1>Sveicināti, <%= current_user.first_name %>!</h1>
+        <p class="header-description">
+          Pārvaldi PetCare sistēmu un pārskati reģistrēto informāciju.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section admin-dashboard-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PĀRVALDĪBA</p>
+          <h2>Sistēmas sadaļas</h2>
+          <p>Izvēlies sadaļu, kuru vēlies pārvaldīt.</p>
+        </div>
+
+        <span class="admin-section-count">07 sadaļas</span>
+      </div>
+
+      <div class="stats-grid admin-dashboard-grid">
+
+        <%= link_to admin_users_path, class: "stat-card" do %>
+          <div class="stat-icon pink">♙</div>
+          <span class="admin-card-arrow">↗</span>
+          <div>
+            <small>LIETOTĀJI</small>
+            <p>Lietotāji</p>
+            <span>Lietotāju kontu un piekļuves pārvaldība.</span>
+          </div>
+        <% end %>
+
+        <%= link_to admin_pets_path, class: "stat-card" do %>
+          <div class="stat-icon peach">♡</div>
+          <span class="admin-card-arrow">↗</span>
+          <div>
+            <small>MĀJDZĪVNIEKI</small>
+            <p>Mājdzīvnieki</p>
+            <span>Reģistrēto mājdzīvnieku informācijas pārskats.</span>
+          </div>
+        <% end %>
+
+        <%= link_to admin_vaccinations_path, class: "stat-card" do %>
+          <div class="stat-icon lavender">✚</div>
+          <span class="admin-card-arrow">↗</span>
+          <div>
+            <small>VESELĪBA</small>
+            <p>Vakcinācijas</p>
+            <span>Vakcināciju ierakstu un datumu pārvaldība.</span>
+          </div>
+        <% end %>
+
+        <%= link_to admin_vet_visits_path, class: "stat-card" do %>
+          <div class="stat-icon green">▣</div>
+          <span class="admin-card-arrow">↗</span>
+          <div>
+            <small>VESELĪBA</small>
+            <p>Veterinārārsta apmeklējumi</p>
+            <span>Reģistrēto apmeklējumu un veselības datu pārskats.</span>
+          </div>
+        <% end %>
+
+        <%= link_to admin_medication_courses_path, class: "stat-card" do %>
+          <div class="stat-icon peach">♧</div>
+          <span class="admin-card-arrow">↗</span>
+          <div>
+            <small>VESELĪBA</small>
+            <p>Medikamenti</p>
+            <span>Medikamentu kataloga un kursu pārvaldība.</span>
+          </div>
+        <% end %>
+
+        <%= link_to admin_notifications_path, class: "stat-card" do %>
+          <div class="stat-icon lavender">♧</div>
+          <span class="admin-card-arrow">↗</span>
+          <div>
+            <small>KOMUNIKĀCIJA</small>
+            <p>Paziņojumi</p>
+            <span>Lietotājiem nosūtīto paziņojumu pārskats.</span>
+          </div>
+        <% end %>
+
+        <%= link_to admin_system_configurations_path, class: "stat-card" do %>
+          <div class="stat-icon green">⚙</div>
+          <span class="admin-card-arrow">↗</span>
+          <div>
+            <small>SISTĒMA</small>
+            <p>Sistēmas konfigurācija</p>
+            <span>Sistēmas iestatījumu pārvaldība.</span>
+          </div>
+        <% end %>
+
+      </div>
+    </section>
+  </main>
+</div>

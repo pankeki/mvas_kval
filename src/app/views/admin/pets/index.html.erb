@@ -1,0 +1,58 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Mājdzīvnieku pārvaldība</h1>
+        <p class="header-description">
+          Apskati visus sistēmā reģistrētos mājdzīvniekus un to īpašniekus.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Reģistrētie mājdzīvnieki</h2>
+          <p>Kopā sistēmā: <%= @pets.count %> mājdzīvnieki</p>
+        </div>
+      </div>
+
+      <div class="admin-users-list">
+        <% if @pets.any? %>
+          <% @pets.each do |pet| %>
+            <article class="admin-user-card">
+              <div class="admin-user-info">
+                <div class="admin-user-avatar">
+                  <%= pet.name.first.upcase %>
+                </div>
+
+                <div>
+                  <h3><%= pet.name %></h3>
+                  <p>
+                    <%= pet.species %>
+                    <%= "· #{pet.breed}" if pet.breed.present? %>
+                  </p>
+                  <span class="admin-user-role">
+                    Īpašnieks: <%= pet.user.first_name %> <%= pet.user.last_name %>
+                  </span>
+                </div>
+              </div>
+
+              <div class="admin-user-actions">
+                <%= link_to "Apskatīt",
+                            admin_pet_path(pet),
+                            class: "admin-view-button" %>
+              </div>
+            </article>
+          <% end %>
+        <% else %>
+          <p>Sistēmā vēl nav reģistrēts neviens mājdzīvnieks.</p>
+        <% end %>
+      </div>
+    </section>
+  </main>
+</div>

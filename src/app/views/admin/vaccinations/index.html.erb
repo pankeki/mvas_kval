@@ -1,0 +1,153 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Vakcināciju pārvaldība</h1>
+        <p class="header-description">
+          Apskati visu sistēmas mājdzīvnieku reģistrētās vakcinācijas.
+        </p>
+      </div>
+
+      <%= link_to "✚ Vakcīnu katalogs",
+                  admin_vaccines_path,
+                  class: "primary-button" %>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Gaidāmās vakcinācijas</h2>
+          <p>
+            Kopā: <%= @upcoming_vaccinations.count %> gaidāmās vakcinācijas
+          </p>
+        </div>
+      </div>
+
+      <div class="vaccination-list">
+        <% if @upcoming_vaccinations.any? %>
+          <% @upcoming_vaccinations.each do |vaccination| %>
+            <div class="vaccination-card">
+              <div class="vaccination-icon">
+                <% if vaccination.pet.image.attached? %>
+                  <%= image_tag vaccination.pet.image,
+                                alt: vaccination.pet.name,
+                                class: "vaccination-pet-photo" %>
+                <% else %>
+                  <%= vaccination.pet.species == "Kaķis" ? "🐱" :
+                        vaccination.pet.species == "Suns" ? "🐶" : "🐾" %>
+                <% end %>
+              </div>
+
+              <div class="vaccination-info">
+                <span class="pet-type">
+                  <%= vaccination.pet.name.upcase %>
+                  · <%= vaccination.pet.species.upcase %>
+                </span>
+
+                <h3><%= vaccination.vaccine.name %></h3>
+
+                <p>
+                  Īpašnieks:
+                  <%= vaccination.pet.user.first_name %>
+                  <%= vaccination.pet.user.last_name %>
+                </p>
+
+                <p>
+                  Nākamā vakcinācija:
+                  <%= vaccination.next_vaccination_date.strftime("%d.%m.%Y") %>
+                </p>
+              </div>
+
+              <span class="vaccination-status planned">
+                Gaidāma
+              </span>
+
+              <%= link_to "Apskatīt",
+                          admin_vaccination_path(vaccination),
+                          class: "admin-view-button" %>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="empty-state">
+            <h3>Nav gaidāmo vakcināciju</h3>
+            <p>Pašlaik nav ieplānotu nākamo vakcināciju.</p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Reģistrētās vakcinācijas</h2>
+          <p>Kopā sistēmā: <%= @vaccinations.count %> vakcinācijas</p>
+        </div>
+      </div>
+
+      <div class="vaccination-list">
+        <% if @vaccinations.any? %>
+          <% @vaccinations.each do |vaccination| %>
+            <div class="vaccination-card">
+              <div class="vaccination-icon">
+                <% if vaccination.pet.image.attached? %>
+                  <%= image_tag vaccination.pet.image,
+                                alt: vaccination.pet.name,
+                                class: "vaccination-pet-photo" %>
+                <% else %>
+                  <%= vaccination.pet.species == "Kaķis" ? "🐱" :
+                        vaccination.pet.species == "Suns" ? "🐶" : "🐾" %>
+                <% end %>
+              </div>
+
+              <div class="vaccination-info">
+                <span class="pet-type">
+                  <%= vaccination.pet.name.upcase %>
+                  · <%= vaccination.pet.species.upcase %>
+                </span>
+
+                <h3><%= vaccination.vaccine.name %></h3>
+
+                <p>
+                  Īpašnieks:
+                  <%= vaccination.pet.user.first_name %>
+                  <%= vaccination.pet.user.last_name %>
+                </p>
+
+                <p>
+                  Vakcinācijas datums:
+                  <%= vaccination.vaccination_date.strftime("%d.%m.%Y") %>
+                </p>
+
+                <% if vaccination.next_vaccination_date.present? %>
+                  <p>
+                    Nākamā vakcinācija:
+                    <%= vaccination.next_vaccination_date.strftime("%d.%m.%Y") %>
+                  </p>
+                <% end %>
+              </div>
+
+              <% if vaccination.vaccination_date <= Date.current %>
+                <span class="vaccination-status completed">Veikta</span>
+              <% else %>
+                <span class="vaccination-status planned">Plānota</span>
+              <% end %>
+
+              <%= link_to "Apskatīt",
+                          admin_vaccination_path(vaccination),
+                          class: "admin-view-button" %>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="empty-state">
+            <h3>Vēl nav vakcināciju ierakstu</h3>
+            <p>Sistēmā pašlaik nav reģistrēta neviena vakcinācija.</p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </main>
+</div>

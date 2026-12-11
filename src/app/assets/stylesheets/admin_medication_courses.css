@@ -1,0 +1,194 @@
+.admin-medication-course-show-page {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+.admin-medication-course-show-page .dashboard-header {
+    margin-bottom: 28px;
+}
+
+.admin-medication-course-show-page .details-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.admin-medication-course-show-page .details-card h2 {
+    margin: 0 0 26px;
+    color: var(--color-text);
+    font-size: 19px;
+}
+
+.admin-medication-course-show-page .details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 30px;
+}
+
+.admin-medication-course-show-page .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-medication-course-show-page .detail-item span {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.admin-medication-course-show-page .detail-item strong {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-medication-course-show-page .detail-item p {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.admin-medication-course-show-page .detail-item a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: #d9bfc5;
+    text-underline-offset: 3px;
+}
+
+.admin-medication-course-show-page .detail-item a:hover {
+    color: var(--color-primary);
+}
+
+.admin-medication-course-show-page .admin-course-extra-detail {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+.admin-medication-course-show-page .details-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+.admin-medication-course-show-page .details-actions .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.admin-medication-course-show-page .details-actions .btn-secondary:hover {
+    background: #f7eeee;
+}
+
+@media (max-width: 700px) {
+    .admin-medication-course-show-page {
+        padding: 20px;
+    }
+
+    .admin-medication-course-show-page .details-card {
+        padding: 22px;
+    }
+
+    .admin-medication-course-show-page .details-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.admin-medication-courses-page {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+.admin-medication-courses-page .dashboard-header {
+    margin-bottom: 26px;
+}
+
+.admin-medication-courses-page .admin-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #eee4e4;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.admin-medication-courses-page .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-medication-courses-page .admin-table th {
+    padding: 16px 18px;
+    background: #f8f2f2;
+    color: #554747;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-medication-courses-page .admin-table td {
+    padding: 16px 18px;
+    border-top: 1px solid #f0e8e8;
+    color: #625858;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.admin-medication-courses-page .admin-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-medication-courses-page .admin-table tbody tr:hover {
+    background: #fcf8f8;
+}
+
+.admin-medication-courses-page .admin-table td strong {
+    color: #403737;
+}
+
+.admin-medication-courses-page .admin-table-actions {
+    white-space: nowrap;
+}
+
+.admin-medication-courses-page .empty-state {
+    padding: 40px 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #e8cccc;
+    border-radius: 14px;
+}
+
+@media (max-width: 700px) {
+    .admin-medication-courses-page {
+        padding: 20px;
+    }
+}

@@ -1,3 +1,256 @@
+.health-history-page {
+    max-width: 1500px;
+}
+
+.health-history-page .dashboard-section {
+    margin-top: 28px;
+    padding: 26px 28px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: 0 3px 12px rgba(40, 30, 30, 0.035);
+}
+
+.health-history-page .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.health-history-page .section-heading h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 650;
+    color: var(--color-text);
+}
+
+.health-history-page .section-heading p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.health-history-page .dashboard-section > h3 {
+    margin: 28px 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.health-history-page .dashboard-section > h3:first-of-type {
+    margin-top: 0;
+}
+
+.health-history-page .vaccination-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.health-history-page .vaccination-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 20px;
+    background: #fcf9f9;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    transition: border-color 0.2s, background 0.2s,
+    transform 0.2s;
+}
+
+.health-history-page .vaccination-card:hover {
+    background: #fffafa;
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+.health-history-page .vaccination-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.health-history-page .vaccination-info h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--color-text);
+}
+
+.health-history-page .vaccination-info p {
+    margin: 5px 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.health-history-page .admin-view-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: #f7eeee;
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.health-history-page .admin-view-button:hover {
+    background: #f0e2e5;
+    border-color: var(--color-primary);
+}
+
+.health-history-page .dashboard-section > p {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.health-history-page .empty-state {
+    margin-top: 28px;
+    padding: 50px 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.health-history-page .empty-state h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: var(--color-text);
+}
+
+.health-history-page .empty-state p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .health-history-page .dashboard-section {
+        padding: 20px 16px;
+    }
+
+    .health-history-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .health-history-page .vaccination-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .health-history-page .admin-view-button {
+        width: 100%;
+    }
+}
+
+.health-history-page .health-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.health-history-page .health-history-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 22px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.health-history-page .health-history-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+.health-history-page .health-history-date {
+    flex-shrink: 0;
+    min-width: 105px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #f7eeee;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.health-history-page .health-history-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.health-history-page .health-history-type {
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.health-history-page .health-history-content h3 {
+    margin: 6px 0 12px;
+    font-size: 17px;
+    color: var(--color-text);
+}
+
+.health-history-page .health-history-content p {
+    margin: 5px 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.health-history-page .health-history-empty {
+    padding: 45px 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.health-history-page .health-history-empty h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: var(--color-text);
+}
+
+.health-history-page .health-history-empty p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .health-history-page .health-history-card {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .health-history-page .health-history-date {
+        min-width: auto;
+    }
+}
+
 .health-history-selector {
     display: flex;
     justify-content: space-between;
@@ -13,6 +266,7 @@
 .health-history-selector h3 {
     margin: 0 0 7px;
     font-size: 17px;
+    color: var(--color-text);
 }
 
 .health-history-selector p {
@@ -47,92 +301,13 @@
     border-color: var(--color-primary);
 }
 
-.health-history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 20px;
-}
-
-.health-history-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 22px;
-    padding: 22px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-}
-
-.health-history-date {
-    flex-shrink: 0;
-    min-width: 105px;
-    padding: 9px 12px;
-    border-radius: 8px;
-    background: #f7eeee;
-    color: var(--color-text);
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-}
-
-.health-history-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.health-history-type {
-    color: var(--color-muted);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.health-history-content h3 {
-    margin: 6px 0 12px;
-    font-size: 17px;
-}
-
-.health-history-content p {
-    margin: 5px 0;
-    color: var(--color-muted);
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.health-history-empty {
-    padding: 45px 24px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    text-align: center;
-}
-
-.health-history-empty h3 {
-    margin: 0 0 10px;
-    font-size: 17px;
-}
-
-.health-history-empty p {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 14px;
-    line-height: 1.5;
-}
-
 @media (max-width: 700px) {
     .health-history-selector {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .health-history-card {
-        flex-direction: column;
-        gap: 14px;
-    }
-
-    .health-history-date {
-        min-width: auto;
+    .health-history-pet-links {
+        width: 100%;
     }
 }

@@ -1,0 +1,49 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1><%= @vaccine.name %></h1>
+        <p class="header-description">
+          Informācija par vakcīnu un tās izmantošanu sistēmā.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <h2>Vakcīnas informācija</h2>
+      </div>
+
+      <div class="admin-user-card">
+        <div class="admin-user-info">
+          <div class="admin-user-avatar">✚</div>
+
+          <div>
+            <h3><%= @vaccine.name %></h3>
+            <p>
+              <%= @vaccine.description.presence || "Apraksts nav norādīts." %>
+            </p>
+            <span class="admin-user-role">
+              Izmantota vakcinācijās:
+              <%= @vaccine.vaccinations.count %> reizes
+            </span>
+          </div>
+        </div>
+
+        <div class="admin-user-actions">
+          <%= link_to "Rediģēt",
+                      edit_admin_vaccine_path(@vaccine),
+                      class: "admin-view-button" %>
+
+          <%= link_to "Atpakaļ uz katalogu",
+                      admin_vaccines_path,
+                      class: "admin-view-button" %>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

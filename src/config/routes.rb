@@ -54,8 +54,20 @@ Rails.application.routes.draw do
   get "settings", to: "settings#index", as: :settings
 
   namespace :admin do
-    resources :users, only: [:index, :show, :edit, :update, :destroy]
+    root "dashboard#index"
 
+    resources :users, only: [:index, :show, :edit, :update, :destroy]
+    resources :pets, only: [:index, :show]
     resources :system_configurations, only: [:index, :update]
+    resources :vaccinations, only: [:index, :show]
+    resources :vet_visits, only: [:index, :show] do
+      collection do
+        get :health_history
+      end
+    end
+    resources :medication_courses, only: [:index, :show]
+    resources :notifications, only: [:index, :show]
+    resources :vaccines
+    resources :medications
   end
 end

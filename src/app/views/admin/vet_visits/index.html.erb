@@ -1,0 +1,81 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-vet-visits-page">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Veterinārārsta apmeklējumi</h1>
+        <p class="header-description">
+          Visu sistēmā reģistrēto veterinārārsta apmeklējumu pārskats.
+        </p>
+      </div>
+
+      <%= link_to "Veselības vēsture",
+                  health_history_admin_vet_visits_path,
+                  class: "primary-button" %>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Reģistrētie apmeklējumi</h2>
+          <p>Kopā sistēmā: <%= @vet_visits.count %> apmeklējumi</p>
+        </div>
+      </div>
+
+      <% if @vet_visits.any? %>
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+            <tr>
+              <th>Mājdzīvnieks</th>
+              <th>Īpašnieks</th>
+              <th>Veterinārārsts</th>
+              <th>Klīnika</th>
+              <th>Apmeklējuma datums</th>
+              <th>Darbības</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <% @vet_visits.each do |visit| %>
+              <tr>
+                <td>
+                  <strong><%= visit.pet.name %></strong>
+                </td>
+
+                <td>
+                  <%= visit.pet.user.first_name %>
+                  <%= visit.pet.user.last_name %>
+                </td>
+
+                <td><%= visit.veterinarian %></td>
+                <td><%= visit.clinic %></td>
+
+                <td>
+                  <%= visit.visit_date.strftime("%d.%m.%Y") %>
+                </td>
+
+                <td class="admin-table-actions">
+                  <%= link_to "Apskatīt",
+                              admin_vet_visit_path(visit),
+                              class: "btn-secondary" %>
+                </td>
+              </tr>
+            <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <h3>Nav reģistrētu apmeklējumu</h3>
+          <p>
+            Sistēmā pagaidām nav pievienots neviens veterinārārsta apmeklējums.
+          </p>
+        </div>
+      <% end %>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,303 @@
+.admin-vet-visits-page {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 32px;
+}
+
+.admin-vet-visits-page .dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.admin-vet-visits-page .eyebrow {
+    margin: 0 0 9px;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.admin-vet-visits-page .dashboard-header h1 {
+    margin: 0 0 8px;
+    color: var(--color-text);
+    font-size: 28px;
+}
+
+.admin-vet-visits-page .header-description {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.admin-vet-visits-page .primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 11px 18px;
+    border: 1px solid #e8cccc;
+    border-radius: 9px;
+    background: #f7eeee;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.admin-vet-visits-page .primary-button:hover {
+    background: #f0e2e2;
+}
+
+.admin-vet-visits-page .dashboard-section {
+    width: 100%;
+}
+
+.admin-vet-visits-page .section-heading {
+    margin-bottom: 20px;
+}
+
+.admin-vet-visits-page .section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--color-text);
+    font-size: 19px;
+}
+
+.admin-vet-visits-page .section-heading p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.admin-vet-visits-page .admin-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.admin-vet-visits-page .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-vet-visits-page .admin-table th {
+    padding: 16px 18px;
+    background: #f8f2f2;
+    color: #554747;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-vet-visits-page .admin-table td {
+    padding: 16px 18px;
+    border-top: 1px solid #f0e8e8;
+    color: #625858;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.admin-vet-visits-page .admin-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-vet-visits-page .admin-table tbody tr:hover {
+    background: #fcf8f8;
+}
+
+.admin-vet-visits-page .admin-table td strong {
+    color: #403737;
+}
+
+.admin-vet-visits-page .admin-table-actions {
+    white-space: nowrap;
+}
+
+.admin-vet-visits-page .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.admin-vet-visits-page .btn-secondary:hover {
+    background: #f7eeee;
+}
+
+.admin-vet-visits-page .empty-state {
+    padding: 40px 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #e8cccc;
+    border-radius: 14px;
+}
+
+.admin-vet-visits-page .empty-state h3 {
+    margin: 0 0 8px;
+    color: var(--color-text);
+}
+
+.admin-vet-visits-page .empty-state p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .admin-vet-visits-page {
+        padding: 20px;
+    }
+
+    .admin-vet-visits-page .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.admin-vet-visit-show-page {
+    min-width: 0;
+}
+
+.admin-vet-visit-show-page .dashboard-header {
+    margin-bottom: 28px;
+}
+
+.admin-vet-visit-show-page .dashboard-header h1 {
+    margin: 0 0 8px;
+}
+
+.admin-vet-visit-show-page .dashboard-section {
+    max-width: 1000px;
+}
+
+.admin-vet-visit-show-page .details-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #eee4e4;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.admin-vet-visit-show-page .details-card h2 {
+    margin: 0 0 26px;
+    color: #403737;
+    font-size: 20px;
+}
+
+.admin-vet-visit-show-page .details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+}
+
+.admin-vet-visit-show-page .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-vet-visit-show-page .detail-item span {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.admin-vet-visit-show-page .detail-item strong {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-vet-visit-show-page .detail-item a {
+    color: #9b7079;
+    text-decoration: none;
+}
+
+.admin-vet-visit-show-page .detail-item a:hover {
+    text-decoration: underline;
+}
+
+.admin-vet-visit-show-page .details-grid + .detail-item {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #f0e8e8;
+}
+
+.admin-vet-visit-show-page .detail-item p {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.admin-vet-visit-show-page .details-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #f0e8e8;
+}
+
+.admin-vet-visit-show-page .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.admin-vet-visit-show-page .btn-secondary:hover {
+    background: #f7eeee;
+}
+
+@media (max-width: 650px) {
+    .admin-vet-visit-show-page .details-card {
+        padding: 20px;
+    }
+
+    .admin-vet-visit-show-page .details-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.admin-vet-visit-show-page .dashboard-section {
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.admin-vet-visit-show-page .dashboard-header {
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}

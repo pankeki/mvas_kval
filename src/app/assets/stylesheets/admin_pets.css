@@ -1,0 +1,157 @@
+.admin-pet-show-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.admin-pet-show-page .dashboard-header {
+    width: 100%;
+    max-width: 1050px;
+}
+
+.admin-pet-show-card {
+    width: 100%;
+    max-width: 1050px;
+    box-sizing: border-box;
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #eee5e8);
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 4px 18px rgba(40, 30, 35, 0.04);
+}
+
+.admin-pet-profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--color-border, #eee5e8);
+}
+
+.admin-pet-profile-image,
+.admin-pet-profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 18px;
+    flex-shrink: 0;
+}
+
+.admin-pet-profile-image {
+    object-fit: cover;
+}
+
+.admin-pet-profile-avatar,
+.admin-pet-owner-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6edef;
+    color: #59464c;
+    font-weight: 700;
+    font-size: 32px;
+}
+
+.admin-pet-profile-info h2 {
+    margin: 0 0 5px;
+    font-size: 23px;
+}
+
+.admin-pet-profile-info p {
+    margin: 0 0 10px;
+    color: var(--color-text-secondary, #888);
+}
+
+.admin-pet-breed {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #f6edef;
+    color: #755c64;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-pet-info-section {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--color-border, #eee5e8);
+}
+
+.admin-pet-info-section h2 {
+    margin: 0 0 22px;
+    font-size: 19px;
+}
+
+.admin-pet-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+}
+
+.admin-pet-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.admin-pet-info-item span {
+    color: var(--color-text-secondary, #888);
+    font-size: 13px;
+}
+
+.admin-pet-info-item strong {
+    color: var(--color-text, #333);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-pet-owner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-pet-owner-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.admin-pet-owner-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-pet-owner-info strong {
+    font-size: 14px;
+}
+
+.admin-pet-owner-info span {
+    color: var(--color-text-secondary, #888);
+    font-size: 13px;
+}
+
+.admin-pet-show-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 24px;
+}
+
+@media (max-width: 650px) {
+    .admin-pet-show-card {
+        padding: 22px;
+    }
+
+    .admin-pet-info-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .admin-pet-profile-image,
+    .admin-pet-profile-avatar {
+        width: 76px;
+        height: 76px;
+    }
+}

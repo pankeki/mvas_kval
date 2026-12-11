@@ -1,0 +1,79 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">ADMINISTRATORA PANELIS</p>
+        <h1>Vakcīnu katalogs</h1>
+        <p class="header-description">
+          Pārvaldi sistēmā pieejamās vakcīnas.
+        </p>
+      </div>
+    </header>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Pieejamās vakcīnas</h2>
+          <p>Kopā katalogā: <%= @vaccines.count %> vakcīnas</p>
+        </div>
+
+        <%= link_to "+ Pievienot vakcīnu",
+                    new_admin_vaccine_path,
+                    class: "primary-button" %>
+      </div>
+
+      <div class="admin-users-list">
+        <% if @vaccines.any? %>
+          <% @vaccines.each do |vaccine| %>
+            <article class="admin-user-card">
+              <div class="admin-user-info">
+                <div class="admin-user-avatar">✚</div>
+
+                <div>
+                  <h3><%= vaccine.name %></h3>
+
+                  <p>
+                    <%= vaccine.description.presence || "Apraksts nav norādīts" %>
+                  </p>
+
+                  <span class="admin-user-role">
+                    Izmantota vakcinācijās:
+                    <%= vaccine.vaccinations.size %> reizes
+                  </span>
+                </div>
+              </div>
+
+              <div class="admin-user-actions">
+                <%= link_to "Apskatīt",
+                            admin_vaccine_path(vaccine),
+                            class: "admin-view-button" %>
+
+                <%= link_to "Rediģēt",
+                            edit_admin_vaccine_path(vaccine),
+                            class: "admin-view-button" %>
+
+                <%= button_to "Dzēst",
+                              admin_vaccine_path(vaccine),
+                              method: :delete,
+                              class: "danger-button",
+                              form: {
+                                data: {
+                                  turbo_confirm: "Vai tiešām vēlies dzēst šo vakcīnu?"
+                                }
+                              } %>
+              </div>
+            </article>
+          <% end %>
+        <% else %>
+          <div class="empty-state">
+            <h3>Katalogā vēl nav vakcīnu</h3>
+            <p>Pievieno pirmo vakcīnu, lai tā būtu pieejama sistēmā.</p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </main>
+</div>

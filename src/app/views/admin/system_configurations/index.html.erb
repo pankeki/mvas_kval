@@ -1,23 +1,6 @@
 <div class="app-layout">
-  <aside class="sidebar">
-    <div class="sidebar-logo">
-      <span>PetCare</span>
-    </div>
 
-    <nav class="sidebar-nav">
-      <%= link_to root_path, class: "sidebar-link" do %>
-        <span>⌂</span> Sākums
-      <% end %>
-
-      <%= link_to admin_users_path, class: "sidebar-link" do %>
-        <span>♙</span> Lietotāji
-      <% end %>
-
-      <%= link_to admin_system_configurations_path, class: "sidebar-link active" do %>
-        <span>⚙</span> Sistēmas konfigurācija
-      <% end %>
-    </nav>
-  </aside>
+  <%= render "shared/admin_sidebar" %>
 
   <main class="main-content admin-config-page">
     <header class="dashboard-header">

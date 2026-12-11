@@ -7,9 +7,16 @@
 @import "notification.css";
 @import "settings.css";
 @import "health_history.css";
+@import "profile.css";
 
 @import "admin.css";
 @import "flash.css";
+@import "admin_medications.css";
+@import "admin_medication_courses.css";
+@import "admin_vet_visits.css";
+@import "admin_vaccinations.css";
+@import "admin_pets.css";
+@import "admin_system_configurations.css";
 
 @import "authentication.css";
 

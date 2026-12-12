@@ -1,0 +1,18 @@
+<div class="admin-medications-page admin-medication-form-page">
+  <div class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h2>Pievienot medikamentu</h2>
+        <p>Pievieno jaunu medikamentu sistēmas katalogam.</p>
+      </div>
+
+      <%= link_to "Atpakaļ uz katalogu",
+                  admin_medications_path,
+                  class: "admin-view-button" %>
+    </div>
+
+    <div class="admin-medication-form-card">
+      <%= render "form" %>
+    </div>
+  </div>
+</div>

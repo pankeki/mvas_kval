@@ -1,0 +1,86 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-medication-course-show-page">
+    <div class="dashboard-header">
+      <div>
+        <h1>Medikamenta kurss</h1>
+        <p>Detalizēta informācija par reģistrēto medikamentu.</p>
+      </div>
+    </div>
+
+    <div class="details-card">
+      <h2>Informācija par medikamentu</h2>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span>Medikaments</span>
+          <strong><%= @medication_course.medication.name %></strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Mājdzīvnieks</span>
+          <strong>
+            <%= link_to @medication_course.pet.name,
+                        admin_pet_path(@medication_course.pet) %>
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Īpašnieks</span>
+          <strong>
+            <%= @medication_course.pet.user.first_name %>
+            <%= @medication_course.pet.user.last_name %>
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Deva</span>
+          <strong><%= @medication_course.dose %></strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Lietošanas biežums</span>
+          <strong><%= @medication_course.frequency %></strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Sākuma datums</span>
+          <strong><%= @medication_course.start_date.strftime("%d.%m.%Y") %></strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Beigu datums</span>
+          <strong>
+            <%= @medication_course.end_date.present? ? @medication_course.end_date.strftime("%d.%m.%Y") : "Nav norādīts" %>
+          </strong>
+        </div>
+      </div>
+
+      <div class="detail-item admin-course-extra-detail">
+        <span>Saistītais veterinārārsta apmeklējums</span>
+
+        <% if @medication_course.vet_visit.present? %>
+          <strong>
+            <%= @medication_course.vet_visit.veterinarian %>
+            — <%= @medication_course.vet_visit.visit_date.strftime("%d.%m.%Y") %>
+          </strong>
+        <% else %>
+          <p>Nav piesaistīts veterinārārsta apmeklējums.</p>
+        <% end %>
+      </div>
+
+      <div class="detail-item admin-course-extra-detail">
+        <span>Piezīmes</span>
+        <p><%= @medication_course.notes.presence || "Nav pievienotu piezīmju" %></p>
+      </div>
+
+      <div class="details-actions">
+        <%= link_to "Atpakaļ",
+                    admin_medication_courses_path,
+                    class: "btn-secondary" %>
+      </div>
+    </div>
+  </main>
+</div>

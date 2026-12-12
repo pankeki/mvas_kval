@@ -1,0 +1,51 @@
+<div class="dashboard-section admin-medication-show-page">
+  <div class="section-heading">
+    <div>
+      <h2><%= @medication.name %></h2>
+      <p>Medikamenta informācija katalogā.</p>
+    </div>
+
+    <div class="section-actions">
+      <%= link_to "Labot",
+                  edit_admin_medication_path(@medication),
+                  class: "admin-view-button" %>
+
+      <%= link_to "Atpakaļ uz katalogu",
+                  admin_medications_path,
+                  class: "admin-view-button" %>
+    </div>
+  </div>
+
+  <div class="medication-details-card">
+    <div class="medication-details-grid">
+      <div class="medication-detail-item">
+        <span>Medikamenta nosaukums</span>
+        <strong><%= @medication.name %></strong>
+      </div>
+
+      <div class="medication-detail-item">
+        <span>Apraksts</span>
+        <div class="medication-description">
+          <%= simple_format(
+                @medication.description.presence ||
+                "Apraksts nav pievienots."
+              ) %>
+        </div>
+      </div>
+    </div>
+
+    <div class="medication-details-footer">
+      <p>Šo medikamentu iespējams izņemt no sistēmas kataloga.</p>
+
+      <%= button_to "Dzēst medikamentu",
+                    admin_medication_path(@medication),
+                    method: :delete,
+                    class: "admin-delete-button",
+                    form: {
+                      data: {
+                        turbo_confirm: "Vai tiešām vēlies dzēst šo medikamentu?"
+                      }
+                    } %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<%= form_with(model: [:admin, @medication]) do |form| %>
+  <% if @medication.errors.any? %>
+    <div class="form-errors">
+      <h3>Neizdevās saglabāt medikamentu:</h3>
+      <ul>
+        <% @medication.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name, "Medikamenta nosaukums" %>
+    <%= form.text_field :name,
+                        maxlength: 150,
+                        required: true,
+                        placeholder: "Ievadi medikamenta nosaukumu" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :description, "Apraksts" %>
+    <%= form.text_area :description,
+                       rows: 5,
+                       placeholder: "Ievadi medikamenta aprakstu (nav obligāts)" %>
+  </div>
+
+  <div class="section-actions">
+    <%= form.submit(@medication.new_record? ? "Pievienot medikamentu" : "Saglabāt izmaiņas",
+                    class: "admin-view-button") %>
+
+    <%= link_to "Atcelt",
+                @medication.new_record? ? admin_medications_path : admin_medication_path(@medication),
+                class: "admin-view-button" %>
+  </div>
+<% end %>

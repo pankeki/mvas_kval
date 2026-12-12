@@ -17,6 +17,7 @@
 @import "admin_vaccinations.css";
 @import "admin_pets.css";
 @import "admin_system_configurations.css";
+@import "admin_notification.css";
 
 @import "authentication.css";
 

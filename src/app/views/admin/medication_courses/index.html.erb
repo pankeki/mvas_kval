@@ -1,0 +1,66 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-medication-courses-page">
+    <div class="dashboard-header">
+      <div>
+        <h1>Medikamenti</h1>
+        <p>Visu sistēmā reģistrēto medikamentu kursu pārskats.</p>
+      </div>
+
+      <%= link_to "Medikamentu katalogs",
+                  admin_medications_path,
+                  class: "admin-view-button" %>
+    </div>
+
+    <% if @medication_courses.any? %>
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+          <tr>
+            <th>Mājdzīvnieks</th>
+            <th>Īpašnieks</th>
+            <th>Medikaments</th>
+            <th>Deva</th>
+            <th>Lietošanas biežums</th>
+            <th>Sākuma datums</th>
+            <th>Beigu datums</th>
+            <th>Darbības</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <% @medication_courses.each do |course| %>
+            <tr>
+              <td><strong><%= course.pet.name %></strong></td>
+              <td>
+                <%= course.pet.user.first_name %>
+                <%= course.pet.user.last_name %>
+              </td>
+              <td><%= course.medication.name %></td>
+              <td><%= course.dose %></td>
+              <td><%= course.frequency %></td>
+              <td><%= course.start_date.strftime("%d.%m.%Y") %></td>
+              <td>
+                <%= course.end_date.present? ? course.end_date.strftime("%d.%m.%Y") : "Nav norādīts" %>
+              </td>
+              <td class="admin-table-actions">
+                <%= link_to "Apskatīt",
+                            admin_medication_course_path(course),
+                            class: "admin-view-button" %>
+              </td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h3>Nav reģistrētu medikamentu kursu</h3>
+        <p>Sistēmā pagaidām nav pievienots neviens medikamentu kurss.</p>
+      </div>
+    <% end %>
+  </main>
+
+</div>

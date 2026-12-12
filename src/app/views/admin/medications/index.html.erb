@@ -1,0 +1,40 @@
+<div class="dashboard-section admin-medications-page">
+  <div class="section-heading">
+    <div>
+      <h2>Medikamentu katalogs</h2>
+      <p>Visu sistēmā pieejamo medikamentu saraksts.</p>
+    </div>
+    <div class="admin-medications-header-actions">
+      <%= link_to "Atpakaļ uz medikamentu kursiem",
+                  admin_medication_courses_path,
+                  class: "admin-view-button" %>
+
+      <%= link_to "Pievienot medikamentu",
+                  new_admin_medication_path,
+                  class: "admin-view-button" %>
+    </div>
+  </div>
+
+  <% if @medications.any? %>
+    <div class="vaccination-list">
+      <% @medications.each do |medication| %>
+        <div class="vaccination-card">
+          <div class="vaccination-info">
+            <h3><%= medication.name %></h3>
+            <p>
+              <%= truncate(medication.description.presence || "Apraksts nav pievienots.", length: 150) %>
+            </p>
+          </div>
+
+          <%= link_to "Apskatīt",
+                      admin_medication_path(medication),
+                      class: "admin-view-button" %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <p>Medikamentu katalogā pagaidām nav neviena medikamenta.</p>
+    </div>
+  <% end %>
+</div>

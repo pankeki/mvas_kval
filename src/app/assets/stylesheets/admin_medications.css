@@ -179,13 +179,13 @@
     }
 }
 
+
 .admin-medications-page {
-    display: block;
     width: 100%;
-    max-width: none;
+    max-width: 1180px;
     box-sizing: border-box;
-    margin: 0;
-    padding: 28px;
+    margin: 0 auto;
+    padding: 32px;
 }
 
 .admin-medications-page.dashboard-section {
@@ -197,40 +197,48 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 24px;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.admin-medications-page .section-heading h2 {
+    margin: 0 0 7px;
+    color: var(--color-text);
+    font-size: 24px;
+}
+
+.admin-medications-page .section-heading p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
 }
 
 .admin-medications-page .admin-medications-header-actions {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
 .admin-medications-page .vaccination-list {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
     width: 100%;
-    gap: 14px;
 }
 
 .admin-medications-page .vaccination-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.admin-medications-page .vaccination-card {
+    gap: 20px;
+    min-width: 0;
+    min-height: 115px;
     padding: 22px 24px;
+    box-sizing: border-box;
     background: #fff;
     border: 1px solid #eee4e4;
-    border-radius: 14px;
+    border-radius: 15px;
     transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
@@ -239,47 +247,71 @@
     transform: translateY(-2px);
 }
 
-.admin-medications-page .vaccination-info h3 {
-    margin: 0 0 8px;
-    color: #3d3535;
-    font-size: 17px;
-}
-
-.admin-medications-page .vaccination-info p {
-    margin: 0;
-    color: #777;
-    line-height: 1.5;
-}
-
-.admin-medications-page .empty-state {
-    padding: 40px 24px;
-    text-align: center;
-    background: #fff;
-    border: 1px dashed #e8cccc;
-    border-radius: 14px;
-    color: #777;
-}
-
 .admin-medications-page .vaccination-info {
     flex: 1;
     min-width: 0;
 }
 
-@media (max-width: 750px) {
+.admin-medications-page .vaccination-info h3 {
+    margin: 0 0 9px;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-medications-page .vaccination-info p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.admin-medications-page .vaccination-card .admin-view-button {
+    flex-shrink: 0;
+}
+
+.admin-medications-page .empty-state {
+    padding: 45px 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #e8cccc;
+    border-radius: 15px;
+    color: var(--color-muted);
+}
+
+@media (max-width: 850px) {
+    .admin-medications-page .vaccination-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-medications-page {
+        padding: 20px;
+    }
+
     .admin-medications-page .section-heading {
         align-items: flex-start;
         flex-direction: column;
-        gap: 18px;
     }
 
     .admin-medications-page .admin-medications-header-actions {
         width: 100%;
-        justify-content: flex-start;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-medications-page .admin-medications-header-actions a {
+        text-align: center;
+    }
+
+    .admin-medications-page .vaccination-card {
+        padding: 18px;
     }
 }
 
-
-/* Medikamenta detalizētā informācija */
 .admin-medication-show-page {
     width: 100%;
     max-width: none;
@@ -374,67 +406,113 @@
 }
 
 .admin-medication-show-page {
-    max-width: 1000px;
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 32px 28px;
+    box-sizing: border-box;
 }
 
 .admin-medication-show-page .section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 24px;
+    gap: 24px;
+    margin-bottom: 26px;
 }
 
 .admin-medication-show-page .section-heading h2 {
     margin: 0 0 8px;
     color: var(--color-text);
-    font-size: 22px;
+    font-size: 24px;
+    font-weight: 700;
 }
 
 .admin-medication-show-page .section-heading p {
     margin: 0;
     color: var(--color-muted);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .admin-medication-show-page .section-actions {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    flex-wrap: wrap;
     gap: 10px;
-    margin-top: 20px;
+    flex-wrap: wrap;
 }
 
-.admin-medication-show-page .section-heading .section-actions {
-    margin-top: 0;
-}
-
-.admin-medication-show-page .vaccination-card {
-    padding: 28px;
+.admin-medication-show-page .medication-details-card {
+    padding: 32px;
     background: #fff;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(70, 45, 45, 0.04);
 }
 
-.admin-medication-show-page .vaccination-info h3 {
-    margin: 0 0 8px;
+.admin-medication-show-page .medication-details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 36px;
+    min-height: 120px;
+}
+
+.admin-medication-show-page .medication-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.admin-medication-show-page .medication-detail-item span {
     color: var(--color-muted);
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
 }
 
-.admin-medication-show-page .vaccination-info p {
-    margin: 0 0 24px;
+.admin-medication-show-page .medication-detail-item strong {
     color: var(--color-text);
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 16px;
+    font-weight: 600;
     overflow-wrap: anywhere;
 }
 
-.admin-medication-show-page .vaccination-info p:last-child {
+.admin-medication-show-page .medication-description {
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.admin-medication-show-page .medication-description p {
+    margin: 0 0 10px;
+}
+
+.admin-medication-show-page .medication-description p:last-child {
     margin-bottom: 0;
+}
+
+.admin-medication-show-page .medication-details-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+.admin-medication-show-page .medication-details-footer p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.admin-medication-show-page .medication-details-footer form {
+    margin: 0;
+    flex-shrink: 0;
 }
 
 .admin-medication-show-page .admin-delete-button {
@@ -446,97 +524,58 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .admin-medication-show-page .admin-delete-button:hover {
     background: #fbe8e8;
+    transform: translateY(-1px);
 }
 
-@media (max-width: 650px) {
+@media (max-width: 700px) {
+    .admin-medication-show-page {
+        padding: 20px;
+    }
+
     .admin-medication-show-page .section-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .admin-medication-show-page .section-heading .section-actions {
-        justify-content: flex-start;
-    }
-
-    .admin-medication-show-page .vaccination-card {
-        padding: 20px;
-    }
-
-    .admin-medication-show-page > .section-actions {
-        justify-content: stretch;
-    }
-}
-
-.admin-medication-show-page {
-    width: 100%;
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
-}
-
-.admin-medication-show-page .medication-details-card {
-    padding: 30px;
-    background: #fff;
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-}
-
-.admin-medication-show-page .medication-details-grid {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 30px;
-}
-
-.admin-medication-show-page .medication-detail-item {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-}
-
-.admin-medication-show-page .medication-detail-item span {
-    color: var(--color-muted);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.admin-medication-show-page .medication-detail-item strong,
-.admin-medication-show-page .medication-detail-item p {
-    margin: 0;
-    color: var(--color-text);
-    font-size: 14px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.admin-medication-show-page .medication-detail-item p p {
-    margin-bottom: 8px;
-}
-
-.admin-medication-show-page .medication-details-footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid var(--color-border);
-}
-
-@media (max-width: 650px) {
     .admin-medication-show-page .medication-details-card {
         padding: 22px;
     }
 
     .admin-medication-show-page .medication-details-grid {
         grid-template-columns: 1fr;
-        gap: 22px;
+        gap: 26px;
+    }
+
+    .admin-medication-show-page .medication-details-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-medication-show-page .medication-details-footer form,
+    .admin-medication-show-page .admin-delete-button {
+        width: 100%;
+    }
+}
+
+.admin-medication-form-page .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.admin-medication-form-page .section-heading .admin-view-button {
+    flex-shrink: 0;
+}
+
+@media (max-width: 650px) {
+    .admin-medication-form-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }

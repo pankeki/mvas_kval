@@ -1,0 +1,228 @@
+.admin-notifications-page {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.admin-notifications-page .dashboard-header {
+    margin-bottom: 28px;
+}
+
+.admin-notifications-page .admin-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #eee4e4;
+    border-radius: 16px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.03);
+}
+
+.admin-notifications-page .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+.admin-notifications-page .admin-table th {
+    padding: 17px 18px;
+    background: #f8f2f2;
+    color: #554747;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-notifications-page .admin-table td {
+    padding: 17px 18px;
+    border-top: 1px solid #f0e8e8;
+    color: #625858;
+    font-size: 13px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.admin-notifications-page .admin-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-notifications-page .admin-table tbody tr:hover {
+    background: #fcf8f8;
+}
+
+.admin-notifications-page .admin-table td strong {
+    color: #403737;
+    font-weight: 600;
+}
+
+.admin-notifications-page .admin-table td:nth-child(2) {
+    min-width: 220px;
+    max-width: 350px;
+}
+
+.admin-notifications-page .admin-table-actions {
+    white-space: nowrap;
+}
+
+.admin-notifications-page .admin-table-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border: 1px solid #eadede;
+    border-radius: 8px;
+    background: #fff;
+    color: #655454;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-notifications-page .admin-table-actions a:hover {
+    background: #f8eeee;
+    border-color: #dfc5c5;
+}
+
+.admin-notifications-page .notification-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-notifications-page .notification-status.read {
+    background: #edf5ef;
+    color: #52765b;
+}
+
+.admin-notifications-page .notification-status.unread {
+    background: #fff1f0;
+    color: #a65c59;
+}
+
+.admin-notifications-page .empty-state {
+    padding: 45px 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #e8cccc;
+    border-radius: 14px;
+}
+
+.admin-notifications-page .empty-state h3 {
+    margin: 0 0 8px;
+    color: #403737;
+    font-size: 17px;
+}
+
+.admin-notifications-page .empty-state p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+/* =========================================
+   ADMIN PAZIŅOJUMA DETALIZĒTĀ LAPA
+========================================= */
+
+.admin-notification-show-page .dashboard-header {
+    margin-bottom: 28px;
+}
+
+.admin-notification-show-page .details-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #eee4e4;
+    border-radius: 16px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.03);
+}
+
+.admin-notification-show-page .details-card h2 {
+    margin: 0 0 26px;
+    color: #403737;
+    font-size: 19px;
+}
+
+.admin-notification-show-page .details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 30px;
+    margin-bottom: 28px;
+}
+
+.admin-notification-show-page .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.admin-notification-show-page .detail-item span {
+    color: #999;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.admin-notification-show-page .detail-item strong,
+.admin-notification-show-page .detail-item p {
+    margin: 0;
+    color: #4a4141;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.admin-notification-show-page .details-card > .detail-item {
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid #f0e8e8;
+}
+
+.admin-notification-show-page .details-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #f0e8e8;
+}
+
+.admin-notification-show-page .details-actions .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid #eadede;
+    border-radius: 9px;
+    background: #fff;
+    color: #554747;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.admin-notification-show-page .details-actions .btn-secondary:hover {
+    background: #f8eeee;
+}
+
+@media (max-width: 700px) {
+    .admin-notification-show-page .details-card {
+        padding: 22px;
+    }
+
+    .admin-notification-show-page .details-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .admin-notifications-page .admin-table-container {
+        border-radius: 12px;
+    }
+}

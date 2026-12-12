@@ -1,0 +1,79 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-notifications-page">
+    <div class="dashboard-header">
+      <div>
+        <h1>Paziņojumi</h1>
+        <p>Visu sistēmas lietotāju paziņojumu pārskats.</p>
+      </div>
+    </div>
+
+    <% if @notifications.any? %>
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+          <tr>
+            <th>Lietotājs</th>
+            <th>Paziņojums</th>
+            <th>Mājdzīvnieks</th>
+            <th>Saistītais ieraksts</th>
+            <th>Izveidots</th>
+            <th>Statuss</th>
+            <th>Darbības</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <% @notifications.each do |notification| %>
+            <tr>
+              <td>
+                <strong>
+                  <%= notification.user.first_name %>
+                  <%= notification.user.last_name %>
+                </strong>
+              </td>
+
+              <td><%= notification.message %></td>
+
+              <td>
+                <%= notification.pet&.name || "—" %>
+              </td>
+
+              <td>
+                <% if notification.vaccination.present? %>
+                  Vakcinācija
+                <% elsif notification.vet_visit.present? %>
+                  Veterinārārsta apmeklējums
+                <% elsif notification.medication_course.present? %>
+                  Medikamentu kurss
+                <% else %>
+                  —
+                <% end %>
+              </td>
+
+              <td><%= notification.created_at.strftime("%d.%m.%Y %H:%M") %></td>
+
+              <td>
+                <%= notification.read? ? "Lasīts" : "Nelasīts" %>
+              </td>
+
+              <td class="admin-table-actions">
+                <%= link_to "Apskatīt",
+                            admin_notification_path(notification),
+                            class: "btn-secondary" %>
+              </td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h3>Nav paziņojumu</h3>
+        <p>Sistēmā pagaidām nav reģistrēts neviens paziņojums.</p>
+      </div>
+    <% end %>
+  </main>
+</div>

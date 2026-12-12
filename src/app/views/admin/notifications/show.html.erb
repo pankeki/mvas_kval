@@ -1,0 +1,84 @@
+<div class="app-layout">
+
+  <%= render "shared/admin_sidebar" %>
+
+  <main class="main-content admin-notification-show-page">
+    <div class="dashboard-header">
+      <div>
+        <h1>Paziņojuma informācija</h1>
+        <p>Detalizēta informācija par lietotājam nosūtīto paziņojumu.</p>
+      </div>
+    </div>
+
+    <div class="details-card">
+      <h2>Paziņojuma dati</h2>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span>Lietotājs</span>
+          <strong>
+            <%= @notification.user.first_name %>
+            <%= @notification.user.last_name %>
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <span>E-pasts</span>
+          <strong><%= @notification.user.email %></strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Mājdzīvnieks</span>
+          <strong>
+            <%= @notification.pet&.name || "Nav norādīts" %>
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Statuss</span>
+          <strong>
+            <%= @notification.read? ? "Lasīts" : "Nelasīts" %>
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Izveidošanas datums</span>
+          <strong>
+            <%= @notification.created_at.strftime("%d.%m.%Y %H:%M") %>
+          </strong>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <span>Paziņojuma teksts</span>
+        <p><%= @notification.message %></p>
+      </div>
+
+      <div class="detail-item">
+        <span>Saistītais ieraksts</span>
+
+        <% if @notification.vaccination.present? %>
+          <p>Vakcinācija:
+            <%= @notification.vaccination.vaccine.name %>
+          </p>
+        <% elsif @notification.vet_visit.present? %>
+          <p>Veterinārārsta apmeklējums:
+            <%= @notification.vet_visit.veterinarian %>
+          </p>
+        <% elsif @notification.medication_course.present? %>
+          <p>Medikaments:
+            <%= @notification.medication_course.medication.name %>
+          </p>
+        <% else %>
+          <p>Nav piesaistīta ieraksta.</p>
+        <% end %>
+      </div>
+
+      <div class="details-actions">
+        <%= link_to "Atpakaļ",
+                    admin_notifications_path,
+                    class: "btn-secondary" %>
+      </div>
+    </div>
+  </main>
+</div>

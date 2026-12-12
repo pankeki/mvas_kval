@@ -1,0 +1,56 @@
+lv:
+  devise:
+    confirmations:
+      confirmed: "Tavs e-pasts ir veiksmīgi apstiprināts."
+      send_instructions: "Dažu minūšu laikā saņemsi e-pastu ar norādījumiem, kā apstiprināt savu kontu."
+      send_paranoid_instructions: "Ja tavs e-pasts ir reģistrēts, saņemsi ziņojumu ar norādījumiem konta apstiprināšanai."
+
+    failure:
+      already_authenticated: "Tu jau esi pierakstījies."
+      inactive: "Tavs konts vēl nav aktivizēts."
+      invalid: "Nepareizs e-pasts vai parole."
+      last_attempt: "Tev ir palicis vēl viens mēģinājums pirms konta bloķēšanas."
+      locked: "Tavs konts ir bloķēts."
+      not_found_in_database: "Nepareizs e-pasts vai parole."
+      timeout: "Tava sesija ir beigusies. Lūdzu, pieraksties vēlreiz."
+      unauthenticated: "Lai turpinātu, nepieciešams pierakstīties."
+      unconfirmed: "Pirms turpināšanas nepieciešams apstiprināt savu e-pastu."
+
+    mailer:
+      confirmation_instructions:
+        subject: "E-pasta apstiprināšanas norādījumi"
+      reset_password_instructions:
+        subject: "Paroles atiestatīšanas norādījumi"
+      unlock_instructions:
+        subject: "Konta atbloķēšanas norādījumi"
+
+    passwords:
+      no_token: "Šai lapai vari piekļūt tikai no paroles atiestatīšanas e-pasta."
+      send_instructions: "Dažu minūšu laikā saņemsi e-pastu ar norādījumiem paroles atiestatīšanai."
+      send_paranoid_instructions: "Ja tavs e-pasts ir reģistrēts, saņemsi paroles atiestatīšanas norādījumus."
+      updated: "Tava parole ir veiksmīgi nomainīta. Tu tagad esi pierakstījies."
+      updated_not_active: "Tava parole ir veiksmīgi nomainīta."
+
+    registrations:
+      destroyed: "Tavs konts ir veiksmīgi dzēsts."
+      signed_up: "Laipni lūdzam! Tavs konts ir veiksmīgi izveidots."
+      signed_up_but_inactive: "Tavs konts ir izveidots, bet vēl nav aktivizēts."
+      signed_up_but_locked: "Tavs konts ir izveidots, bet ir bloķēts."
+      signed_up_but_unconfirmed: "Tavs konts ir izveidots. Lūdzu, apstiprini savu e-pastu."
+      update_needs_confirmation: "Lai pabeigtu e-pasta maiņu, nepieciešams apstiprināt jauno e-pasta adresi."
+      updated: "Tava konta informācija ir veiksmīgi atjaunināta."
+      updated_but_not_signed_in: "Tava konta informācija ir atjaunināta. Lūdzu, pieraksties vēlreiz."
+
+    sessions:
+      signed_in: "Pierakstīšanās veiksmīga."
+      signed_out: "Atslēgšanās veiksmīga."
+      already_signed_out: "Tu jau esi izrakstījies."
+
+    unlocks:
+      send_instructions: "Dažu minūšu laikā saņemsi e-pastu ar norādījumiem konta atbloķēšanai."
+      send_paranoid_instructions: "Ja tavs konts pastāv, saņemsi e-pastu ar norādījumiem tā atbloķēšanai."
+      unlocked: "Tavs konts ir veiksmīgi atbloķēts."
+
+    omniauth_callbacks:
+      failure: "Neizdevās pierakstīties ar %{kind}: %{reason}."
+      success: "Veiksmīgi pierakstījies ar %{kind}."

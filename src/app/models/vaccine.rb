@@ -1,5 +1,18 @@
 class Vaccine < ApplicationRecord
-  validates :name, presence: true
+  before_validation :normalize_name
+
+  validates :name,
+            presence: true,
+            uniqueness: {
+              case_sensitive: false,
+              message: "ar šādu nosaukumu jau eksistē."
+            }
 
   has_many :vaccinations, dependent: :restrict_with_error
+
+  private
+
+  def normalize_name
+    self.name = name.strip if name.present?
+  end
 end

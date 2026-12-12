@@ -3,6 +3,10 @@ lv:
     models:
       vet_visit: "Veterinārārsta apmeklējums"
       pet: "Mājdzīvnieks"
+      vaccine: "Vakcīna"
+      medication: "Medikaments"
+      user: "Lietotājs"
+
     attributes:
       vet_visit:
         visit_date: "Apmeklējuma datums"
@@ -11,6 +15,7 @@ lv:
         diagnosis: "Diagnoze"
         treatment: "Ārstēšana"
         notes: "Piezīmes"
+
       pet:
         name: "Vārds"
         species: "Suga"
@@ -18,6 +23,21 @@ lv:
         gender: "Dzimums"
         birth_date: "Dzimšanas datums"
         microchip_number: "Mikroshēmas numurs"
+
+      vaccine:
+        name: "Vakcīnas nosaukums"
+        description: "Apraksts"
+
+      medication:
+        name: "Medikamenta nosaukums"
+        description: "Apraksts"
+
+      user:
+        first_name: "Vārds"
+        last_name: "Uzvārds"
+        email: "E-pasts"
+        password: "Parole"
+        role: "Loma"
 
     errors:
       models:
@@ -38,6 +58,18 @@ lv:
             notes:
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
 
+        vaccine:
+          attributes:
+            name:
+              blank: "nedrīkst būt tukšs"
+              taken: "ar šādu nosaukumu jau eksistē"
+
+        medication:
+          attributes:
+            name:
+              blank: "nedrīkst būt tukšs"
+              taken: "ar šādu nosaukumu jau eksistē"
+
   errors:
     format: "%{attribute} %{message}"
     messages:
@@ -55,3 +87,6 @@ lv:
       less_than_or_equal_to: "jābūt mazākam vai vienādam ar %{count}"
       not_a_number: "nav skaitlis"
       not_an_integer: "jābūt veselam skaitlim"
+      confirmation: "nesakrīt ar apstiprinājumu"
+      accepted: "ir jāapstiprina"
+      present: "jābūt tukšam"

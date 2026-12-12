@@ -33,15 +33,27 @@
 .notification-button {
     width: 44px;
     height: 44px;
+    display: grid;
+    place-items: center;
+
     border: 1px solid var(--color-border);
     background: white;
     border-radius: 12px;
+
+    color: var(--color-text);
     font-size: 20px;
+    text-decoration: none;
+
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.notification-button:hover {
+    background: var(--color-surface);
+    transform: translateY(-2px);
 }
 
 /* Statistics */
-
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -3,5 +3,7 @@ class VaccinationReminderJob < ApplicationJob
 
   def perform
     VaccinationReminderService.call
+    VetVisitReminderService.call
+    MedicationCourseReminderService.call
   end
 end

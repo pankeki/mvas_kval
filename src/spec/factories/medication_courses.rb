@@ -1,11 +1,12 @@
 FactoryBot.define do
   factory :medication_course do
-    pet { nil }
-    medication { nil }
-    dose { "MyString" }
-    frequency { "MyString" }
-    start_date { "2026-12-04" }
-    end_date { "2026-12-04" }
-    notes { "MyText" }
+    association :pet
+    association :medication
+
+    dose { "1 tablete" }
+    frequency { "1 reizi dienā" }
+    start_date { Date.current }
+    end_date { Date.current + 7.days }
+    notes { "Testa piezīmes" }
   end
 end

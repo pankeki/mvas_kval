@@ -1,0 +1,83 @@
+<% total_results = @users.size + @pets.size + @vaccinations.size + @vet_visits.size + @medication_courses.size %>
+
+<% if total_results.zero? %>
+  <div class="search-no-results">
+    Nekas netika atrasts.
+  </div>
+<% else %>
+
+  <% if @users.any? %>
+    <div class="search-result-group">
+      <h3>Lietotāji</h3>
+      <% @users.each do |user| %>
+        <%= link_to admin_user_path(user), class: "search-result-item" do %>
+          <strong><%= user.first_name %> <%= user.last_name %></strong>
+          <span><%= user.email %></span>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @pets.any? %>
+    <div class="search-result-group">
+      <h3>Mājdzīvnieki</h3>
+      <% @pets.each do |pet| %>
+        <%= link_to(current_user.admin? ? admin_pet_path(pet) : pet_path(pet), class: "search-result-item") do %>
+          <strong><%= pet.name %></strong>
+          <span>
+            <%= [pet.species, pet.breed, pet.microchip_number].compact_blank.join(" · ") %>
+          </span>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @vaccinations.any? %>
+    <div class="search-result-group">
+      <h3>Vakcinācijas</h3>
+      <% @vaccinations.each do |vaccination| %>
+        <%= link_to(current_user.admin? ? admin_vaccination_path(vaccination) : vaccinations_path, class: "search-result-item") do %>
+          <strong><%= vaccination.pet.name %> · <%= vaccination.vaccine.name %></strong>
+          <span>
+            Vakcinācijas datums: <%= vaccination.vaccination_date&.strftime("%d.%m.%Y") || "—" %>
+            · Nākamā vakcinācija: <%= vaccination.next_vaccination_date&.strftime("%d.%m.%Y") || "—" %>
+          </span>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @vet_visits.any? %>
+    <div class="search-result-group">
+      <h3>Veterinārārsta apmeklējumi</h3>
+      <% @vet_visits.each do |visit| %>
+        <%= link_to(current_user.admin? ? admin_vet_visit_path(visit) : vet_visits_path, class: "search-result-item") do %>
+          <strong><%= visit.pet.name %></strong>
+          <span>
+            <%= visit.visit_date&.strftime("%d.%m.%Y") || "—" %>
+            · <%= visit.veterinarian %>
+            · <%= visit.clinic %>
+          </span>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @medication_courses.any? %>
+    <div class="search-result-group">
+      <h3>Medikamentu kursi</h3>
+      <% @medication_courses.each do |course| %>
+        <%= link_to(current_user.admin? ? admin_medication_course_path(course) : medications_path, class: "search-result-item") do %>
+          <strong><%= course.pet.name %> · <%= course.medication.name %></strong>
+          <span>
+            Deva: <%= course.dose %>
+            · Biežums: <%= course.frequency %>
+            · Sākums: <%= course.start_date&.strftime("%d.%m.%Y") || "—" %>
+            · Beigas: <%= course.end_date&.strftime("%d.%m.%Y") || "—" %>
+          </span>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+<% end %>

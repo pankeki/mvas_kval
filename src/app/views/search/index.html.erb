@@ -1,0 +1,98 @@
+<div class="search-results-page">
+  <div class="search-results-header">
+    <h1>Meklēšana</h1>
+    <p>
+      Meklēšanas rezultāti vaicājumam:
+      <strong><%= @query %></strong>
+    </p>
+  </div>
+
+  <%= form_with url: search_path, method: :get, local: true, class: "global-search-form" do |form| %>
+    <%= form.search_field :q, value: @query, placeholder: "Meklēt...", class: "global-search-input" %>
+    <%= form.submit "Meklēt", class: "global-search-button" %>
+  <% end %>
+
+  <% if @query.blank? %>
+    <p class="search-empty-message">Ievadi meklējamo vārdu vai frāzi.</p>
+  <% else %>
+    <% total_results = @pets.size + @vaccinations.size + @vet_visits.size + @medication_courses.size + @notifications.size + @configurations.size %>
+
+    <% if total_results.zero? %>
+      <p class="search-empty-message">Nekas netika atrasts.</p>
+    <% else %>
+      <p class="search-result-count">Atrasti <%= total_results %> rezultāti.</p>
+
+      <% if @pets.any? %>
+        <section class="search-result-section">
+          <h2>Mājdzīvnieki</h2>
+          <% @pets.each do |pet| %>
+            <%= link_to pet_path(pet), class: "search-result-item" do %>
+              <strong><%= pet.name %></strong>
+              <span><%= [pet.species, pet.breed].compact_blank.join(" · ") %></span>
+            <% end %>
+          <% end %>
+        </section>
+      <% end %>
+
+      <% if @vaccinations.any? %>
+        <section class="search-result-section">
+          <h2>Vakcinācijas</h2>
+          <% @vaccinations.each do |vaccination| %>
+            <%= link_to vaccinations_path, class: "search-result-item" do %>
+              <strong><%= vaccination.vaccine.name %></strong>
+              <span><%= vaccination.pet.name %> · <%= l(vaccination.vaccination_date) if vaccination.vaccination_date %></span>
+            <% end %>
+          <% end %>
+        </section>
+      <% end %>
+
+      <% if @vet_visits.any? %>
+        <section class="search-result-section">
+          <h2>Veterinārārsta apmeklējumi</h2>
+          <% @vet_visits.each do |visit| %>
+            <%= link_to current_user.admin? ? admin_vet_visit_path(visit) : vet_visits_path, class: "search-result-item" do %>
+              <strong><%= visit.clinic %> · <%= visit.veterinarian %></strong>
+              <span><%= visit.pet.name %> · <%= l(visit.visit_date) if visit.visit_date %></span>
+            <% end %>
+          <% end %>
+        </section>
+      <% end %>
+
+      <% if @medication_courses.any? %>
+        <section class="search-result-section">
+          <h2>Medikamentu kursi</h2>
+          <% @medication_courses.each do |course| %>
+            <%= link_to medications_path, class: "search-result-item" do %>
+              <strong><%= course.medication.name %></strong>
+              <span><%= course.pet.name %> · <%= course.dose %></span>
+            <% end %>
+          <% end %>
+        </section>
+      <% end %>
+
+      <% if @notifications.any? %>
+        <section class="search-result-section">
+          <h2>Paziņojumi</h2>
+          <% @notifications.each do |notification| %>
+            <%= link_to notifications_path, class: "search-result-item" do %>
+              <strong><%= notification.message %></strong>
+              <span><%= l(notification.created_at, format: :short) %></span>
+            <% end %>
+          <% end %>
+        </section>
+      <% end %>
+
+      <% if @configurations.any? %>
+        <section class="search-result-section">
+          <h2>Sistēmas konfigurācijas</h2>
+          <% @configurations.each do |configuration| %>
+            <%= link_to admin_system_configurations_path, class: "search-result-item" do %>
+              <strong><%= configuration.name %></strong>
+              <span><%= configuration.value %></span>
+            <% end %>
+          <% end %>
+        </section>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

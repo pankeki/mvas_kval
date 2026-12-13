@@ -1,11 +1,12 @@
 FactoryBot.define do
   factory :vet_visit do
-    pet { nil }
-    visit_date { "2026-12-04" }
-    veterinarian { "MyString" }
-    clinic { "MyString" }
-    diagnosis { "MyText" }
-    treatment { "MyText" }
-    notes { "MyText" }
+    association :pet
+
+    visit_date { Date.current }
+    veterinarian { "Testa veterinārārsts" }
+    clinic { "Testa veterinārā klīnika" }
+    diagnosis { "Testa diagnoze" }
+    treatment { "Testa ārstēšana" }
+    notes { "Testa piezīmes" }
   end
 end

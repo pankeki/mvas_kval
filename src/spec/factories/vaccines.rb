@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :vaccine do
-    name { "MyString" }
-    description { "MyText" }
+    name { "Testa vakcīna" }
+    description { "Testa vakcīnas apraksts" }
   end
 end

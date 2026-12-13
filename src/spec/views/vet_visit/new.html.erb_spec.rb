@@ -7,6 +7,8 @@ RSpec.describe "vet_visit/new.html.erb", type: :view do
   before do
     assign(:vet_visit, VetVisit.new)
     assign(:pets, [pet])
+
+    allow(view).to receive(:current_user).and_return(user)
   end
 
   it "attēlo apmeklējuma pievienošanas virsrakstu" do

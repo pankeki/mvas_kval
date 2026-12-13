@@ -1,0 +1,21 @@
+<div class="global-search"
+     data-controller="search"
+     data-action="focusout->search#hide">
+
+  <div class="global-search-wrapper">
+    <span class="global-search-icon">⌕</span>
+
+    <input
+      type="search"
+      placeholder="Meklēt mājdzīvniekus, vakcinācijas, apmeklējumus..."
+      autocomplete="off"
+      class="global-search-input"
+      data-search-target="input"
+      data-action="input->search#search focus->search#show"
+    >
+  </div>
+
+  <div class="global-search-results"
+       data-search-target="results">
+  </div>
+</div>

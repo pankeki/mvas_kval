@@ -17,6 +17,8 @@ Rails.application.routes.draw do
 
   root "dashboard#index"
 
+  get "search", to: "search#index", as: :search
+
   # get "pets", to: "pet#index", as: :pets
   # get "pets/new", to: "pet#new", as: :new_pet
   # post "pets", to: "pet#create"

@@ -14,7 +14,9 @@ class VetVisitReminderService
 
     target_date = Date.current + reminder_days.days
 
-    VetVisit.includes(:pet).where(visit_date: target_date).find_each do |vet_visit|
+    VetVisit.includes(:pet)
+            .where(visit_date: target_date, status: "Plānots")
+            .find_each do |vet_visit|
       pet = vet_visit.pet
       user = pet.user
 
@@ -30,6 +32,10 @@ class VetVisitReminderService
         user: user,
         pet: pet,
         vet_visit: vet_visit,
+        title: "Veterinārārsta apmeklējuma atgādinājums",
+        type: "vet_visit",
+        status: "sent",
+        sent_at: Time.current,
         message: message
       )
     end

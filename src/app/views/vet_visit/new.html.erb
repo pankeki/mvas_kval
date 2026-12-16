@@ -53,19 +53,25 @@
             </div>
 
             <div class="form-field">
-              <%= form.label :veterinarian, "Veterinārārsts *" %>
-              <%= form.text_field :veterinarian,
-                                  placeholder: "Vārds, uzvārds",
-                                  maxlength: 150,
-                                  required: true %>
+              <%= form.label :status, "Apmeklējuma statuss *" %>
+              <%= form.select :status,
+                              [["Plānots", "Plānots"], ["Noticis", "Noticis"]],
+                              {},
+                              { required: true } %>
             </div>
 
             <div class="form-field">
-              <%= form.label :clinic, "Veterinārā klīnika *" %>
+              <%= form.label :veterinarian, "Veterinārārsts" %>
+              <%= form.text_field :veterinarian,
+                                  placeholder: "Vārds, uzvārds",
+                                  maxlength: 150 %>
+            </div>
+
+            <div class="form-field">
+              <%= form.label :clinic, "Veterinārā klīnika" %>
               <%= form.text_field :clinic,
                                   placeholder: "Klīnikas nosaukums",
-                                  maxlength: 150,
-                                  required: true %>
+                                  maxlength: 150 %>
             </div>
 
             <div class="form-field full-width">
@@ -88,7 +94,6 @@
               <%= form.label :notes, "Piezīmes" %>
               <%= form.text_area :notes,
                                  rows: 4,
-                                 maxlength: 1000,
                                  placeholder: "Papildu informācija par apmeklējumu..." %>
             </div>
           </div>

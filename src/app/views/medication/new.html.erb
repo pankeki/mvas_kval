@@ -55,14 +55,13 @@
           <%= f.label :frequency, "Lietošanas biežums" %>
           <%= f.text_field :frequency,
                            placeholder: "Piemēram, 2 reizes dienā",
-                           maxlength: 150,
-                           required: true %>
+                           maxlength: 150 %>
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <%= f.label :start_date, "Sākuma datums" %>
-            <%= f.date_field :start_date, required: true %>
+            <%= f.date_field :start_date %>
           </div>
 
           <div class="form-group">
@@ -84,7 +83,6 @@
           <%= f.label :notes, "Piezīmes" %>
           <%= f.text_area :notes,
                           rows: 4,
-                          maxlength: 150,
                           placeholder: "Papildu informācija..." %>
         </div>
 

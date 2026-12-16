@@ -39,8 +39,16 @@
 
             <div class="pet-form-grid">
               <div class="form-field">
-                <%= form.label :visit_date, "Apmeklējuma datums" %>
-                <%= form.date_field :visit_date %>
+                <%= form.label :visit_date, "Apmeklējuma datums *" %>
+                <%= form.date_field :visit_date, required: true %>
+              </div>
+
+              <div class="form-field">
+                <%= form.label :status, "Apmeklējuma statuss *" %>
+                <%= form.select :status,
+                                [["Plānots", "Plānots"], ["Noticis", "Noticis"]],
+                                {},
+                                { required: true } %>
               </div>
 
               <div class="form-field">

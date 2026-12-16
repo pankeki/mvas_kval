@@ -14,7 +14,8 @@ class Admin::SystemConfigurationsController < ApplicationController
                   notice: "Sistēmas konfigurācija veiksmīgi atjaunināta!"
     else
       redirect_to admin_system_configurations_path,
-                  alert: "Neizdevās atjaunināt sistēmas konfigurāciju."
+                  alert: @configuration.errors[:value].to_sentence.presence ||
+                    "Neizdevās atjaunināt sistēmas konfigurāciju."
     end
   end
 

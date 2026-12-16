@@ -48,6 +48,7 @@
               type: "Veterinārārsta apmeklējums",
               title: visit.diagnosis.presence || "Veterinārārsta apmeklējums",
               details: [
+                "Statuss: #{visit.status}",
                 ("Veterinārārsts: #{visit.veterinarian}" if visit.veterinarian.present?),
                 ("Klīnika: #{visit.clinic}" if visit.clinic.present?),
                 ("Ārstēšana: #{visit.treatment}" if visit.treatment.present?),

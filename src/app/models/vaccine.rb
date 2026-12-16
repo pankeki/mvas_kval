@@ -3,6 +3,7 @@ class Vaccine < ApplicationRecord
 
   validates :name,
             presence: true,
+            length: { maximum: 150 },
             uniqueness: {
               case_sensitive: false,
               message: "ar šādu nosaukumu jau eksistē."

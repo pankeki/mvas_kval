@@ -25,17 +25,23 @@ class VaccinationReminderService
   def create_notification(vaccination)
     user = vaccination.pet.user
 
+    message = "Tuvumā nākamā vakcinācija mājdzīvniekam #{vaccination.pet.name}."
+
     return if Notification.exists?(
       user: user,
       vaccination: vaccination,
-      message: "Tuvumā nākamā vakcinācija mājdzīvniekam #{vaccination.pet.name}."
+      message: message
     )
 
     Notification.create!(
       user: user,
       pet: vaccination.pet,
       vaccination: vaccination,
-      message: "Tuvumā nākamā vakcinācija mājdzīvniekam #{vaccination.pet.name}."
+      title: "Vakcinācijas atgādinājums",
+      type: "vaccination",
+      status: "sent",
+      sent_at: Time.current,
+      message: message
     )
   end
 end

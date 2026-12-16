@@ -1,4 +1,6 @@
 class Notification < ApplicationRecord
+  self.inheritance_column = :_type_disabled
+
   belongs_to :user
   belongs_to :pet, optional: true
   belongs_to :vaccination, optional: true

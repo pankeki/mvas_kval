@@ -93,6 +93,7 @@ class VetVisitController < ApplicationController
   def vet_visit_params
     params.require(:vet_visit).permit(
       :visit_date,
+      :status,
       :veterinarian,
       :clinic,
       :diagnosis,

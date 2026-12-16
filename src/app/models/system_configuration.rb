@@ -8,7 +8,7 @@ class SystemConfiguration < ApplicationRecord
   def validate_configuration_value
     case name
     when "vaccination_reminder_days"
-      validate_integer_range(0, nil)
+      validate_integer_range(0, 365)
     when "event_check_interval_minutes"
       validate_integer_range(1, 60)
     when "email_notifications_enabled"

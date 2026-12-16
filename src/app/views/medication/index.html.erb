@@ -29,7 +29,7 @@
 
                 <% if course.end_date.present? && course.end_date < Date.current %>
                   <span class="medication-status completed">Pabeigts</span>
-                <% elsif course.start_date > Date.current %>
+                <% elsif course.start_date.present? && course.start_date > Date.current %>
                   <span class="medication-status planned">Plānots</span>
                 <% else %>
                   <span class="medication-status active">Aktīvs</span>
@@ -49,7 +49,7 @@
 
                 <div>
                   <span>Sākuma datums</span>
-                  <strong><%= course.start_date.strftime("%d.%m.%Y") %></strong>
+                  <strong><%= course.start_date&.strftime("%d.%m.%Y") || "Nav norādīts" %></strong>
                 </div>
 
                 <div>

@@ -41,6 +41,10 @@ class MedicationCourseReminderService
       user: user,
       pet: pet,
       medication_course: course,
+      title: "Medikamentu kursa atgādinājums",
+      type: "medication_course",
+      status: "sent",
+      sent_at: Time.current,
       message: message
     )
   end

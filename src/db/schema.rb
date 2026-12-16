@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_172829) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_182506) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,10 +46,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_172829) do
     t.bigint "pet_id", null: false
     t.bigint "medication_id", null: false
     t.string "dose", limit: 100, null: false
-    t.string "frequency", limit: 150, null: false
-    t.date "start_date", null: false
+    t.string "frequency", limit: 150
+    t.date "start_date"
     t.date "end_date"
-    t.string "notes", limit: 150
+    t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "vet_visit_id"
@@ -74,21 +74,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_172829) do
     t.bigint "vaccination_id"
     t.bigint "vet_visit_id"
     t.bigint "medication_course_id"
+    t.string "title", limit: 150, null: false
+    t.string "type", limit: 50, null: false
+    t.string "status", limit: 20, null: false
+    t.datetime "sent_at"
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
   create_table "pets", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.string "name", limit: 100, null: false
+    t.string "name", limit: 150, null: false
     t.string "species", limit: 100, null: false
     t.string "breed", limit: 100
-    t.string "gender", limit: 15, null: false
+    t.string "gender", limit: 15
     t.date "birth_date"
-    t.text "microchip_number"
+    t.string "microchip_number", limit: 15
     t.string "photo", limit: 250
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["microchip_number"], name: "index_pets_on_unique_microchip_number", unique: true, where: "((microchip_number IS NOT NULL) AND (microchip_number <> ''::text))"
+    t.index ["microchip_number"], name: "index_pets_on_unique_microchip_number", unique: true, where: "((microchip_number IS NOT NULL) AND ((microchip_number)::text <> ''::text))"
     t.index ["user_id"], name: "index_pets_on_user_id"
   end
 
@@ -243,7 +247,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_172829) do
   end
 
   create_table "system_configurations", force: :cascade do |t|
-    t.string "name", limit: 100, null: false
+    t.string "name", limit: 150, null: false
     t.text "value"
     t.text "description"
     t.datetime "created_at", null: false
@@ -287,13 +291,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_172829) do
   create_table "vet_visits", force: :cascade do |t|
     t.bigint "pet_id", null: false
     t.date "visit_date", null: false
-    t.string "veterinarian", limit: 150, null: false
-    t.string "clinic", limit: 150, null: false
+    t.string "veterinarian", limit: 150
+    t.string "clinic", limit: 150
     t.string "diagnosis", limit: 150
     t.string "treatment", limit: 150
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "status", limit: 20, default: "Plānots", null: false
     t.index ["pet_id"], name: "index_vet_visits_on_pet_id"
   end
 
@@ -318,6 +323,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_172829) do
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "vaccinations", "pets"
   add_foreign_key "vaccinations", "vaccines"
-  add_foreign_key "vaccinations", "vet_visits", name: "fk_vaccinations_vet_visits", on_delete: :nullify
+  add_foreign_key "vaccinations", "vet_visits", on_delete: :cascade
   add_foreign_key "vet_visits", "pets"
 end

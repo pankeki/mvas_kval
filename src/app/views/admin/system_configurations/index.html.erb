@@ -18,7 +18,7 @@
       </div>
 
       <% @configurations.each do |configuration| %>
-        <% next if configuration.name == "event_check_interval_minutes" %>
+        <% next if %w[event_check_interval_minutes homepage_information_text].include?(configuration.name) %>
         <div class="admin-config-card">
           <div class="admin-config-info">
             <% case configuration.name %>
@@ -28,9 +28,6 @@
             <% when "email_notifications_enabled" %>
               <h3>E-pasta paziņojumi</h3>
               <p>Globāli ieslēgt vai izslēgt e-pasta paziņojumu nosūtīšanu.</p>
-            <% when "homepage_information_text" %>
-              <h3>Sākumlapas informatīvais teksts</h3>
-              <p>Teksts, kuru paredzēts attēlot sistēmas sākumlapā.</p>
             <% end %>
           </div>
 
@@ -44,15 +41,10 @@
                               {},
                               class: "admin-config-input" %>
 
-            <% elsif configuration.name == "homepage_information_text" %>
-              <%= form.text_area :value,
-                                 rows: 3,
-                                 class: "admin-config-input" %>
-
             <% else %>
               <%= form.number_field :value,
                                     min: (configuration.name == "vaccination_reminder_days" ? 0 : 1),
-                                    max: (configuration.name == "event_check_interval_minutes" ? 60 : nil),
+                                    max: (configuration.name == "vaccination_reminder_days" ? 365 : nil),
                                     class: "admin-config-input" %>
             <% end %>
 

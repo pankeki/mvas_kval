@@ -7,15 +7,18 @@ class Pet < ApplicationRecord
   has_many :vet_visits, dependent: :destroy
   has_many :medication_courses, dependent: :destroy
 
-  validates :name, presence: true, length: { maximum: 100 }
+  validates :name, presence: true, length: { maximum: 150 }
   validates :species, presence: true, length: { maximum: 100 }
   validates :breed, length: { maximum: 100 }, allow_blank: true
 
   validates :gender,
-            presence: true,
-            inclusion: { in: ["tēviņš", "mātīte", "nav norādīts"] }
+            inclusion: { in: ["tēviņš", "mātīte", "nav norādīts"] },
+            allow_blank: true
 
-  validates :microchip_number, uniqueness: true, allow_blank: true
+  validates :microchip_number,
+            length: { maximum: 15 },
+            uniqueness: true,
+            allow_blank: true
 
   validate :birth_date_not_in_future
   validate :image_format_and_size
@@ -26,10 +29,7 @@ class Pet < ApplicationRecord
     return if birth_date.blank?
 
     if birth_date > Date.current
-      errors.add(
-        :birth_date,
-        "nedrīkst būt nākotnē"
-      )
+      errors.add(:birth_date, "nedrīkst būt nākotnē")
     end
   end
 

@@ -4,10 +4,6 @@ class DashboardController < ApplicationController
   def index
     @pets = current_user.pets.order(:name)
 
-    @homepage_information_text = SystemConfiguration.find_by(
-      name: "homepage_information_text"
-    )&.value
-
     pet_ids = @pets.select(:id)
 
     # Gaidāmās vakcinācijas
@@ -21,6 +17,7 @@ class DashboardController < ApplicationController
     @upcoming_vet_visits = VetVisit
                              .includes(:pet)
                              .where(pet_id: pet_ids)
+                             .where(status: "Plānots")
                              .where("visit_date >= ?", Date.current)
 
     # Apvieno visus tuvākos notikumus

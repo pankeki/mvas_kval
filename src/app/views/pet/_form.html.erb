@@ -13,7 +13,7 @@
   <div class="pet-form-grid">
     <div class="form-field">
       <%= f.label :name, "Vārds *" %>
-      <%= f.text_field :name, placeholder: "Piemēram, Minka", maxlength: 100, required: true %>
+      <%= f.text_field :name, placeholder: "Piemēram, Minka", maxlength: 150, required: true %>
     </div>
 
     <div class="form-field">
@@ -35,16 +35,15 @@
     </div>
 
     <div class="form-field">
-      <%= f.label :gender, "Dzimums *" %>
+      <%= f.label :gender, "Dzimums" %>
       <%= f.select :gender,
                    [["Mātīte", "mātīte"], ["Tēviņš", "tēviņš"], ["Nav norādīts", "nav norādīts"]],
-                   { prompt: "Izvēlies dzimumu" },
-                   { required: true } %>
+                   { prompt: "Izvēlies dzimumu" } %>
     </div>
 
     <div class="form-field">
       <%= f.label :microchip_number, "Mikročipa numurs" %>
-      <%= f.text_field :microchip_number, placeholder: "Mikročipa numurs" %>
+      <%= f.text_field :microchip_number, placeholder: "Mikročipa numurs", maxlength: 15 %>
     </div>
 
     <div class="form-field">

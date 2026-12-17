@@ -1,4 +1,6 @@
 class NotificationController < ApplicationController
+  before_action :authenticate_user!
+
   def index
     @notifications = current_user.notifications
                                  .includes(:pet, :vaccination, :vet_visit, :medication_course)

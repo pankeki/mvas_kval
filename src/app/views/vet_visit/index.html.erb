@@ -132,8 +132,12 @@
                                 turbo_confirm: "Vai tiešām vēlies dzēst šo veterinārārsta apmeklējumu? Saistītās vakcinācijas arī tiks dzēstas."
                               }
                             } %>
+              <% if visit.visit_date == Date.current %>
+                <span class="vet-visit-status planned">Šodien</span>
+              <% end %>
+
               <% if visit.status == "Noticis" %>
-                <span class="vet-visit-status completed">Noticis</span>
+                <span class="vet-visit-status completed">Apmeklēts</span>
               <% else %>
                 <span class="vet-visit-status planned">Plānots</span>
               <% end %>

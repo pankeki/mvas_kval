@@ -8,6 +8,7 @@ class Vaccine < ApplicationRecord
               case_sensitive: false,
               message: "ar šādu nosaukumu jau eksistē."
             }
+  validates :description, length: { maximum: 1000 }, allow_blank: true
 
   has_many :vaccinations, dependent: :restrict_with_error
 

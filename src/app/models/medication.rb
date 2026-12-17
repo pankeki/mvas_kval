@@ -8,4 +8,5 @@ class Medication < ApplicationRecord
               case_sensitive: false,
               message: "ar šādu nosaukumu jau eksistē."
             }
+  validates :description, length: { maximum: 1000 }, allow_blank: true
 end

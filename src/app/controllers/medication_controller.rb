@@ -1,5 +1,6 @@
 class MedicationController < ApplicationController
   before_action :authenticate_user!
+  before_action :require_admin
   before_action :set_medication_course, only: [:edit, :update, :destroy]
 
   def index
@@ -156,5 +157,12 @@ class MedicationController < ApplicationController
       :notes,
       :vet_visit_id
     )
+  end
+
+  def require_admin
+    unless current_user&.admin?
+      redirect_to root_path,
+                  alert: "Tev nav piekļuves administratora sadaļai!"
+    end
   end
 end

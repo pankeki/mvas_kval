@@ -3,6 +3,9 @@ class SystemConfiguration < ApplicationRecord
 
   validate :validate_configuration_value
 
+  validates :name, length: { maximum: 150 }, allow_blank: true
+  validates :description, length: { maximum: 100 }
+
   private
 
   def validate_configuration_value

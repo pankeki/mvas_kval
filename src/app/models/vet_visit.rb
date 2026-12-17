@@ -14,6 +14,7 @@ class VetVisit < ApplicationRecord
 
   validates :diagnosis, length: { maximum: 150 }, allow_blank: true
   validates :treatment, length: { maximum: 150 }, allow_blank: true
+  validates :notes, length: { maximum: 1000 }, allow_blank: true
 
   after_update_commit :remove_unread_reminders,
                       if: -> { saved_change_to_status? && status == "Noticis" }

@@ -8,6 +8,8 @@ class Vaccination < ApplicationRecord
   before_destroy :remove_unread_reminders
 
   validates :vaccination_date, presence: true
+  validates :clinic, length: { maximum: 150 }, allow_blank: true
+  validates :notes, length: { maximum: 1000 }, allow_blank: true
 
   validate :next_vaccination_date_after_vaccination_date
 

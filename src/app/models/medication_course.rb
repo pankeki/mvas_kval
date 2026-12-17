@@ -4,7 +4,9 @@ class MedicationCourse < ApplicationRecord
   belongs_to :vet_visit, optional: true
 
   validates :dose, presence: true, length: { maximum: 100 }
-  validates :frequency, length: { maximum: 150 }, allow_blank: true
+  validates :frequency, presence: true, length: { maximum: 150 }
+  validates :start_date, presence: true
+  validates :notes, length: { maximum: 1000 }, allow_blank: true
 
   validate :end_date_after_start_date
 

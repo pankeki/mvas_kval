@@ -1,5 +1,7 @@
 module Admin
   class MedicationsController < ApplicationController
+    before_action :authenticate_user!
+    before_action :require_admin
     before_action :set_medication, only: [:show, :edit, :update, :destroy]
 
     def index
@@ -54,6 +56,13 @@ module Admin
 
     def medication_params
       params.require(:medication).permit(:name, :description)
+    end
+
+    def require_admin
+      unless current_user&.admin?
+        redirect_to root_path,
+                    alert: "Tev nav piekļuves administratora sadaļai!"
+      end
     end
   end
 end

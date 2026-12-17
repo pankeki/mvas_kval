@@ -41,7 +41,7 @@ class Pet < ApplicationRecord
     end
 
     if image.byte_size > 10.megabytes
-      errors.add(:image, "nedrīkst būt lielāks par 10 240 KB")
+      errors.add(:image, "nedrīkst būt lielāks par 10 MB")
     end
   end
 end

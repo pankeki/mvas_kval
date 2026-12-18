@@ -35,12 +35,13 @@
         </div>
 
         <div class="form-group">
-          <%= f.label :medication_name, "Medikamenta nosaukums" %>
-          <%= f.text_field :medication_name,
-                           name: "medication_course[medication_name]",
-                           placeholder: "Piemēram, Antibiotikas",
-                           maxlength: 150,
-                           required: true %>
+          <%= f.label :medication_id, "Medikaments" %>
+          <%= f.collection_select :medication_id,
+                                  @medications,
+                                  :id,
+                                  :name,
+                                  { prompt: "Izvēlies medikamentu" },
+                                  { required: true } %>
         </div>
 
         <div class="form-group">

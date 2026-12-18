@@ -36,7 +36,8 @@ RSpec.describe "vet_visit/index.html.erb", type: :view do
         veterinarian: "Jānis Bērziņš",
         clinic: "Dzīvnieku klīnika",
         diagnosis: "Profilaktiskā apskate",
-        visit_date: Date.current - 1.day
+        visit_date: Date.current - 1.day,
+        status: "Noticis"
       )
 
       assign(:vet_visits, [visit])

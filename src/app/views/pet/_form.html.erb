@@ -52,7 +52,7 @@
     </div>
   </div>
 
-  <% if @pet.image.attached? %>
+  <% if @pet.image.attached? && @pet.image.blob.persisted? && @pet.image.content_type&.start_with?("image/") %>
     <div class="form-field">
       <p>Pašreizējais fotoattēls:</p>
       <%= image_tag @pet.image, alt: "Mājdzīvnieka fotoattēls", width: 160 %>

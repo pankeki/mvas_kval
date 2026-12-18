@@ -3,57 +3,83 @@ require 'rails_helper'
 RSpec.describe User, type: :model do
   describe "validācijas" do
     it "ir derīgs ar korektiem datiem" do
-      user = build(:user)
-
-      expect(user).to be_valid
+      expect(build(:user)).to be_valid
     end
 
     it "nepieciešams vārds" do
-      user = build(:user, first_name: nil)
-
-      expect(user).not_to be_valid
+      expect(build(:user, first_name: nil)).not_to be_valid
     end
 
     it "nepieciešams uzvārds" do
-      user = build(:user, last_name: nil)
+      expect(build(:user, last_name: nil)).not_to be_valid
+    end
 
-      expect(user).not_to be_valid
+    it "nepieņem pārāk garu vārdu" do
+      expect(build(:user, first_name: "A" * 101)).not_to be_valid
+    end
+
+    it "nepieņem pārāk garu uzvārdu" do
+      expect(build(:user, last_name: "A" * 101)).not_to be_valid
     end
 
     it "pieņem tikai atļautās lietotāja lomas" do
       %w[owner admin].each do |role|
-        user = build(:user, role: role)
-
-        expect(user).to be_valid
+        expect(build(:user, role: role)).to be_valid
       end
     end
 
     it "nepieņem neatļautu lietotāja lomu" do
-      user = build(:user, role: "guest")
+      expect(build(:user, role: "guest")).not_to be_valid
+    end
 
-      expect(user).not_to be_valid
+    it "automātiski piešķir īpašnieka lomu, ja tā nav norādīta" do
+      user = build(:user, role: nil)
+
+      user.valid?
+
+      expect(user.role).to eq("owner")
     end
 
     it "nepieņem atkārtotu e-pasta adresi" do
       existing_user = create(:user)
 
-      user = build(:user, email: existing_user.email)
+      expect(build(:user, email: existing_user.email)).not_to be_valid
+    end
 
-      expect(user).not_to be_valid
+    it "nepieņem pārāk garu e-pasta adresi" do
+      expect(build(:user, email: "#{'a' * 245}@example.com")).not_to be_valid
+    end
+  end
+
+  describe "paroles validācija" do
+    it "pieņem paroli ar lielo un mazo burtu, ciparu un speciālo rakstzīmi" do
+      expect(build(:user, password: "Password123!")).to be_valid
+    end
+
+    it "nepieņem paroli bez lielā burta" do
+      expect(build(:user, password: "password123!")).not_to be_valid
+    end
+
+    it "nepieņem paroli bez mazā burta" do
+      expect(build(:user, password: "PASSWORD123!")).not_to be_valid
+    end
+
+    it "nepieņem paroli bez cipara" do
+      expect(build(:user, password: "Password!!!!")).not_to be_valid
+    end
+
+    it "nepieņem paroli bez speciālās rakstzīmes" do
+      expect(build(:user, password: "Password123")).not_to be_valid
     end
   end
 
   describe "admin? metode" do
     it "atgriež true administratoram" do
-      user = build(:user, role: "admin")
-
-      expect(user.admin?).to be(true)
+      expect(build(:user, role: "admin").admin?).to be(true)
     end
 
     it "atgriež false parastam lietotājam" do
-      user = build(:user, role: "owner")
-
-      expect(user.admin?).to be(false)
+      expect(build(:user, role: "owner").admin?).to be(false)
     end
   end
 

@@ -15,6 +15,110 @@ RSpec.describe Vaccination, type: :model do
     )
   end
 
+  describe "validācijas" do
+    it "ir derīga ar korektiem datiem" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit
+             )).to be_valid
+    end
+
+    it "nepieciešams vakcinācijas datums" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               vaccination_date: nil
+             )).not_to be_valid
+    end
+
+    it "pieņem nākamo vakcinācijas datumu, kas ir vēlāk" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               vaccination_date: Date.current,
+               next_vaccination_date: Date.current + 1.day
+             )).to be_valid
+    end
+
+    it "nepieņem nākamo vakcinācijas datumu, kas sakrīt ar vakcinācijas datumu" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               vaccination_date: Date.current,
+               next_vaccination_date: Date.current
+             )).not_to be_valid
+    end
+
+    it "nepieņem nākamo vakcinācijas datumu, kas ir agrāk" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               vaccination_date: Date.current,
+               next_vaccination_date: Date.current - 1.day
+             )).not_to be_valid
+    end
+
+    it "pieļauj nenorādītu nākamās vakcinācijas datumu" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               next_vaccination_date: nil
+             )).to be_valid
+    end
+
+    it "nepieņem klīnikas nosaukumu, kas garāks par 150 rakstzīmēm" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               clinic: "A" * 151
+             )).not_to be_valid
+    end
+
+    it "pieļauj tukšu klīnikas nosaukumu" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               clinic: ""
+             )).to be_valid
+    end
+
+    it "nepieņem piezīmes, kas garākas par 1000 rakstzīmēm" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               notes: "A" * 1001
+             )).not_to be_valid
+    end
+
+    it "pieļauj tukšas piezīmes" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               notes: ""
+             )).to be_valid
+    end
+  end
+
   describe "atgādinājumu dzēšana pēc datuma maiņas" do
     it "dzēš nelasītu paziņojumu" do
       notification = create(

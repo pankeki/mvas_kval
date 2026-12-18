@@ -1,6 +1,5 @@
 class MedicationController < ApplicationController
   before_action :authenticate_user!
-  before_action :require_admin
   before_action :set_medication_course, only: [:edit, :update, :destroy]
 
   def index
@@ -13,76 +12,16 @@ class MedicationController < ApplicationController
 
   def new
     @medication_course = MedicationCourse.new
-    @pets = current_user.pets.order(:name)
+    load_form_data
   end
 
   def edit
-    @medication_course = MedicationCourse
-                           .joins(:pet)
-                           .where(pets: { user_id: current_user.id })
-                           .find(params[:id])
-
-    @pets = current_user.pets.order(:name)
-  end
-
-  def update
-    @medication_course = MedicationCourse
-                           .joins(:pet)
-                           .where(pets: { user_id: current_user.id })
-                           .find(params[:id])
-
-    @pets = current_user.pets.order(:name)
-
-    pet = current_user.pets.find_by(id: params[:medication_course][:pet_id])
-
-    unless pet
-      @medication_course.errors.add(:pet, "Mājdzīvnieks netika atrasts.")
-      return render :edit, status: :unprocessable_entity
-    end
-
-    medication_name = params[:medication_course][:medication_name].to_s.strip
-
-    if medication_name.blank?
-      @medication_course.errors.add(:base, "Norādi medikamenta nosaukumu.")
-      return render :edit, status: :unprocessable_entity
-    end
-
-    vet_visit_id = params[:medication_course][:vet_visit_id]
-
-    if vet_visit_id.present?
-      vet_visit = pet.vet_visits.find_by(id: vet_visit_id)
-
-      unless vet_visit
-        @medication_course.errors.add(
-          :vet_visit,
-          "Izvēlētais veterinārārsta apmeklējums neatbilst izvēlētajam mājdzīvniekam."
-        )
-        return render :edit, status: :unprocessable_entity
-      end
-
-      @medication_course.vet_visit = vet_visit
-    else
-      @medication_course.vet_visit = nil
-    end
-
-    @medication_course.pet = pet
-
-    begin
-      Medication.transaction do
-        medication = Medication.find_or_create_by!(name: medication_name)
-        @medication_course.medication = medication
-        @medication_course.update!(medication_course_params)
-      end
-
-      redirect_to medications_path, notice: "Medikaments veiksmīgi atjaunināts!"
-    rescue ActiveRecord::RecordInvalid
-      render :edit, status: :unprocessable_entity
-    end
+    load_form_data
   end
 
   def create
     @medication_course = MedicationCourse.new(medication_course_params)
-    @pets = current_user.pets.order(:name)
+    load_form_data
 
     pet = current_user.pets.find_by(id: params[:medication_course][:pet_id])
 
@@ -91,43 +30,52 @@ class MedicationController < ApplicationController
       return render :new, status: :unprocessable_entity
     end
 
-    medication_name = params[:medication_course][:medication_name].to_s.strip
+    vet_visit = find_vet_visit(pet)
 
-    if medication_name.blank?
-      @medication_course.errors.add(:base, "Norādi medikamenta nosaukumu.")
+    if params[:medication_course][:vet_visit_id].present? && vet_visit.nil?
+      @medication_course.errors.add(
+        :vet_visit,
+        "Izvēlētais veterinārārsta apmeklējums neatbilst izvēlētajam mājdzīvniekam."
+      )
       return render :new, status: :unprocessable_entity
     end
 
-    vet_visit_id = params[:medication_course][:vet_visit_id]
+    @medication_course.pet = pet
+    @medication_course.vet_visit = vet_visit
 
-    if vet_visit_id.present?
-      vet_visit = pet.vet_visits.find_by(id: vet_visit_id)
-
-      unless vet_visit
-        @medication_course.errors.add(
-          :vet_visit,
-          "Izvēlētais veterinārārsta apmeklējums neatbilst izvēlētajam mājdzīvniekam."
-        )
-        return render :new, status: :unprocessable_entity
-      end
-
-      @medication_course.vet_visit = vet_visit
+    if @medication_course.save
+      redirect_to medications_path, notice: "Medikaments veiksmīgi saglabāts!"
     else
-      @medication_course.vet_visit = nil
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    load_form_data
+
+    pet = current_user.pets.find_by(id: params[:medication_course][:pet_id])
+
+    unless pet
+      @medication_course.errors.add(:pet, "Mājdzīvnieks netika atrasts.")
+      return render :edit, status: :unprocessable_entity
     end
 
-    @medication_course.pet = pet
+    vet_visit = find_vet_visit(pet)
 
-    begin
-      Medication.transaction do
-        medication = Medication.find_or_create_by!(name: medication_name)
-        @medication_course.medication = medication
-        @medication_course.save!
-      end
+    if params[:medication_course][:vet_visit_id].present? && vet_visit.nil?
+      @medication_course.errors.add(
+        :vet_visit,
+        "Izvēlētais veterinārārsta apmeklējums neatbilst izvēlētajam mājdzīvniekam."
+      )
+      return render :edit, status: :unprocessable_entity
+    end
 
-      redirect_to medications_path, notice: "Medikaments veiksmīgi saglabāts!"
-    rescue ActiveRecord::RecordInvalid
-      render :new, status: :unprocessable_entity
+    if @medication_course.update(
+      medication_course_params.merge(pet: pet, vet_visit: vet_visit)
+    )
+      redirect_to medications_path, notice: "Medikaments veiksmīgi atjaunināts!"
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -147,9 +95,22 @@ class MedicationController < ApplicationController
                            .find(params[:id])
   end
 
+  def load_form_data
+    @pets = current_user.pets.order(:name)
+    @medications = Medication.order(:name)
+  end
+
+  def find_vet_visit(pet)
+    visit_id = params[:medication_course][:vet_visit_id]
+    return nil if visit_id.blank?
+
+    pet.vet_visits.find_by(id: visit_id)
+  end
+
   def medication_course_params
     params.require(:medication_course).permit(
       :pet_id,
+      :medication_id,
       :dose,
       :frequency,
       :start_date,
@@ -157,12 +118,5 @@ class MedicationController < ApplicationController
       :notes,
       :vet_visit_id
     )
-  end
-
-  def require_admin
-    unless current_user&.admin?
-      redirect_to root_path,
-                  alert: "Tev nav piekļuves administratora sadaļai!"
-    end
   end
 end

@@ -72,19 +72,21 @@
     <% end %>
   </div>
 
-  <div class="profile-card profile-danger-card">
-    <h2>Konta dzēšana</h2>
-    <p class="profile-card-description">
-      Dzēšot kontu, tiks dzēsta arī ar to saistītā informācija.
-      Šo darbību nevar atsaukt.
-    </p>
+  <% unless resource.admin? %>
+    <div class="profile-card profile-danger-card">
+      <h2>Konta dzēšana</h2>
+      <p class="profile-card-description">
+        Dzēšot kontu, tiks dzēsta arī ar to saistītā informācija.
+        Šo darbību nevar atsaukt.
+      </p>
 
-    <%= button_to "Dzēst manu kontu",
-                  registration_path(resource_name),
-                  method: :delete,
-                  class: "profile-delete-button",
-                  form: { data: { turbo_confirm: "Vai tiešām vēlies neatgriezeniski dzēst savu kontu?" } } %>
-  </div>
+      <%= button_to "Dzēst manu kontu",
+                    registration_path(resource_name),
+                    method: :delete,
+                    class: "profile-delete-button",
+                    form: { data: { turbo_confirm: "Vai tiešām vēlies neatgriezeniski dzēst savu kontu?" } } %>
+    </div>
+  <% end %>
 
   <%= link_to "← Atgriezties", :back, class: "profile-back-link" %>
 </div>

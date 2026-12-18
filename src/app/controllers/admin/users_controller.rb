@@ -37,19 +37,17 @@ class Admin::UsersController < ApplicationController
 
   def destroy
     if @user == current_user
-      redirect_to admin_users_path, alert: "Nevari izdzēst savu administratora kontu!"
-      return
-    end
-
-    if @user.admin?
-      redirect_to admin_users_path, alert: "Nevar izdzēst citu administratora kontu!"
+      redirect_to admin_users_path,
+                  alert: "Nevari izdzēst savu administratora kontu!"
       return
     end
 
     if @user.destroy
-      redirect_to admin_users_path, notice: "Lietotāja konts veiksmīgi dzēsts!"
+      redirect_to admin_users_path,
+                  notice: "Lietotāja konts veiksmīgi dzēsts!"
     else
-      redirect_to admin_users_path, alert: "Lietotāja kontu neizdevās dzēst."
+      redirect_to admin_users_path,
+                  alert: "Lietotāja kontu neizdevās dzēst."
     end
   end
 

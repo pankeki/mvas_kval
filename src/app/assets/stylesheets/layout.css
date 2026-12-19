@@ -15,20 +15,50 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+}
+
 body {
     margin: 0;
+    min-height: 100vh;
     font-family: Arial, sans-serif;
     background-color: var(--color-background);
     color: var(--color-text);
+    overflow-x: hidden;
 }
 
 .app-layout {
     min-height: 100vh;
     display: flex;
+    padding-left: var(--sidebar-width);
+    width: 100%;
 }
 
 .main-content {
     flex: 1;
     min-width: 0;
+    width: 100%;
+    min-height: 100vh;
     padding: 32px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 200px;
+    }
+
+    .main-content {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --sidebar-width: 175px;
+    }
+
+    .main-content {
+        padding: 16px 12px;
+    }
 }

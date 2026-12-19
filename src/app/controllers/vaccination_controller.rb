@@ -16,8 +16,9 @@ class VaccinationController < ApplicationController
                                 .count
 
     @upcoming_vaccinations = @vaccinations
+                               .where.not(next_vaccination_date: nil)
                                .where("next_vaccination_date >= ?", Date.current)
-                               .count
+                               .order(:next_vaccination_date)
   end
 
   def new

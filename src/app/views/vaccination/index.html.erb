@@ -41,9 +41,71 @@
         <div class="stat-icon peach">⌁</div>
         <div>
           <p>Tuvojas vakcinācija</p>
-          <h2><%= @upcoming_vaccinations %></h2>
+          <h2><%= @upcoming_vaccinations.count %></h2>
           <small>Nākamās plānotās vakcinācijas</small>
         </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Gaidāmās vakcinācijas</h2>
+          <p>
+            Kopā: <%= @upcoming_vaccinations.count %> gaidāmās vakcinācijas
+          </p>
+        </div>
+      </div>
+
+      <div class="vaccination-list">
+        <% if @upcoming_vaccinations.any? %>
+          <% @upcoming_vaccinations.each do |vaccination| %>
+            <div class="vaccination-card">
+              <div class="vaccination-icon">
+                <% if vaccination.pet.image.attached? %>
+                  <%= image_tag vaccination.pet.image,
+                                alt: vaccination.pet.name,
+                                class: "vaccination-pet-photo" %>
+                <% else %>
+                  <%= vaccination.pet.species == "Kaķis" ? "🐱" :
+                        vaccination.pet.species == "Suns" ? "🐶" : "🐾" %>
+                <% end %>
+              </div>
+
+              <div class="vaccination-info">
+            <span class="pet-type">
+              <%= vaccination.pet.name.upcase %>
+              · <%= vaccination.pet.species.upcase %>
+            </span>
+
+                <h3><%= vaccination.vaccine.name %></h3>
+
+                <p>
+                  Nākamā vakcinācija:
+                  <%= vaccination.next_vaccination_date.strftime("%d.%m.%Y") %>
+                </p>
+              </div>
+
+              <%= link_to "Rediģēt",
+                          edit_vaccination_path(vaccination),
+                          class: "cancel-button" %>
+              <%= button_to "Dzēst",
+                            vaccination_path(vaccination),
+                            method: :delete,
+                            class: "delete-button",
+                            form: {
+                              data: {
+                                turbo_confirm: "Vai tiešām vēlies dzēst šo vakcināciju?"
+                              }
+                            } %>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="empty-state">
+            <h3>Nav gaidāmo vakcināciju</h3>
+            <p>Pašlaik nav ieplānotu nākamo vakcināciju.</p>
+          </div>
+        <% end %>
       </div>
     </section>
 
@@ -95,15 +157,6 @@
                 <% end %>
               </div>
 
-              <% if vaccination.vaccination_date <= Date.current %>
-                <span class="vaccination-status completed">
-                  Veikta
-                </span>
-              <% else %>
-                <span class="vaccination-status planned">
-                  Plānota
-                </span>
-              <% end %>
               <%= link_to "Rediģēt",
                           edit_vaccination_path(vaccination),
                           class: "cancel-button" %>

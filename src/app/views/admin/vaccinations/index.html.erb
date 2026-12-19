@@ -63,10 +63,6 @@
                 </p>
               </div>
 
-              <span class="vaccination-status planned">
-                Gaidāma
-              </span>
-
               <%= link_to "Apskatīt",
                           admin_vaccination_path(vaccination),
                           class: "admin-view-button" %>
@@ -130,12 +126,6 @@
                   </p>
                 <% end %>
               </div>
-
-              <% if vaccination.vaccination_date <= Date.current %>
-                <span class="vaccination-status completed">Veikta</span>
-              <% else %>
-                <span class="vaccination-status planned">Plānota</span>
-              <% end %>
 
               <%= link_to "Apskatīt",
                           admin_vaccination_path(vaccination),

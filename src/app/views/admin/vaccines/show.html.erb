@@ -4,12 +4,17 @@
 
   <main class="main-content">
     <%= render "shared/global_search" %>
+
+    <%= link_to "← Atpakaļ uz vakcīnu katalogu",
+                admin_vaccines_path,
+                class: "back-link" %>
+
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">ADMINISTRATORA PANELIS</p>
         <h1><%= @vaccine.name %></h1>
         <p class="header-description">
-          Informācija par vakcīnu un tās izmantošanu sistēmā.
+          Detalizēta informācija par vakcīnu un tās izmantošanu sistēmā.
         </p>
       </div>
     </header>
@@ -25,26 +30,87 @@
 
           <div>
             <h3><%= @vaccine.name %></h3>
+
             <p>
               <%= @vaccine.description.presence || "Apraksts nav norādīts." %>
             </p>
+
             <span class="admin-user-role">
               Izmantota vakcinācijās:
-              <%= @vaccine.vaccinations.count %> reizes
+              <%= @vaccinations.size %> reizes
             </span>
           </div>
         </div>
-
-        <div class="admin-user-actions">
-          <%= link_to "Rediģēt",
-                      edit_admin_vaccine_path(@vaccine),
-                      class: "admin-view-button" %>
-
-          <%= link_to "Atpakaļ uz katalogu",
-                      admin_vaccines_path,
-                      class: "admin-view-button" %>
-        </div>
       </div>
     </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <h2>Vakcināciju ieraksti</h2>
+          <p>
+            Vakcinācijas, kurās izmantota šī vakcīna.
+            Kopā: <%= @vaccinations.size %>
+          </p>
+        </div>
+      </div>
+
+      <div class="vaccination-list">
+        <% if @vaccinations.any? %>
+          <% @vaccinations.each do |vaccination| %>
+            <div class="vaccination-card">
+
+              <div class="vaccination-icon">
+                <% if vaccination.pet.image.attached? %>
+                  <%= image_tag vaccination.pet.image,
+                                alt: vaccination.pet.name,
+                                class: "vaccination-pet-photo" %>
+                <% else %>
+                  <%= vaccination.pet.species == "Kaķis" ? "🐱" :
+                        vaccination.pet.species == "Suns" ? "🐶" : "🐾" %>
+                <% end %>
+              </div>
+
+              <div class="vaccination-info">
+                <span class="pet-type">
+                  <%= vaccination.pet.name.upcase %>
+                  · <%= vaccination.pet.species.upcase %>
+                </span>
+
+                <h3>
+                  <%= vaccination.pet.user.first_name %>
+                  <%= vaccination.pet.user.last_name %>
+                </h3>
+
+                <p>
+                  Vakcinācijas datums:
+                  <%= vaccination.vaccination_date.strftime("%d.%m.%Y") %>
+                </p>
+
+                <% if vaccination.next_vaccination_date.present? %>
+                  <p>
+                    Nākamā vakcinācija:
+                    <%= vaccination.next_vaccination_date.strftime("%d.%m.%Y") %>
+                  </p>
+                <% end %>
+
+                <% if vaccination.notes.present? %>
+                  <p><%= vaccination.notes %></p>
+                <% end %>
+              </div>
+
+            </div>
+          <% end %>
+        <% else %>
+          <div class="empty-state">
+            <h3>Šī vakcīna vēl nav izmantota</h3>
+            <p>
+              Pašlaik sistēmā nav reģistrētu vakcināciju ar šo vakcīnu.
+            </p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+
   </main>
 </div>

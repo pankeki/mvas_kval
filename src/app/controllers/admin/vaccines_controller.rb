@@ -8,6 +8,9 @@ class Admin::VaccinesController < ApplicationController
   end
 
   def show
+    @vaccinations = @vaccine.vaccinations
+                            .includes(pet: :user)
+                            .order(vaccination_date: :desc)
   end
 
   def new

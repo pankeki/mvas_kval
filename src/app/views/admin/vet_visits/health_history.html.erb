@@ -4,6 +4,11 @@
 
   <main class="main-content health-history-page">
     <%= render "shared/global_search" %>
+
+    <%= link_to "← Atpakaļ uz vakcīnu katalogu",
+                admin_vet_visits_path,
+                class: "back-link" %>
+
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">ADMINISTRATORA PANELIS</p>

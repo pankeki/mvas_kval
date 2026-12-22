@@ -1,20 +1,23 @@
 lv:
   activerecord:
     models:
-      vet_visit: "Veterinārārsta apmeklējums"
+      user: "Lietotājs"
       pet: "Mājdzīvnieks"
       vaccine: "Vakcīna"
+      vaccination: "Vakcinācija"
+      vet_visit: "Veterinārārsta apmeklējums"
       medication: "Medikaments"
-      user: "Lietotājs"
+      medication_course: "Medikamentu kurss"
+      notification: "Paziņojums"
+      system_configuration: "Sistēmas konfigurācija"
 
     attributes:
-      vet_visit:
-        visit_date: "Apmeklējuma datums"
-        veterinarian: "Veterinārārsts"
-        clinic: "Klīnika"
-        diagnosis: "Diagnoze"
-        treatment: "Ārstēšana"
-        notes: "Piezīmes"
+      user:
+        first_name: "Vārds"
+        last_name: "Uzvārds"
+        email: "E-pasts"
+        password: "Parole"
+        role: "Loma"
 
       pet:
         name: "Vārds"
@@ -23,52 +26,185 @@ lv:
         gender: "Dzimums"
         birth_date: "Dzimšanas datums"
         microchip_number: "Mikroshēmas numurs"
+        image: "Attēls"
 
       vaccine:
         name: "Vakcīnas nosaukums"
         description: "Apraksts"
 
+      vaccination:
+        vaccination_date: "Vakcinācijas datums"
+        next_vaccination_date: "Nākamās vakcinācijas datums"
+        clinic: "Klīnika"
+        notes: "Piezīmes"
+        pet: "Mājdzīvnieks"
+        vaccine: "Vakcīna"
+        vet_visit: "Veterinārārsta apmeklējums"
+
+      vet_visit:
+        visit_date: "Apmeklējuma datums"
+        veterinarian: "Veterinārārsts"
+        clinic: "Klīnika"
+        diagnosis: "Diagnoze"
+        treatment: "Ārstēšana"
+        notes: "Piezīmes"
+        status: "Statuss"
+
       medication:
         name: "Medikamenta nosaukums"
         description: "Apraksts"
 
-      user:
-        first_name: "Vārds"
-        last_name: "Uzvārds"
-        email: "E-pasts"
-        password: "Parole"
-        role: "Loma"
+      medication_course:
+        dose: "Deva"
+        frequency: "Lietošanas biežums"
+        start_date: "Sākuma datums"
+        end_date: "Beigu datums"
+        notes: "Piezīmes"
+        pet: "Mājdzīvnieks"
+        medication: "Medikaments"
+        vet_visit: "Veterinārārsta apmeklējums"
+
+      notification:
+        title: "Virsraksts"
+        message: "Ziņojums"
+        type: "Veids"
+        status: "Statuss"
+        read: "Izlasīts"
+
+      system_configuration:
+        name: "Nosaukums"
+        value: "Vērtība"
+        description: "Apraksts"
 
     errors:
       models:
+        user:
+          attributes:
+            first_name:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            last_name:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            email:
+              invalid: "nav derīga e-pasta adrese"
+              taken: "jau tiek izmantots"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            password:
+              blank: "nedrīkst būt tukša"
+              too_short: "ir pārāk īsa (minimums %{count} rakstzīmes)"
+            role:
+              inclusion: "nav atļauta"
+
+        pet:
+          attributes:
+            name:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            species:
+              blank: "nedrīkst būt tukša"
+              too_long: "ir pārāk gara (maksimums %{count} rakstzīmes)"
+            breed:
+              too_long: "ir pārāk gara (maksimums %{count} rakstzīmes)"
+            gender:
+              inclusion: "nav atļauta vērtība"
+            microchip_number:
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+              taken: "jau tiek izmantots"
+            birth_date:
+              in_future: "nedrīkst būt nākotnē"
+            image:
+              invalid_format: "jābūt attēla formātā"
+              too_large: "nedrīkst būt lielāks par 10 MB"
+
+        vaccination:
+          attributes:
+            vaccination_date:
+              blank: "nedrīkst būt tukšs"
+            clinic:
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            notes:
+              too_long: "ir pārāk garas (maksimums %{count} rakstzīmes)"
+            base:
+              next_date_not_after_vaccination: "Nākamās vakcinācijas datumam jābūt vēlākam par vakcinācijas datumu"
+
         vet_visit:
           attributes:
             visit_date:
               blank: "nedrīkst būt tukšs"
-            veterinarian:
+            status:
               blank: "nedrīkst būt tukšs"
+              inclusion: "nav atļauts"
+            veterinarian:
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
             clinic:
-              blank: "nedrīkst būt tukšs"
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
             diagnosis:
-              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+              too_long: "ir pārāk gara (maksimums %{count} rakstzīmes)"
             treatment:
-              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+              too_long: "ir pārāk gara (maksimums %{count} rakstzīmes)"
             notes:
-              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+              too_long: "ir pārāk garas (maksimums %{count} rakstzīmes)"
 
         vaccine:
           attributes:
             name:
               blank: "nedrīkst būt tukšs"
               taken: "ar šādu nosaukumu jau eksistē"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            description:
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
 
         medication:
           attributes:
             name:
               blank: "nedrīkst būt tukšs"
               taken: "ar šādu nosaukumu jau eksistē"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            description:
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+
+        medication_course:
+          attributes:
+            dose:
+              blank: "nedrīkst būt tukša"
+              too_long: "ir pārāk gara (maksimums %{count} rakstzīmes)"
+            frequency:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            start_date:
+              blank: "nedrīkst būt tukšs"
+            notes:
+              too_long: "ir pārāk garas (maksimums %{count} rakstzīmes)"
+            end_date:
+              before_start_date: "nedrīkst būt pirms sākuma datuma"
+
+        notification:
+          attributes:
+            message:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            title:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            type:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            status:
+              blank: "nedrīkst būt tukšs"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+
+        system_configuration:
+          attributes:
+            name:
+              blank: "nedrīkst būt tukšs"
+              taken: "jau tiek izmantots"
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            description:
+              too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
+            value:
+              must_be_boolean: "jābūt true vai false"
+              outside_allowed_range: "jābūt veselam skaitlim no %{min} līdz %{max}"
 
   errors:
     format: "%{attribute} %{message}"

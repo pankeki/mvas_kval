@@ -16,7 +16,7 @@ class MedicationCourse < ApplicationRecord
     return if start_date.blank? || end_date.blank?
 
     if end_date < start_date
-      errors.add(:end_date, "nedrīkst būt pirms sākuma datuma")
+      errors.add(:end_date, :before_start_date)
     end
   end
 end

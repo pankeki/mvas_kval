@@ -19,10 +19,7 @@ class Vaccination < ApplicationRecord
     return if vaccination_date.blank? || next_vaccination_date.blank?
 
     if next_vaccination_date <= vaccination_date
-      errors.add(
-        :base,
-        "Nākamās vakcinācijas datumam jābūt vēlākam par vakcinācijas datumu"
-      )
+      errors.add(:base, :next_date_not_after_vaccination)
     end
   end
 

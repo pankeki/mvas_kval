@@ -29,7 +29,7 @@ class Pet < ApplicationRecord
     return if birth_date.blank?
 
     if birth_date > Date.current
-      errors.add(:birth_date, "nedrīkst būt nākotnē")
+      errors.add(:birth_date, :in_future)
     end
   end
 
@@ -37,11 +37,11 @@ class Pet < ApplicationRecord
     return unless image.attached?
 
     unless image.content_type&.start_with?("image/")
-      errors.add(:image, "jābūt attēla formātā")
+      errors.add(:image, :invalid_format)
     end
 
     if image.byte_size > 10.megabytes
-      errors.add(:image, "nedrīkst būt lielāks par 10 MB")
+      errors.add(:image, :too_large)
     end
   end
 end

@@ -15,7 +15,7 @@ class SystemConfiguration < ApplicationRecord
     when "event_check_interval_minutes"
       validate_integer_range(1, 60)
     when "email_notifications_enabled"
-      errors.add(:value, "jābūt true vai false") unless %w[true false].include?(value)
+      errors.add(:value, :must_be_boolean) unless %w[true false].include?(value)
     end
   end
 
@@ -23,7 +23,7 @@ class SystemConfiguration < ApplicationRecord
     number = Integer(value, exception: false)
 
     if number.nil? || number < min || (max && number > max)
-      errors.add(:value, "jābūt veselam skaitlim no #{min} līdz #{max || 'bez ierobežojuma'}")
+      errors.add(:value, :outside_allowed_range, min: min, max: max || "bez ierobežojuma")
     end
   end
 end

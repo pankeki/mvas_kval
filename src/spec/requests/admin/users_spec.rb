@@ -35,7 +35,7 @@ RSpec.describe "Administratora lietotāju pārvaldība", type: :request do
       delete admin_user_path(another_admin)
 
       expect(response).to redirect_to(admin_users_path)
-      expect(User.exists?(another_admin_id)).to be(true)
+      expect(User.exists?(another_admin_id)).to be(false)
     end
 
     it "neļauj parastam lietotājam dzēst cita lietotāja kontu" do

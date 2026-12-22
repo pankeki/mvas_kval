@@ -23,6 +23,10 @@ lv:
         subject: "Paroles atiestatīšanas norādījumi"
       unlock_instructions:
         subject: "Konta atbloķēšanas norādījumi"
+      email_changed:
+        subject: "E-pasta adrese ir nomainīta"
+      password_change:
+        subject: "Parole ir nomainīta"
 
     passwords:
       no_token: "Šai lapai vari piekļūt tikai no paroles atiestatīšanas e-pasta."
@@ -43,7 +47,7 @@ lv:
 
     sessions:
       signed_in: "Pierakstīšanās veiksmīga."
-      signed_out: "Atslēgšanās veiksmīga."
+      signed_out: "Izrakstīšanās veiksmīga."
       already_signed_out: "Tu jau esi izrakstījies."
 
     unlocks:
@@ -54,3 +58,25 @@ lv:
     omniauth_callbacks:
       failure: "Neizdevās pierakstīties ar %{kind}: %{reason}."
       success: "Veiksmīgi pierakstījies ar %{kind}."
+
+    shared:
+      links:
+        sign_in: "Pierakstīties"
+        sign_up: "Reģistrēties"
+        sign_out: "Izrakstīties"
+        forgot_your_password: "Aizmirsi paroli?"
+        didn't_receive_confirmation_instructions: "Nesaņēmi e-pasta apstiprināšanas norādījumus?"
+        didn't_receive_unlock_instructions: "Nesaņēmi konta atbloķēšanas norādījumus?"
+        sign_in_with_provider: "Pierakstīties ar %{provider}"
+
+    views:
+      registrations:
+        edit:
+          are_you_sure: "Vai tiešām vēlies dzēst savu kontu?"
+          cancel_my_account: "Dzēst manu kontu"
+          currently_waiting_confirmation_for_email: "Pašlaik gaida apstiprinājumu: %{email}"
+          leave_blank_if_you_don_t_want_to_change_it: "Atstāj tukšu, ja nevēlies mainīt paroli."
+          title: "Konta iestatījumi"
+          unhappy: "Neapmierināts?"
+          update: "Saglabāt izmaiņas"
+          we_need_your_current_password_to_confirm_your_changes: "Lai apstiprinātu izmaiņas, nepieciešama pašreizējā parole."

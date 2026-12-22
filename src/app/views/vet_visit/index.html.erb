@@ -120,27 +120,35 @@
                 <% end %>
               </div>
 
-              <%= link_to "Rediģēt",
-                          edit_vet_visit_path(visit),
-                          class: "vet-visit-edit-link" %>
-              <%= button_to "Dzēst",
-                            vet_visit_path(visit),
-                            method: :delete,
-                            class: "delete-button",
-                            form: {
-                              data: {
-                                turbo_confirm: "Vai tiešām vēlies dzēst šo veterinārārsta apmeklējumu? Saistītās vakcinācijas arī tiks dzēstas."
-                              }
-                            } %>
-              <% if visit.visit_date == Date.current %>
-                <span class="vet-visit-status planned">Šodien</span>
-              <% end %>
+              <div class="vet-visit-actions">
+                <div class="vet-visit-statuses">
+                  <% if visit.visit_date == Date.current %>
+                    <span class="vet-visit-status planned">Šodien</span>
+                  <% end %>
 
-              <% if visit.status == "Noticis" %>
-                <span class="vet-visit-status completed">Apmeklēts</span>
-              <% else %>
-                <span class="vet-visit-status planned">Plānots</span>
-              <% end %>
+                  <div class="vet-visit-buttons">
+                    <%= link_to "Rediģēt",
+                                edit_vet_visit_path(visit),
+                                class: "vet-visit-edit-link" %>
+
+                    <%= button_to "Dzēst",
+                                  vet_visit_path(visit),
+                                  method: :delete,
+                                  class: "delete-button",
+                                  form: {
+                                    data: {
+                                      turbo_confirm: "Vai tiešām vēlies dzēst šo veterinārārsta apmeklējumu? Saistītās vakcinācijas arī tiks dzēstas."
+                                    }
+                                  } %>
+                  </div>
+
+                  <% if visit.status == "Noticis" %>
+                    <span class="vet-visit-status completed">Apmeklēts</span>
+                  <% else %>
+                    <span class="vet-visit-status planned">Plānots</span>
+                  <% end %>
+                </div>
+              </div>
             </div>
           <% end %>
         <% else %>

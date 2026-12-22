@@ -7,7 +7,7 @@
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">VESELĪBAS APRŪPE</p>
-        <h1><%= @pet.name %> — veselības vēsture ♡</h1>
+        <h1><%= @pet.name %> — veselības vēsture</h1>
         <p class="header-description">
           Visa reģistrētā informācija par mājdzīvnieka veselību.
         </p>
@@ -15,7 +15,7 @@
 
       <%= link_to "← Atpakaļ",
                   vet_visits_path,
-                  class: "secondary-button" %>
+                  class: "back-link" %>
     </header>
 
     <section class="dashboard-section">

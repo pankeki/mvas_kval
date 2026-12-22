@@ -226,6 +226,7 @@
     }
 }
 
+
 /* Veterinary visit list */
 .vet-visit-list {
     display: flex;
@@ -235,7 +236,7 @@
 
 .vet-visit-card {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 18px;
     padding: 22px;
     background: var(--color-surface);
@@ -273,12 +274,36 @@
     line-height: 1.5;
 }
 
+.vet-visit-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.vet-visit-statuses {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+}
+
 .vet-visit-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
     padding: 7px 12px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
+    text-align: center;
 }
 
 .vet-visit-status.completed {
@@ -291,18 +316,21 @@
     color: #A77B43;
 }
 
-@media (max-width: 700px) {
-    .vet-visit-card {
-        flex-wrap: wrap;
-    }
-
-    .vet-visit-status {
-        margin-left: 72px;
-    }
+.vet-visit-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    flex-shrink: 0;
 }
+
 .vet-visit-edit-link {
-    margin-left: auto;
-    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
     color: var(--color-primary);
     background: var(--color-background);
     border: 1px solid var(--color-border);
@@ -319,6 +347,58 @@
     border-color: var(--color-primary);
 }
 
+.vet-visit-buttons form {
+    margin: 0;
+}
+
+.vet-visit-buttons .delete-button {
+    padding: 9px 14px;
+    border: none;
+    background: #FCEBEC;
+    color: #B85C65;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.vet-visit-buttons .delete-button:hover {
+    background: #F7D9DC;
+    color: #963F49;
+}
+
+.vet-visit-buttons .delete-button:focus-visible {
+    outline: 2px solid #B85C65;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .vet-visit-card {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .vet-visit-info {
+        flex-basis: calc(100% - 72px);
+    }
+
+    .vet-visit-actions {
+        width: 100%;
+        margin-left: 72px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .vet-visit-statuses {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Delete button */
 .delete-button {
     border: none;
     background: #FCEBEC;

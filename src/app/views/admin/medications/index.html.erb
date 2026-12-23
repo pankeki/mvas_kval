@@ -1,9 +1,13 @@
 <div class="dashboard-section admin-medications-page">
+  <%= render "shared/admin_sidebar" %>
+
+  <%= render "shared/global_search" %>
   <div class="section-heading">
     <div>
       <h2>Medikamentu katalogs</h2>
       <p>Visu sistēmā pieejamo medikamentu saraksts.</p>
     </div>
+
     <div class="admin-medications-header-actions">
       <%= link_to "Atpakaļ uz medikamentu kursiem",
                   admin_medication_courses_path,
@@ -16,13 +20,16 @@
   </div>
 
   <% if @medications.any? %>
-    <div class="vaccination-list">
+    <div class="admin-medications-grid">
       <% @medications.each do |medication| %>
-        <div class="vaccination-card">
-          <div class="vaccination-info">
+        <div class="admin-medication-card">
+          <div class="admin-medication-card-info">
             <h3><%= medication.name %></h3>
             <p>
-              <%= truncate(medication.description.presence || "Apraksts nav pievienots.", length: 150) %>
+              <%= truncate(
+                    medication.description.presence || "Apraksts nav pievienots.",
+                    length: 150
+                  ) %>
             </p>
           </div>
 
@@ -33,8 +40,13 @@
       <% end %>
     </div>
   <% else %>
-    <div class="empty-state">
-      <p>Medikamentu katalogā pagaidām nav neviena medikamenta.</p>
+    <div class="admin-medications-empty">
+      <div class="admin-medications-empty-icon">＋</div>
+      <h3>Katalogs pagaidām ir tukšs</h3>
+      <p>Pievieno pirmo medikamentu, lai tas būtu pieejams sistēmā.</p>
+      <%= link_to "Pievienot medikamentu",
+                  new_admin_medication_path,
+                  class: "admin-view-button" %>
     </div>
   <% end %>
 </div>

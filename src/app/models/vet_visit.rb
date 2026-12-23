@@ -16,10 +16,21 @@ class VetVisit < ApplicationRecord
   validates :treatment, length: { maximum: 150 }, allow_blank: true
   validates :notes, length: { maximum: 1000 }, allow_blank: true
 
+  validate :completed_visit_date_not_in_future
+
   after_update_commit :remove_unread_reminders,
                       if: -> { saved_change_to_status? && status == "Noticis" }
 
   private
+
+  def completed_visit_date_not_in_future
+    return unless status == "Noticis"
+    return unless visit_date.present?
+
+    if visit_date > Date.current
+      errors.add(:status, :cannot_be_completed_before_date)
+    end
+  end
 
   def remove_unread_reminders
     Notification.where(

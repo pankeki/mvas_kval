@@ -133,6 +133,7 @@ lv:
             visit_date:
               blank: "nedrīkst būt tukšs"
             status:
+              cannot_be_completed_before_date: "nevar atzīmēt kā notikušu pirms tā norises datuma."
               blank: "nedrīkst būt tukšs"
               inclusion: "nav atļauts"
             veterinarian:

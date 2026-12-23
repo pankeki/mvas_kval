@@ -1,18 +1,23 @@
-<div class="admin-medications-page admin-medication-form-page">
-  <div class="dashboard-section">
-    <div class="section-heading">
-      <div>
-        <h2>Labot medikamentu</h2>
-        <p>Veic izmaiņas medikamenta informācijā.</p>
-      </div>
+<div class="dashboard-section admin-medications-page admin-medication-form-page">
+  <%= render "shared/admin_sidebar" %>
 
-      <%= link_to "Atpakaļ uz medikamentu",
-                  admin_medication_path(@medication),
-                  class: "admin-view-button" %>
+  <div class="section-heading">
+    <div>
+      <h2>Labot medikamentu</h2>
+      <p>Veic izmaiņas medikamenta informācijā.</p>
     </div>
 
-    <div class="admin-medication-form-card">
-      <%= render "form" %>
+    <%= link_to "Atpakaļ uz medikamentu",
+                admin_medication_path(@medication),
+                class: "admin-view-button" %>
+  </div>
+
+  <div class="admin-medication-form-card">
+    <div class="admin-medication-form-intro">
+      <h3>Medikamenta informācija</h3>
+      <p>Atjauno nosaukumu vai aprakstu un saglabā izmaiņas.</p>
     </div>
+
+    <%= render "form" %>
   </div>
 </div>

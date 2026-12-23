@@ -1,11 +1,13 @@
-<div class="dashboard-section admin-medication-show-page">
+<div class="dashboard-section admin-medications-page admin-medication-show-page">
+  <%= render "shared/admin_sidebar" %>
+
   <div class="section-heading">
     <div>
       <h2><%= @medication.name %></h2>
       <p>Medikamenta informācija katalogā.</p>
     </div>
 
-    <div class="section-actions">
+    <div class="admin-medication-header-actions">
       <%= link_to "Labot",
                   edit_admin_medication_path(@medication),
                   class: "admin-view-button" %>
@@ -16,25 +18,25 @@
     </div>
   </div>
 
-  <div class="medication-details-card">
-    <div class="medication-details-grid">
-      <div class="medication-detail-item">
-        <span>Medikamenta nosaukums</span>
-        <strong><%= @medication.name %></strong>
-      </div>
-
-      <div class="medication-detail-item">
-        <span>Apraksts</span>
-        <div class="medication-description">
-          <%= simple_format(
-                @medication.description.presence ||
-                "Apraksts nav pievienots."
-              ) %>
-        </div>
+  <div class="admin-medication-details-card">
+    <div class="admin-medication-details-heading">
+      <div>
+        <span class="admin-medication-detail-label">MEDIKAMENTA INFORMĀCIJA</span>
+        <h3><%= @medication.name %></h3>
       </div>
     </div>
 
-    <div class="medication-details-footer">
+    <div class="admin-medication-detail-item">
+      <span>Apraksts</span>
+      <div class="admin-medication-description">
+        <%= simple_format(
+              @medication.description.presence ||
+              "Apraksts nav pievienots."
+            ) %>
+      </div>
+    </div>
+
+    <div class="admin-medication-details-footer">
       <p>Šo medikamentu iespējams izņemt no sistēmas kataloga.</p>
 
       <%= button_to "Dzēst medikamentu",

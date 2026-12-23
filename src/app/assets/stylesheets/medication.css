@@ -267,3 +267,11 @@
         flex-direction: column;
     }
 }
+
+.medication-save-button {
+    display: inline-block !important;
+    width: fit-content !important;
+    min-width: unset !important;
+    flex: 0 0 auto !important;
+    padding: 9px 18px !important;
+}

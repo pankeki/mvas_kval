@@ -26,14 +26,6 @@
                   <h3><%= course.medication.name %></h3>
                   <p><%= course.pet.name %></p>
                 </div>
-
-                <% if course.end_date.present? && course.end_date < Date.current %>
-                  <span class="medication-status completed">Pabeigts</span>
-                <% elsif course.start_date.present? && course.start_date > Date.current %>
-                  <span class="medication-status planned">Plānots</span>
-                <% else %>
-                  <span class="medication-status active">Aktīvs</span>
-                <% end %>
               </div>
 
               <div class="medication-details">

@@ -125,7 +125,7 @@
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+    function initializeNotificationFilter() {
         const filter = document.getElementById("notification-filter");
         const list = document.querySelector(".notification-list");
 
@@ -137,12 +137,20 @@
             cards.forEach(card => {
                 const status = card.dataset.status;
 
-                card.style.display =
-                    filter.value === "all" || filter.value === status ? "flex" : "none";
+                if (filter.value === "all" || filter.value === status) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
             });
         }
 
+        filter.removeEventListener("change", updateFilter);
         filter.addEventListener("change", updateFilter);
+
         updateFilter();
-    });
+    }
+
+    document.addEventListener("turbo:load", initializeNotificationFilter);
+    document.addEventListener("DOMContentLoaded", initializeNotificationFilter);
 </script>

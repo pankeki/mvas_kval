@@ -10,6 +10,7 @@ class SearchController < ApplicationController
     @vet_visits = []
     @medication_courses = []
 
+    # Meklēšanu veic tikai tad, ja lietotājs ir ievadījis kādu tekstu.
     unless @query.blank?
       search_users if current_user.admin?
       search_pets
@@ -27,12 +28,14 @@ class SearchController < ApplicationController
 
   def search_users
     @users = User.where(
+      # SQL nosacījums lai meklētu pēc vārda, uzvārda un e-pasta
       "first_name ILIKE :q OR last_name ILIKE :q OR email ILIKE :q",
       q: "%#{@query}%"
     ).limit(10)
   end
 
   def search_pets
+    # Administrators var meklēt visus mājdzīvniekus, bet lietotājs – tikai savus.
     scope = current_user.admin? ? Pet.all : current_user.pets
 
     @pets = scope.where(
@@ -54,6 +57,7 @@ class SearchController < ApplicationController
 
   def search_vet_visits
     scope = VetVisit.joins(:pet).includes(:pet)
+    # Ierobežo rezultātus, lai lietotājs redzētu tikai saviem mājdzīvniekiem piesaistītos ierakstus.
     scope = scope.where(pets: { user_id: current_user.id }) unless current_user.admin?
 
     @vet_visits = scope.where(

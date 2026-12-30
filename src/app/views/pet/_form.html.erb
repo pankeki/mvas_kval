@@ -1,4 +1,5 @@
 <%= form_with model: @pet, url: @pet.persisted? ? pet_path(@pet) : pets_path do |f| %>
+  <%# Ja formas dati neatbilst validācijas nosacījumiem, attēlo kļūdu sarakstu. %>
   <% if @pet.errors.any? %>
     <div class="form-errors">
       <strong>Neizdevās saglabāt informāciju:</strong>
@@ -12,11 +13,13 @@
 
   <div class="pet-form-grid">
     <div class="form-field">
+      <%# Ievada mājdzīvnieka vārdu. %>
       <%= f.label :name, "Vārds *" %>
       <%= f.text_field :name, placeholder: "Piemēram, Minka", maxlength: 150, required: true %>
     </div>
 
     <div class="form-field">
+      <%# Izvēlas mājdzīvnieka sugu no piedāvātajiem variantiem. %>
       <%= f.label :species, "Suga *" %>
       <%= f.select :species,
                    [["Suns", "Suns"], ["Kaķis", "Kaķis"], ["Cits", "Cits"]],
@@ -25,16 +28,19 @@
     </div>
 
     <div class="form-field">
+      <%# Norāda mājdzīvnieka šķirni, ja tā ir zināma. %>
       <%= f.label :breed, "Šķirne" %>
       <%= f.text_field :breed, placeholder: "Piemēram, Labradors", maxlength: 100 %>
     </div>
 
     <div class="form-field">
+      <%# Norāda mājdzīvnieka dzimšanas datumu. %>
       <%= f.label :birth_date, "Dzimšanas datums" %>
       <%= f.date_field :birth_date %>
     </div>
 
     <div class="form-field">
+      <%# Izvēlas mājdzīvnieka dzimumu vai norāda, ka tas nav zināms. %>
       <%= f.label :gender, "Dzimums" %>
       <%= f.select :gender,
                    [["Mātīte", "mātīte"], ["Tēviņš", "tēviņš"], ["Nav norādīts", "nav norādīts"]],
@@ -42,16 +48,19 @@
     </div>
 
     <div class="form-field">
+      <%# Ievada mājdzīvnieka mikročipa numuru, ja tāds ir. %>
       <%= f.label :microchip_number, "Mikročipa numurs" %>
       <%= f.text_field :microchip_number, placeholder: "Mikročipa numurs", maxlength: 15 %>
     </div>
 
     <div class="form-field">
+      <%# Ļauj izvēlēties mājdzīvnieka fotoattēlu. %>
       <%= f.label :image, "Mājdzīvnieka fotoattēls" %>
       <%= f.file_field :image, accept: "image/*" %>
     </div>
   </div>
 
+  <%# Ja mājdzīvniekam jau ir pievienots derīgs attēls, parāda tā priekšskatījumu. %>
   <% if @pet.image.attached? && @pet.image.blob.persisted? && @pet.image.content_type&.start_with?("image/") %>
     <div class="form-field">
       <p>Pašreizējais fotoattēls:</p>
@@ -60,8 +69,10 @@
   <% end %>
 
   <div class="form-actions">
+    <%# Atceļ darbību un atgriežas pie mājdzīvnieka apskates vai saraksta. %>
     <%= link_to "Atcelt", @pet.persisted? ? pet_path(@pet) : pets_path,
                 class: "cancel-button" %>
+    <%# Saglabā ievadīto informāciju. %>
     <%= f.submit "Saglabāt izmaiņas", class: "primary-button" %>
   </div>
 <% end %>

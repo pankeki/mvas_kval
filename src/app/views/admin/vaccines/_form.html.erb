@@ -1,8 +1,12 @@
+<!-- Izveido vakcīnas pievienošanas vai rediģēšanas formu. -->
 <%= form_with model: [:admin, vaccine] do |form| %>
+
+  <!-- Pārbauda, vai vakcīnas saglabāšanas laikā radušās validācijas kļūdas. -->
   <% if vaccine.errors.any? %>
     <div class="form-errors">
       <h3>Neizdevās saglabāt vakcīnu:</h3>
       <ul>
+        <!-- Attēlo visas ar vakcīnas datiem saistītās kļūdas. -->
         <% vaccine.errors.full_messages.each do |message| %>
           <li><%= message %></li>
         <% end %>
@@ -10,6 +14,7 @@
     </div>
   <% end %>
 
+  <!-- Vakcīnas nosaukuma ievades lauks. -->
   <div class="form-group">
     <%= form.label :name, "Vakcīnas nosaukums" %>
     <%= form.text_field :name,
@@ -17,6 +22,7 @@
                         required: true %>
   </div>
 
+  <!-- Vakcīnas apraksta ievades lauks. -->
   <div class="form-group">
     <%= form.label :description, "Apraksts" %>
     <%= form.text_area :description,
@@ -24,10 +30,13 @@
                        placeholder: "Papildu informācija par vakcīnu..." %>
   </div>
 
+  <!-- Formas darbību pogas – saglabāšana un atcelšana. -->
   <div class="form-actions">
+    <!-- Maina pogas tekstu atkarībā no tā, vai tiek pievienota jauna vai rediģēta esoša vakcīna. -->
     <%= form.submit vaccine.new_record? ? "Pievienot vakcīnu" : "Saglabāt izmaiņas",
                     class: "primary-button" %>
 
+    <!-- Atgriežas pie vakcīnu kataloga. -->
     <%= link_to "Atcelt",
                 admin_vaccines_path,
                 class: "admin-view-button" %>

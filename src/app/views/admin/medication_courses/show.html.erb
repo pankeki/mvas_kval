@@ -1,9 +1,13 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content admin-medication-course-show-page">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
+
+    <!-- Lapas virsraksts un apraksts. -->
     <div class="dashboard-header">
       <div>
         <h1>Medikamenta kurss</h1>
@@ -11,15 +15,18 @@
       </div>
     </div>
 
+    <!-- Kartīte ar izvēlētā medikamentu kursa detalizēto informāciju. -->
     <div class="details-card">
       <h2>Informācija par medikamentu</h2>
 
       <div class="details-grid">
+        <!-- Attēlo kursam piesaistītā medikamenta nosaukumu. -->
         <div class="detail-item">
           <span>Medikaments</span>
           <strong><%= @medication_course.medication.name %></strong>
         </div>
 
+        <!-- Attēlo mājdzīvnieka vārdu ar saiti uz tā detalizēto informāciju. -->
         <div class="detail-item">
           <span>Mājdzīvnieks</span>
           <strong>
@@ -28,6 +35,7 @@
           </strong>
         </div>
 
+        <!-- Attēlo mājdzīvnieka īpašnieka vārdu un uzvārdu. -->
         <div class="detail-item">
           <span>Īpašnieks</span>
           <strong>
@@ -36,21 +44,25 @@
           </strong>
         </div>
 
+        <!-- Attēlo norādīto medikamenta devu. -->
         <div class="detail-item">
           <span>Deva</span>
           <strong><%= @medication_course.dose %></strong>
         </div>
 
+        <!-- Attēlo medikamenta lietošanas biežumu. -->
         <div class="detail-item">
           <span>Lietošanas biežums</span>
           <strong><%= @medication_course.frequency %></strong>
         </div>
 
+        <!-- Attēlo medikamentu kursa sākuma datumu. -->
         <div class="detail-item">
           <span>Sākuma datums</span>
           <strong><%= @medication_course.start_date.strftime("%d.%m.%Y") %></strong>
         </div>
 
+        <!-- Attēlo kursa beigu datumu vai paziņojumu, ja tas nav norādīts. -->
         <div class="detail-item">
           <span>Beigu datums</span>
           <strong>
@@ -59,9 +71,11 @@
         </div>
       </div>
 
+      <!-- Attēlo informāciju par kursam piesaistīto veterinārārsta apmeklējumu. -->
       <div class="detail-item admin-course-extra-detail">
         <span>Saistītais veterinārārsta apmeklējums</span>
 
+        <%# Pārbauda, vai medikamentu kursam ir piesaistīts veterinārārsta apmeklējums. %>
         <% if @medication_course.vet_visit.present? %>
           <strong>
             <%= @medication_course.vet_visit.veterinarian %>
@@ -72,11 +86,13 @@
         <% end %>
       </div>
 
+      <!-- Attēlo medikamentu kursam pievienotās piezīmes. -->
       <div class="detail-item admin-course-extra-detail">
         <span>Piezīmes</span>
         <p><%= @medication_course.notes.presence || "Nav pievienotu piezīmju" %></p>
       </div>
 
+      <!-- Poga, lai atgrieztos pie visu medikamentu kursu saraksta. -->
       <div class="details-actions">
         <%= link_to "Atpakaļ",
                     admin_medication_courses_path,

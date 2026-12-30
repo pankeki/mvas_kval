@@ -1,4 +1,5 @@
 <div class="profile-page">
+  <%# Profila lapas virsraksts un apraksts. %>
   <div class="profile-header">
     <div>
       <h1>Mana profila iestatījumi</h1>
@@ -6,32 +7,39 @@
     </div>
   </div>
 
+  <%# Forma personīgās informācijas un paroles maiņai. %>
   <div class="profile-card">
     <h2>Personīgā informācija</h2>
     <p class="profile-card-description">
       Atjauno savu vārdu, uzvārdu vai e-pasta adresi.
     </p>
 
+    <%# Nosūta profila izmaiņas Devise reģistrācijas kontrolierim. %>
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <%# Attēlo kļūdas, ja ievadītie dati neatbilst validācijas nosacījumiem. %>
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="profile-form-grid">
+        <%# Lauks lietotāja vārda maiņai. %>
         <div class="profile-field">
           <%= f.label :first_name, "Vārds" %>
           <%= f.text_field :first_name, autofocus: true, autocomplete: "given-name" %>
         </div>
 
+        <%# Lauks lietotāja uzvārda maiņai. %>
         <div class="profile-field">
           <%= f.label :last_name, "Uzvārds" %>
           <%= f.text_field :last_name, autocomplete: "family-name" %>
         </div>
 
+        <%# Lauks e-pasta adreses maiņai. %>
         <div class="profile-field profile-field-full">
           <%= f.label :email, "E-pasta adrese" %>
           <%= f.email_field :email, autocomplete: "email" %>
         </div>
       </div>
 
+      <%# Ja e-pasta maiņai nepieciešams apstiprinājums, attēlo paziņojumu. %>
       <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
         <p class="profile-notice">
           Gaida apstiprinājumu: <%= resource.unconfirmed_email %>
@@ -40,25 +48,30 @@
 
       <div class="profile-divider"></div>
 
+      <%# Paroles maiņas sadaļa. %>
       <h2>Paroles maiņa</h2>
       <p class="profile-card-description">
         Ja nevēlies mainīt paroli, atstāj šos laukus tukšus.
       </p>
 
       <div class="profile-form-grid">
+        <%# Lauks jaunās paroles ievadīšanai. %>
         <div class="profile-field">
           <%= f.label :password, "Jaunā parole" %>
           <%= f.password_field :password, autocomplete: "new-password" %>
+          <%# Ja norādīts minimālais paroles garums, to parāda lietotājam. %>
           <% if @minimum_password_length %>
             <small>Vismaz <%= @minimum_password_length %> rakstzīmes.</small>
           <% end %>
         </div>
 
+        <%# Jaunās paroles atkārtota ievadīšana pārbaudei. %>
         <div class="profile-field">
           <%= f.label :password_confirmation, "Apstiprini jauno paroli" %>
           <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
         </div>
 
+        <%# Pašreizējā parole nepieciešama profila izmaiņu apstiprināšanai. %>
         <div class="profile-field profile-field-full">
           <%= f.label :current_password, "Pašreizējā parole" %>
           <%= f.password_field :current_password, autocomplete: "current-password", required: true %>
@@ -66,12 +79,14 @@
         </div>
       </div>
 
+      <%# Poga profila izmaiņu saglabāšanai. %>
       <div class="profile-actions">
         <%= f.submit "Saglabāt izmaiņas", class: "profile-save-button" %>
       </div>
     <% end %>
   </div>
 
+  <%# Konta dzēšanas iespēja tiek rādīta tikai lietotājiem bez administratora lomas. %>
   <% unless resource.admin? %>
     <div class="profile-card profile-danger-card">
       <h2>Konta dzēšana</h2>
@@ -80,6 +95,7 @@
         Šo darbību nevar atsaukt.
       </p>
 
+      <%# Nosūta konta dzēšanas pieprasījumu un pirms tam prasa apstiprinājumu. %>
       <%= button_to "Dzēst manu kontu",
                     registration_path(resource_name),
                     method: :delete,
@@ -88,5 +104,6 @@
     </div>
   <% end %>
 
+  <%# Saite atgriešanai iepriekšējā lapā. %>
   <%= link_to "← Atgriezties", :back, class: "profile-back-link" %>
 </div>

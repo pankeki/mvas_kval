@@ -3,11 +3,14 @@
     <span>PetCare</span>
   </div>
 
+  <!-- Navigācijas saites mājdzīvnieka īpašniekam. -->
   <nav class="sidebar-nav">
+    <!-- Saite uz sākumlapu; aktīvā klase tiek pievienota, ja atrodas sākumlapā. -->
     <%= link_to root_path, class: "sidebar-link #{current_page?(root_path) ? 'active' : ''}" do %>
       <span>⌂</span> Sākums
     <% end %>
 
+    <!-- Saite uz mājdzīvnieku sadaļu. -->
     <%= link_to pets_path, class: "sidebar-link #{controller_name == 'pet' ? 'active' : ''}" do %>
       <span>♡</span> Mājdzīvnieki
     <% end %>
@@ -31,14 +34,17 @@
 
   <div class="sidebar-bottom">
     <div class="sidebar-user-menu">
+      <!-- Lietotāja profila informācija un izvēlnes atvēršanas elements. -->
       <div class="sidebar-profile" tabindex="0">
         <div class="profile-avatar">
+          <%# Attēlo lietotāja vārda pirmo burtu vai burtu L, ja vārds nav norādīts. %>
           <%= current_user.first_name.to_s.first&.upcase || "L" %>
         </div>
 
         <div>
           <strong><%= current_user.first_name %></strong>
           <small>
+            <%# Attēlo lietotāja lomu atbilstoši piešķirtajām tiesībām. %>
             <%= current_user.admin? ? "Administrators" : "Mājdzīvnieka īpašnieks" %>
           </small>
         </div>
@@ -46,11 +52,13 @@
         <span class="sidebar-profile-arrow">⌃</span>
       </div>
 
+      <!-- Profila izvēlne ar profila apskates un izrakstīšanās iespējām. -->
       <div class="sidebar-user-dropdown">
         <%= link_to edit_user_registration_path, class: "sidebar-dropdown-link" do %>
           <span>♙</span> Apskatīt profilu
         <% end %>
 
+        <!-- Izrakstīšanās poga, kas nosūta DELETE pieprasījumu. -->
         <%= button_to destroy_user_session_path,
                       method: :delete,
                       class: "sidebar-dropdown-link logout-dropdown-link" do %>

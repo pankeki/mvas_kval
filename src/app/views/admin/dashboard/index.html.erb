@@ -1,9 +1,12 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content admin-dashboard-page">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
+
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">PETCARE ADMINISTRĀCIJA</p>
@@ -14,6 +17,7 @@
       </div>
     </header>
 
+    <!-- Administratoram pieejamo sistēmas sadaļu pārskats. -->
     <section class="dashboard-section admin-dashboard-section">
       <div class="section-heading">
         <div>
@@ -22,11 +26,14 @@
           <p>Izvēlies sadaļu, kuru vēlies pārvaldīt.</p>
         </div>
 
+        <!-- Attēlo administratoram pieejamo sadaļu skaitu. -->
         <span class="admin-section-count">07 sadaļas</span>
       </div>
 
+      <!-- Kartītes ar saitēm uz administratora pārvaldības sadaļām. -->
       <div class="stats-grid admin-dashboard-grid">
 
+        <!-- Saite uz lietotāju kontu un piekļuves tiesību pārvaldību. -->
         <%= link_to admin_users_path, class: "stat-card" do %>
           <div class="stat-icon pink">♙</div>
           <span class="admin-card-arrow">↗</span>
@@ -37,6 +44,7 @@
           </div>
         <% end %>
 
+        <!-- Saite uz reģistrēto mājdzīvnieku pārvaldības sadaļu. -->
         <%= link_to admin_pets_path, class: "stat-card" do %>
           <div class="stat-icon peach">♡</div>
           <span class="admin-card-arrow">↗</span>
@@ -47,6 +55,7 @@
           </div>
         <% end %>
 
+        <!-- Saite uz vakcināciju ierakstu un datumu pārvaldību. -->
         <%= link_to admin_vaccinations_path, class: "stat-card" do %>
           <div class="stat-icon lavender">✚</div>
           <span class="admin-card-arrow">↗</span>
@@ -57,6 +66,7 @@
           </div>
         <% end %>
 
+        <!-- Saite uz veterinārārsta apmeklējumu pārvaldības sadaļu. -->
         <%= link_to admin_vet_visits_path, class: "stat-card" do %>
           <div class="stat-icon green">▣</div>
           <span class="admin-card-arrow">↗</span>
@@ -67,6 +77,7 @@
           </div>
         <% end %>
 
+        <!-- Saite uz medikamentu kataloga un lietošanas kursu pārvaldību. -->
         <%= link_to admin_medication_courses_path, class: "stat-card" do %>
           <div class="stat-icon peach">♧</div>
           <span class="admin-card-arrow">↗</span>
@@ -77,6 +88,7 @@
           </div>
         <% end %>
 
+        <!-- Saite uz lietotājiem izveidoto paziņojumu pārskatu. -->
         <%= link_to admin_notifications_path, class: "stat-card" do %>
           <div class="stat-icon lavender">♧</div>
           <span class="admin-card-arrow">↗</span>
@@ -87,6 +99,7 @@
           </div>
         <% end %>
 
+        <!-- Saite uz esošo sistēmas konfigurācijas parametru pārvaldību. -->
         <%= link_to admin_system_configurations_path, class: "stat-card" do %>
           <div class="stat-icon green">⚙</div>
           <span class="admin-card-arrow">↗</span>

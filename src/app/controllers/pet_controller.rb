@@ -1,8 +1,10 @@
 class PetController < ApplicationController
+  # Pārbauda, vai lietotājs ir pieslēdzies, un vajadzīgajām darbībām ielādē mājdzīvnieku.
   before_action :authenticate_user!
   before_action :set_pet, only: [:show, :edit, :update, :destroy]
 
   def index
+    # Atlasa tikai pašreizējam lietotājam piederošos mājdzīvniekus.
     @pets = current_user.pets.order(:name)
 
     @total_pets = @pets.count
@@ -48,6 +50,8 @@ class PetController < ApplicationController
 
   private
 
+  # Atrod mājdzīvnieku tikai starp pašreizējā lietotāja ierakstiem.
+  # Ja ieraksts nepieder lietotājam, Rails atgriež 404 kļūdu.
   def set_pet
     @pet = current_user.pets.find(params[:id])
   end

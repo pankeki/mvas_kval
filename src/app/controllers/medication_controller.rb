@@ -23,6 +23,7 @@ class MedicationController < ApplicationController
     @medication_course = MedicationCourse.new(medication_course_params)
     load_form_data
 
+    # Pārliecinās, ka izvēlētais mājdzīvnieks pieder pašreizējam lietotājam.
     pet = current_user.pets.find_by(id: params[:medication_course][:pet_id])
 
     unless pet

@@ -1,19 +1,23 @@
-
 <div class="auth-page">
+  <%# PetCare nosaukums un logo pieslēgšanās lapas augšdaļā. %>
   <div class="auth-brand">
     <div class="auth-logo">♡</div>
     <span>PetCare</span>
   </div>
 
   <div class="auth-card">
+    <%# Pieslēgšanās lapas virsraksts un apraksts. %>
     <div class="auth-heading">
       <h1>Sveicināti atpakaļ!</h1>
       <p>Pieslēdzies savam PetCare kontam</p>
     </div>
 
+    <%# Attēlo kļūdas, ja pieslēgšanās laikā ievadīti nederīgi dati. %>
     <%= render "devise/shared/error_messages", resource: resource %>
 
+    <%# Forma lietotāja pieslēgšanai sistēmai. %>
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <%# E-pasta adreses ievadīšanas lauks. %>
       <div class="auth-field">
         <%= f.label :email, "E-pasta adrese" %>
         <%= f.email_field :email,
@@ -22,6 +26,7 @@
                           placeholder: "Tavs e-pasts" %>
       </div>
 
+      <%# Paroles ievadīšanas lauks. %>
       <div class="auth-field">
         <%= f.label :password, "Parole" %>
         <%= f.password_field :password,
@@ -29,6 +34,7 @@
                              placeholder: "Ievadi paroli" %>
       </div>
 
+      <%# Piedāvā saglabāt lietotāja pieslēgšanos, ja Devise funkcija ir pieejama. %>
       <% if devise_mapping.rememberable? %>
         <label class="auth-remember">
           <%= f.check_box :remember_me %>
@@ -36,20 +42,24 @@
         </label>
       <% end %>
 
+      <%# Nosūta ievadītos datus lietotāja autentifikācijai. %>
       <%= f.submit "Pieslēgties", class: "auth-submit" %>
     <% end %>
 
+    <%# Atdala pieslēgšanās formu no reģistrācijas saites. %>
     <div class="auth-divider">
       <span></span>
       <p>Vēl nav konta?</p>
       <span></span>
     </div>
 
+    <%# Saite jauna lietotāja konta izveidei. %>
     <div class="auth-footer">
       <%= link_to "Izveidot kontu", new_registration_path(resource_name) %>
     </div>
   </div>
 
+  <%# Teksts pieslēgšanās lapas apakšdaļā. %>
   <p class="auth-bottom-text">
     Rūpes par tavu mīluli vienuviet
   </p>

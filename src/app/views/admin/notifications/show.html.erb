@@ -1,9 +1,13 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content admin-notification-show-page">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
+
+    <!-- Lapas virsraksts un apraksts. -->
     <div class="dashboard-header">
       <div>
         <h1>Paziņojuma informācija</h1>
@@ -11,10 +15,12 @@
       </div>
     </div>
 
+    <!-- Kartīte ar izvēlētā paziņojuma detalizēto informāciju. -->
     <div class="details-card">
       <h2>Paziņojuma dati</h2>
 
       <div class="details-grid">
+        <!-- Attēlo tā lietotāja vārdu un uzvārdu, kuram paziņojums ir paredzēts. -->
         <div class="detail-item">
           <span>Lietotājs</span>
           <strong>
@@ -23,11 +29,13 @@
           </strong>
         </div>
 
+        <!-- Attēlo lietotāja e-pasta adresi. -->
         <div class="detail-item">
           <span>E-pasts</span>
           <strong><%= @notification.user.email %></strong>
         </div>
 
+        <!-- Attēlo saistītā mājdzīvnieka vārdu vai norāda, ka tas nav pievienots. -->
         <div class="detail-item">
           <span>Mājdzīvnieks</span>
           <strong>
@@ -35,6 +43,7 @@
           </strong>
         </div>
 
+        <!-- Attēlo paziņojuma lasīšanas statusu. -->
         <div class="detail-item">
           <span>Statuss</span>
           <strong>
@@ -42,6 +51,7 @@
           </strong>
         </div>
 
+        <!-- Attēlo paziņojuma izveidošanas datumu un laiku. -->
         <div class="detail-item">
           <span>Izveidošanas datums</span>
           <strong>
@@ -50,31 +60,41 @@
         </div>
       </div>
 
+      <!-- Attēlo pilnu paziņojuma tekstu. -->
       <div class="detail-item">
         <span>Paziņojuma teksts</span>
         <p><%= @notification.message %></p>
       </div>
 
+      <!-- Pārbauda, ar kādu sistēmas ierakstu paziņojums ir saistīts. -->
       <div class="detail-item">
         <span>Saistītais ieraksts</span>
 
+        <!-- Ja paziņojums saistīts ar vakcināciju, attēlo vakcīnas nosaukumu. -->
         <% if @notification.vaccination.present? %>
           <p>Vakcinācija:
             <%= @notification.vaccination.vaccine.name %>
           </p>
+
+          <!-- Ja paziņojums saistīts ar veterinārārsta apmeklējumu, attēlo veterinārārsta vārdu. -->
         <% elsif @notification.vet_visit.present? %>
           <p>Veterinārārsta apmeklējums:
             <%= @notification.vet_visit.veterinarian %>
           </p>
+
+          <!-- Ja paziņojums saistīts ar medikamentu kursu, attēlo medikamenta nosaukumu. -->
         <% elsif @notification.medication_course.present? %>
           <p>Medikaments:
             <%= @notification.medication_course.medication.name %>
           </p>
+
+          <!-- Ja nav atrasta saistība ar kādu no ierakstiem, attēlo atbilstošu paziņojumu. -->
         <% else %>
           <p>Nav piesaistīta ieraksta.</p>
         <% end %>
       </div>
 
+      <!-- Poga, lai atgrieztos pie visu paziņojumu saraksta. -->
       <div class="details-actions">
         <%= link_to "Atpakaļ",
                     admin_notifications_path,

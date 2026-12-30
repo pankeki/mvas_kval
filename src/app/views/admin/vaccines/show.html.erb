@@ -1,14 +1,18 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
 
+    <!-- Saite, lai atgrieztos pie visu vakcīnu kataloga. -->
     <%= link_to "← Atpakaļ uz vakcīnu katalogu",
                 admin_vaccines_path,
                 class: "back-link" %>
 
+    <!-- Vakcīnas nosaukums un detalizētās informācijas apraksts. -->
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">ADMINISTRATORA PANELIS</p>
@@ -19,6 +23,7 @@
       </div>
     </header>
 
+    <!-- Sadaļa ar vakcīnas pamatinformāciju. -->
     <section class="dashboard-section">
       <div class="section-heading">
         <h2>Vakcīnas informācija</h2>
@@ -26,15 +31,18 @@
 
       <div class="admin-user-card">
         <div class="admin-user-info">
+          <!-- Vakcīnas ikona. -->
           <div class="admin-user-avatar">✚</div>
 
           <div>
+            <!-- Attēlo vakcīnas nosaukumu un aprakstu. -->
             <h3><%= @vaccine.name %></h3>
 
             <p>
               <%= @vaccine.description.presence || "Apraksts nav norādīts." %>
             </p>
 
+            <!-- Attēlo, cik reizes vakcīna izmantota reģistrētajās vakcinācijās. -->
             <span class="admin-user-role">
               Izmantota vakcinācijās:
               <%= @vaccinations.size %> reizes
@@ -44,6 +52,7 @@
       </div>
     </section>
 
+    <!-- Sadaļa ar vakcināciju ierakstiem, kuros izmantota izvēlētā vakcīna. -->
     <section class="dashboard-section">
       <div class="section-heading">
         <div>
@@ -56,37 +65,47 @@
       </div>
 
       <div class="vaccination-list">
+
+        <!-- Pārbauda, vai ar šo vakcīnu ir reģistrētas vakcinācijas. -->
         <% if @vaccinations.any? %>
+
+          <!-- Izveido atsevišķu kartīti katram vakcinācijas ierakstam. -->
           <% @vaccinations.each do |vaccination| %>
             <div class="vaccination-card">
 
               <div class="vaccination-icon">
+                <!-- Ja mājdzīvniekam ir pievienots attēls, attēlo to. -->
                 <% if vaccination.pet.image.attached? %>
                   <%= image_tag vaccination.pet.image,
                                 alt: vaccination.pet.name,
                                 class: "vaccination-pet-photo" %>
                 <% else %>
+                  <!-- Ja attēla nav, izvēlas ikonu atbilstoši mājdzīvnieka sugai. -->
                   <%= vaccination.pet.species == "Kaķis" ? "🐱" :
                         vaccination.pet.species == "Suns" ? "🐶" : "🐾" %>
                 <% end %>
               </div>
 
               <div class="vaccination-info">
+                <!-- Attēlo mājdzīvnieka vārdu un sugu. -->
                 <span class="pet-type">
                   <%= vaccination.pet.name.upcase %>
                   · <%= vaccination.pet.species.upcase %>
                 </span>
 
+                <!-- Attēlo mājdzīvnieka īpašnieka vārdu un uzvārdu. -->
                 <h3>
                   <%= vaccination.pet.user.first_name %>
                   <%= vaccination.pet.user.last_name %>
                 </h3>
 
+                <!-- Attēlo vakcinācijas veikšanas datumu. -->
                 <p>
                   Vakcinācijas datums:
                   <%= vaccination.vaccination_date.strftime("%d.%m.%Y") %>
                 </p>
 
+                <!-- Ja norādīts nākamās vakcinācijas datums, attēlo to. -->
                 <% if vaccination.next_vaccination_date.present? %>
                   <p>
                     Nākamā vakcinācija:
@@ -94,6 +113,7 @@
                   </p>
                 <% end %>
 
+                <!-- Ja vakcinācijai pievienotas piezīmes, attēlo tās. -->
                 <% if vaccination.notes.present? %>
                   <p><%= vaccination.notes %></p>
                 <% end %>
@@ -101,6 +121,8 @@
 
             </div>
           <% end %>
+
+          <!-- Ja vakcināciju nav, attēlo paziņojumu par tukšu sarakstu. -->
         <% else %>
           <div class="empty-state">
             <h3>Šī vakcīna vēl nav izmantota</h3>

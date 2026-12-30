@@ -1,9 +1,13 @@
 <div class="app-layout">
 
+  <%# Attēlo lietotāja sānjoslu. %>
   <%= render "shared/sidebar" %>
 
   <main class="main-content notification-page">
+    <%# Pievieno globālo meklēšanas lauku. %>
     <%= render "shared/global_search" %>
+
+    <%# Paziņojumu sadaļas virsraksts un apraksts. %>
     <div class="dashboard-header">
       <div>
         <p class="eyebrow">INFORMĀCIJA</p>
@@ -13,6 +17,7 @@
         </p>
       </div>
 
+      <%# Ja ir neizlasīti paziņojumi, piedāvā atzīmēt tos visus kā izlasītus. %>
       <% if @unread_count.positive? %>
         <%= button_to "Atzīmēt visus kā izlasītus",
                       mark_all_notifications_as_read_path,
@@ -21,6 +26,7 @@
       <% end %>
     </div>
 
+    <%# Attēlo kopējo un neizlasīto paziņojumu skaitu. %>
     <div class="notification-stats">
       <div class="notification-stat-card">
         <div class="notification-stat-number total-number">
@@ -37,6 +43,7 @@
       </div>
     </div>
 
+    <%# Paziņojumu saraksta sadaļa ar filtrēšanas iespējām. %>
     <section class="notification-section">
       <div class="notification-toolbar">
         <div>
@@ -44,6 +51,7 @@
           <p>Jaunākā informācija par taviem mājdzīvniekiem</p>
         </div>
 
+        <%# Piedāvā atlasīt visus, neizlasītos vai izlasītos paziņojumus. %>
         <select id="notification-filter" class="notification-filter">
           <option value="all">Visi paziņojumi</option>
           <option value="unread">Neizlasīti</option>
@@ -52,8 +60,11 @@
       </div>
 
       <div class="notification-list">
+        <%# Pārbauda, vai lietotājam ir paziņojumi. %>
         <% if @notifications.any? %>
+          <%# Izveido atsevišķu kartīti katram paziņojumam. %>
           <% @notifications.each do |notification| %>
+            <%# Pēc saistītā ieraksta nosaka paziņojuma kategoriju, ikonu un CSS klasi. %>
             <% category =
                  if notification.vaccination
                    ["Vakcinācija", "✚", "vaccination-icon"]
@@ -65,30 +76,37 @@
                    ["Paziņojums", "ⓘ", "weight-icon"]
                  end %>
 
+            <%# Neizlasītiem paziņojumiem pievieno atbilstošu CSS klasi un statusu. %>
             <article class="notification-card <%= 'unread' unless notification.read? %>"
                      data-status="<%= notification.read? ? 'read' : 'unread' %>">
 
+              <%# Attēlo paziņojuma kategorijai atbilstošo ikonu. %>
               <div class="notification-icon <%= category[2] %>">
                 <%= category[1] %>
               </div>
 
               <div class="notification-content">
                 <div class="notification-title-row">
+                  <%# Attēlo paziņojuma virsrakstu. %>
                   <h3><%= notification.title %></h3>
 
+                  <%# Neizlasītam paziņojumam pievieno vizuālu indikatoru. %>
                   <% unless notification.read? %>
                     <span class="notification-dot"></span>
                   <% end %>
                 </div>
 
+                <%# Paziņojuma teksts. %>
                 <p><%= notification.message %></p>
 
+                <%# Attēlo mājdzīvnieka vārdu, kategoriju un paziņojuma izveides datumu. %>
                 <span class="notification-meta">
                   <%= notification.pet&.name || "Mājdzīvnieks nav norādīts" %>
                   · <%= category[0] %>
                   · <%= notification.created_at.strftime("%d.%m.%Y %H:%M") %>
                 </span>
 
+                <%# Ja paziņojums saistīts ar konkrētu ierakstu, piedāvā to atvērt. %>
                 <% if notification.vaccination %>
                   <%= link_to "Atvērt vakcināciju",
                               edit_vaccination_path(notification.vaccination),
@@ -104,6 +122,7 @@
                 <% end %>
               </div>
 
+              <%# Izlasītam paziņojumam attēlo statusu, bet neizlasītam – atzīmēšanas pogu. %>
               <% if notification.read? %>
                 <span class="notification-read-label">Izlasīts</span>
               <% else %>
@@ -115,6 +134,7 @@
             </article>
           <% end %>
         <% else %>
+          <%# Attēlo paziņojumu, ja saraksts ir tukšs. %>
           <p class="notification-content">
             Pašlaik tev nav neviena paziņojuma.
           </p>
@@ -125,14 +145,18 @@
 </div>
 
 <script>
+    // Inicializē paziņojumu filtrēšanu pēc to izlasīšanas statusa.
     function initializeNotificationFilter() {
         const filter = document.getElementById("notification-filter");
         const list = document.querySelector(".notification-list");
 
+        // Pārtrauc izpildi, ja filtrs vai paziņojumu saraksts nav pieejams.
         if (!filter || !list) return;
 
+        // Iegūst visas paziņojumu kartītes.
         const cards = list.querySelectorAll(".notification-card");
 
+        // Parāda vai paslēpj paziņojumus atbilstoši izvēlētajam filtram.
         function updateFilter() {
             cards.forEach(card => {
                 const status = card.dataset.status;
@@ -145,12 +169,15 @@
             });
         }
 
+        // Noņem iepriekšējo notikuma apstrādātāju un pievieno jaunu.
         filter.removeEventListener("change", updateFilter);
         filter.addEventListener("change", updateFilter);
 
+        // Sākotnēji attēlo paziņojumus atbilstoši izvēlētajai filtra vērtībai.
         updateFilter();
     }
 
+    // Inicializē filtru pēc Turbo lapas ielādes vai DOM satura ielādes.
     document.addEventListener("turbo:load", initializeNotificationFilter);
     document.addEventListener("DOMContentLoaded", initializeNotificationFilter);
 </script>

@@ -1,11 +1,14 @@
+<%# Aprēķina kopējo atrasto ierakstu skaitu visās meklēšanas kategorijās. %>
 <% total_results = @users.size + @pets.size + @vaccinations.size + @vet_visits.size + @medication_courses.size %>
 
+<%# Ja nevienā kategorijā nav rezultātu, attēlo atbilstošu paziņojumu. %>
 <% if total_results.zero? %>
   <div class="search-no-results">
     Nekas netika atrasts.
   </div>
 <% else %>
 
+  <%# Attēlo atrastos lietotājus, ja tādi ir. %>
   <% if @users.any? %>
     <div class="search-result-group">
       <h3>Lietotāji</h3>
@@ -18,6 +21,7 @@
     </div>
   <% end %>
 
+  <%# Attēlo atrastos mājdzīvniekus un to pamatinformāciju. %>
   <% if @pets.any? %>
     <div class="search-result-group">
       <h3>Mājdzīvnieki</h3>
@@ -32,6 +36,7 @@
     </div>
   <% end %>
 
+  <%# Attēlo atrastās vakcinācijas un ar tām saistītos datumus. %>
   <% if @vaccinations.any? %>
     <div class="search-result-group">
       <h3>Vakcinācijas</h3>
@@ -47,6 +52,7 @@
     </div>
   <% end %>
 
+  <%# Attēlo atrastos veterinārārsta apmeklējumus. %>
   <% if @vet_visits.any? %>
     <div class="search-result-group">
       <h3>Veterinārārsta apmeklējumi</h3>
@@ -63,6 +69,7 @@
     </div>
   <% end %>
 
+  <%# Attēlo atrastos medikamentu kursus un to lietošanas informāciju. %>
   <% if @medication_courses.any? %>
     <div class="search-result-group">
       <h3>Medikamentu kursi</h3>

@@ -1,9 +1,13 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
+
+    <!-- Lietotāju pārvaldības lapas virsraksts un apraksts. -->
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">ADMINISTRATORA PANELIS</p>
@@ -15,6 +19,7 @@
     </header>
 
     <section class="dashboard-section">
+      <!-- Attēlo lietotāju saraksta virsrakstu un kopējo lietotāju skaitu. -->
       <div class="section-heading">
         <div>
           <h2>Reģistrētie lietotāji</h2>
@@ -22,32 +27,43 @@
         </div>
       </div>
 
+      <!-- Lietotāju saraksts. -->
       <div class="admin-users-list">
+
+        <!-- Izveido atsevišķu kartīti katram reģistrētajam lietotājam. -->
         <% @users.each do |user| %>
           <article class="admin-user-card">
+
             <div class="admin-user-info">
+              <!-- Attēlo lietotāja profila ikonu ar vārda pirmo burtu. -->
               <div class="admin-user-avatar">
                 <%= user.first_name.first.upcase %>
               </div>
 
               <div>
+                <!-- Attēlo lietotāja vārdu, uzvārdu un e-pasta adresi. -->
                 <h3><%= user.first_name %> <%= user.last_name %></h3>
                 <p><%= user.email %></p>
+
+                <!-- Attēlo lietotāja lomu atbilstoši tā piekļuves tiesībām. -->
                 <span class="admin-user-role">
-                  <%= user.admin? ? "Administrators" : "Lietotājs" %>
+                  <%= user.admin? ? "Administrators" : "Mājdzīvnieka īpašnieks" %>
                 </span>
               </div>
             </div>
 
             <div class="admin-user-actions">
+              <!-- Attēlo lietotāja reģistrācijas datumu. -->
               <span class="admin-user-date">
                 Reģistrēts: <%= l(user.created_at.to_date, format: "%d.%m.%Y") %>
               </span>
 
+              <!-- Atver izvēlētā lietotāja profila informāciju. -->
               <%= link_to "Apskatīt profilu",
                           admin_user_path(user),
                           class: "admin-view-button" %>
 
+              <!-- Dzēšanas iespēja tiek attēlota tikai lietotājiem bez administratora lomas. -->
               <% unless user.admin? %>
                 <%= button_to "Dzēst kontu",
                               admin_user_path(user),

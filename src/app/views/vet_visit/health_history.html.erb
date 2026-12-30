@@ -3,7 +3,10 @@
   <%= render "shared/sidebar" %>
 
   <main class="main-content health-history-page">
+    <%# Attēlo globālās meklēšanas lauku. %>
     <%= render "shared/global_search" %>
+
+    <%# Lapas virsraksts ar mājdzīvnieka vārdu un atgriešanās saiti. %>
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">VESELĪBAS APRŪPE</p>
@@ -13,12 +16,14 @@
         </p>
       </div>
 
+      <%# Atgriežas pie veterinārārsta apmeklējumu saraksta. %>
       <%= link_to "← Atpakaļ",
                   vet_visits_path,
                   class: "back-link" %>
     </header>
 
     <section class="dashboard-section">
+      <%# Veselības vēstures sadaļas virsraksts un apraksts. %>
       <div class="section-heading">
         <div>
           <h2>Veselības notikumi</h2>
@@ -27,10 +32,13 @@
       </div>
 
       <div class="health-history-list">
+        <%# Pārbauda, vai mājdzīvniekam ir reģistrēts vismaz viens veselības notikums. %>
         <% if @vaccinations.any? || @vet_visits.any? || @medication_courses.any? %>
 
+          <%# Izveido kopīgu masīvu, kurā apvieno dažādu veidu veselības notikumus. %>
           <% events = [] %>
 
+          <%# Pievieno mājdzīvnieka vakcinācijas veselības notikumu sarakstam. %>
           <% @vaccinations.each do |vaccination| %>
             <% events << {
               date: vaccination.vaccination_date,
@@ -42,6 +50,7 @@
             } %>
           <% end %>
 
+          <%# Pievieno veterinārārsta apmeklējumus un ar tiem saistīto informāciju. %>
           <% @vet_visits.each do |visit| %>
             <% events << {
               date: visit.visit_date,
@@ -57,6 +66,7 @@
             } %>
           <% end %>
 
+          <%# Pievieno medikamentu kursus un to lietošanas informāciju. %>
           <% @medication_courses.each do |course| %>
             <% events << {
               date: course.start_date,
@@ -71,16 +81,20 @@
             } %>
           <% end %>
 
+          <%# Sakārto visus veselības notikumus pēc datuma, sākot ar jaunākajiem. %>
           <% events.sort_by { |event| event[:date] }.reverse.each do |event| %>
             <article class="health-history-card">
+              <%# Attēlo veselības notikuma datumu. %>
               <div class="health-history-date">
                 <%= l(event[:date], format: "%d.%m.%Y") %>
               </div>
 
               <div class="health-history-content">
+                <%# Attēlo notikuma veidu un nosaukumu. %>
                 <span class="health-history-type"><%= event[:type] %></span>
                 <h3><%= event[:title] %></h3>
 
+                <%# Parāda notikumam pievienoto papildu informāciju. %>
                 <% event[:details].each do |detail| %>
                   <p><%= detail %></p>
                 <% end %>
@@ -89,6 +103,7 @@
           <% end %>
 
         <% else %>
+          <%# Ja nav neviena veselības notikuma, parāda paziņojumu par tukšu vēsturi. %>
           <div class="health-history-empty">
             <h3>Veselības vēsture vēl ir tukša</h3>
             <p>Šeit parādīsies reģistrētās vakcinācijas, veterinārārsta apmeklējumi un medikamentu kursi.</p>

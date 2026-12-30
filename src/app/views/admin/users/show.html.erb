@@ -1,9 +1,13 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
+
+    <!-- Lietotāja profila lapas virsraksts un apraksts. -->
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">ADMINISTRATORA PANELIS</p>
@@ -15,22 +19,28 @@
     </header>
 
     <section class="dashboard-section">
+      <!-- Attēlo izvēlētā lietotāja vārdu, uzvārdu un profila rediģēšanas iespēju. -->
       <div class="section-heading">
         <div>
           <h2><%= @user.first_name %> <%= @user.last_name %></h2>
           <p>Informācija par reģistrēto lietotāju.</p>
         </div>
 
+        <!-- Atver lietotāja profila rediģēšanas formu. -->
         <%= link_to "Rediģēt lietotāju",
                     edit_admin_user_path(@user),
                     class: "admin-view-button" %>
       </div>
 
+      <!-- Kartīte ar lietotāja profila informāciju. -->
       <div class="admin-profile-card">
+
+        <!-- Attēlo profila ikonu ar lietotāja vārda pirmo burtu. -->
         <div class="admin-profile-avatar">
           <%= @user.first_name.first.upcase %>
         </div>
 
+        <!-- Lietotāja konta informācijas lauki. -->
         <div class="admin-profile-details">
           <div>
             <span>Vārds</span>
@@ -47,6 +57,7 @@
             <strong><%= @user.email %></strong>
           </div>
 
+          <!-- Attēlo lietotāja piešķirto lomu. -->
           <div>
             <span>Loma</span>
             <strong>
@@ -54,11 +65,13 @@
             </strong>
           </div>
 
+          <!-- Attēlo lietotāja reģistrācijas datumu. -->
           <div>
             <span>Reģistrācijas datums</span>
             <strong><%= l(@user.created_at.to_date, format: "%d.%m.%Y") %></strong>
           </div>
 
+          <!-- Attēlo datumu, kad lietotāja informācija pēdējo reizi tika atjaunināta. -->
           <div>
             <span>Pēdējo reizi atjaunināts</span>
             <strong><%= l(@user.updated_at.to_date, format: "%d.%m.%Y") %></strong>
@@ -66,6 +79,7 @@
         </div>
       </div>
 
+      <!-- Saite, lai atgrieztos pie visu reģistrēto lietotāju saraksta. -->
       <%= link_to "← Atpakaļ uz lietotāju sarakstu",
                   admin_users_path,
                   class: "admin-back-link" %>

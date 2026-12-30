@@ -77,6 +77,11 @@
             </div>
 
             <div class="form-field">
+              <%= f.label :clinic, "Veterinārā klīnika" %>
+              <%= f.text_field :clinic, maxlength: 150 %>
+            </div>
+
+            <div class="form-field">
               <%= f.label :vaccination_date, "Vakcinācijas datums *" %>
               <%= f.date_field :vaccination_date, required: true %>
             </div>

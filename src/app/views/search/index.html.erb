@@ -7,21 +7,26 @@
     </p>
   </div>
 
+  <!-- Forma, ar kuru lietotājs var veikt meklēšanu rezultātu lapā. -->
   <%= form_with url: search_path, method: :get, local: true, class: "global-search-form" do |form| %>
     <%= form.search_field :q, value: @query, placeholder: "Meklēt...", class: "global-search-input" %>
     <%= form.submit "Meklēt", class: "global-search-button" %>
   <% end %>
 
+  <%# Ja meklēšanas lauks ir tukšs, aicina ievadīt meklējamo tekstu. %>
   <% if @query.blank? %>
     <p class="search-empty-message">Ievadi meklējamo vārdu vai frāzi.</p>
   <% else %>
+    <%# Saskaita rezultātus visās meklēšanas kategorijās. %>
     <% total_results = @pets.size + @vaccinations.size + @vet_visits.size + @medication_courses.size + @notifications.size + @configurations.size %>
 
+    <%# Pārbauda, vai meklēšanā ir atrasts vismaz viens ieraksts. %>
     <% if total_results.zero? %>
       <p class="search-empty-message">Nekas netika atrasts.</p>
     <% else %>
       <p class="search-result-count">Atrasti <%= total_results %> rezultāti.</p>
 
+      <%# Attēlo atrastos mājdzīvniekus un to pamatinformāciju. %>
       <% if @pets.any? %>
         <section class="search-result-section">
           <h2>Mājdzīvnieki</h2>
@@ -34,6 +39,7 @@
         </section>
       <% end %>
 
+      <%# Attēlo atrastās vakcinācijas un ar tām saistīto informāciju. %>
       <% if @vaccinations.any? %>
         <section class="search-result-section">
           <h2>Vakcinācijas</h2>
@@ -46,6 +52,7 @@
         </section>
       <% end %>
 
+      <%# Attēlo atrastos veterinārārsta apmeklējumus. %>
       <% if @vet_visits.any? %>
         <section class="search-result-section">
           <h2>Veterinārārsta apmeklējumi</h2>
@@ -58,6 +65,7 @@
         </section>
       <% end %>
 
+      <%# Attēlo atrastos medikamentu kursus un to pamatinformāciju. %>
       <% if @medication_courses.any? %>
         <section class="search-result-section">
           <h2>Medikamentu kursi</h2>
@@ -70,6 +78,7 @@
         </section>
       <% end %>
 
+      <%# Attēlo atrastos paziņojumus un to izveidošanas datumus. %>
       <% if @notifications.any? %>
         <section class="search-result-section">
           <h2>Paziņojumi</h2>
@@ -82,6 +91,7 @@
         </section>
       <% end %>
 
+      <%# Attēlo atrastos sistēmas konfigurācijas parametrus un to vērtības. %>
       <% if @configurations.any? %>
         <section class="search-result-section">
           <h2>Sistēmas konfigurācijas</h2>

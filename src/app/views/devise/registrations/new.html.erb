@@ -1,19 +1,23 @@
-
 <div class="auth-page">
+  <%# PetCare nosaukums un logo reģistrācijas lapas augšdaļā. %>
   <div class="auth-brand">
     <div class="auth-logo">♡</div>
     <span>PetCare</span>
   </div>
 
   <div class="auth-card">
+    <%# Reģistrācijas lapas virsraksts un apraksts. %>
     <div class="auth-heading">
       <h1>Izveido kontu!</h1>
       <p>Pievienojies PetCare un rūpējies par savu mīluli vienuviet</p>
     </div>
 
+    <%# Attēlo kļūdas, ja reģistrācijas laikā ievadīti nederīgi dati. %>
     <%= render "devise/shared/error_messages", resource: resource %>
 
+    <%# Forma jauna lietotāja konta izveidei. %>
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%# Lietotāja vārda ievadīšanas lauks. %>
       <div class="auth-field">
         <%= f.label :first_name, "Vārds" %>
         <%= f.text_field :first_name,
@@ -22,6 +26,7 @@
                          placeholder: "Tavs vārds" %>
       </div>
 
+      <%# Lietotāja uzvārda ievadīšanas lauks. %>
       <div class="auth-field">
         <%= f.label :last_name, "Uzvārds" %>
         <%= f.text_field :last_name,
@@ -29,6 +34,7 @@
                          placeholder: "Tavs uzvārds" %>
       </div>
 
+      <%# E-pasta adreses ievadīšanas lauks. %>
       <div class="auth-field">
         <%= f.label :email, "E-pasta adrese" %>
         <%= f.email_field :email,
@@ -36,8 +42,10 @@
                           placeholder: "Tavs e-pasts" %>
       </div>
 
+      <%# Paroles ievadīšanas lauks. %>
       <div class="auth-field">
         <%= f.label :password, "Parole" %>
+        <%# Norāda minimālo paroles garumu, ja tas ir iestatīts. %>
         <% if @minimum_password_length %>
           <p class="auth-hint">Vismaz <%= @minimum_password_length %> rakstzīmes</p>
         <% end %>
@@ -46,6 +54,7 @@
                              placeholder: "Izveido paroli" %>
       </div>
 
+      <%# Paroles atkārtota ievadīšana, lai pārliecinātos, ka tā ievadīta pareizi. %>
       <div class="auth-field">
         <%= f.label :password_confirmation, "Apstiprini paroli" %>
         <%= f.password_field :password_confirmation,
@@ -53,20 +62,24 @@
                              placeholder: "Ievadi paroli vēlreiz" %>
       </div>
 
+      <%# Nosūta reģistrācijas datus jauna konta izveidei. %>
       <%= f.submit "Izveidot kontu", class: "auth-submit" %>
     <% end %>
 
+    <%# Atdala reģistrācijas formu no pieslēgšanās saites. %>
     <div class="auth-divider">
       <span></span>
       <p>Jau ir konts?</p>
       <span></span>
     </div>
 
+    <%# Saite lietotājiem, kuriem jau ir izveidots konts. %>
     <div class="auth-footer">
       <%= link_to "Pieslēgties", new_session_path(resource_name) %>
     </div>
   </div>
 
+  <%# Teksts reģistrācijas lapas apakšdaļā. %>
   <p class="auth-bottom-text">
     Rūpes par tavu mīluli vienuviet
   </p>

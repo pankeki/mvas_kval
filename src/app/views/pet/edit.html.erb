@@ -3,7 +3,10 @@
   <%= render "shared/sidebar" %>
 
   <main class="main-content">
+    <%# Attēlo globālās meklēšanas lauku. %>
     <%= render "shared/global_search" %>
+
+    <%# Lapas virsrakstā parāda rediģējamā mājdzīvnieka vārdu. %>
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">MĀJDZĪVNIEKU PĀRVALDĪBA</p>
@@ -14,6 +17,7 @@
 
     <div class="pet-form-container">
       <div class="form-card">
+        <%# Formas virsraksts un sadaļas ikona. %>
         <div class="form-card-heading">
           <div class="form-heading-icon">♡</div>
           <div>
@@ -22,6 +26,7 @@
           </div>
         </div>
 
+        <%# Izmanto to pašu formu, kas mājdzīvnieka pievienošanas lapā. %>
         <%= render "form" %>
       </div>
     </div>

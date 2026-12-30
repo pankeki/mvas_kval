@@ -1,24 +1,31 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content admin-medication-courses-page">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
+
+    <!-- Lapas virsraksts, apraksts un saite uz medikamentu katalogu. -->
     <div class="dashboard-header">
       <div>
         <h1>Medikamenti</h1>
         <p>Visu sistēmā reģistrēto medikamentu kursu pārskats.</p>
       </div>
 
+      <!-- Atver administratora pārvaldīto medikamentu katalogu. -->
       <%= link_to "Medikamentu katalogs",
                   admin_medications_path,
                   class: "admin-view-button" %>
     </div>
 
+    <!-- Pārbauda, vai sistēmā ir reģistrēti medikamentu kursi. -->
     <% if @medication_courses.any? %>
       <div class="admin-table-container">
         <table class="admin-table">
           <thead>
+          <!-- Tabulas kolonnu virsraksti. -->
           <tr>
             <th>Mājdzīvnieks</th>
             <th>Īpašnieks</th>
@@ -32,20 +39,34 @@
           </thead>
 
           <tbody>
+          <!-- Izveido tabulas rindu katram reģistrētajam medikamentu kursam. -->
           <% @medication_courses.each do |course| %>
             <tr>
+              <!-- Attēlo mājdzīvnieka vārdu. -->
               <td><strong><%= course.pet.name %></strong></td>
+
+              <!-- Attēlo mājdzīvnieka īpašnieka vārdu un uzvārdu. -->
               <td>
                 <%= course.pet.user.first_name %>
                 <%= course.pet.user.last_name %>
               </td>
+
+              <!-- Attēlo kursam piesaistītā medikamenta nosaukumu. -->
               <td><%= course.medication.name %></td>
+
+              <!-- Attēlo medikamenta devu un lietošanas biežumu. -->
               <td><%= course.dose %></td>
               <td><%= course.frequency %></td>
+
+              <!-- Attēlo kursa sākuma datumu noteiktajā formātā. -->
               <td><%= course.start_date.strftime("%d.%m.%Y") %></td>
+
+              <!-- Attēlo kursa beigu datumu vai norāda, ka tas nav pievienots. -->
               <td>
                 <%= course.end_date.present? ? course.end_date.strftime("%d.%m.%Y") : "Nav norādīts" %>
               </td>
+
+              <!-- Nodrošina iespēju atvērt konkrētā medikamentu kursa informāciju. -->
               <td class="admin-table-actions">
                 <%= link_to "Apskatīt",
                             admin_medication_course_path(course),
@@ -56,6 +77,8 @@
           </tbody>
         </table>
       </div>
+
+      <!-- Ja kursu nav, attēlo paziņojumu par tukšu sarakstu. -->
     <% else %>
       <div class="empty-state">
         <h3>Nav reģistrētu medikamentu kursu</h3>

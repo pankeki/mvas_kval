@@ -1,8 +1,10 @@
 <div class="app-layout">
 
+  <%# Attēlo lietotāja sānjoslu. %>
   <%= render "shared/sidebar" %>
 
   <div class="medication-page">
+    <%# Lapas virsraksts un saite atgriešanai pie medikamentu saraksta. %>
     <div class="page-header">
       <div>
         <h1>Pievienot medikamentu</h1>
@@ -15,6 +17,7 @@
     <div class="content-card">
       <h2>Medikamenta informācija</h2>
 
+      <%# Attēlo visas validācijas kļūdas, ja ievadītie dati nav derīgi. %>
       <% if @medication_course.errors.any? %>
         <div class="form-errors">
           <% @medication_course.errors.full_messages.each do |message| %>
@@ -23,10 +26,12 @@
         </div>
       <% end %>
 
+      <%# Forma jauna medikamentu lietošanas kursa izveidei. %>
       <%= form_with model: @medication_course,
                     url: medications_path,
                     scope: :medication_course do |f| %>
 
+        <%# Piedāvā izvēlēties mājdzīvnieku, kuram paredzēts medikamentu kurss. %>
         <div class="form-group">
           <%= f.label :pet_id, "Mājdzīvnieks" %>
           <%= f.collection_select :pet_id, @pets, :id, :name,
@@ -34,6 +39,7 @@
                                   { required: true } %>
         </div>
 
+        <%# Piedāvā izvēlēties medikamentu no sistēmas kataloga. %>
         <div class="form-group">
           <%= f.label :medication_id, "Medikaments" %>
           <%= f.collection_select :medication_id,
@@ -44,6 +50,7 @@
                                   { required: true } %>
         </div>
 
+        <%# Lauks medikamenta devas norādīšanai. %>
         <div class="form-group">
           <%= f.label :dose, "Deva" %>
           <%= f.text_field :dose,
@@ -52,6 +59,7 @@
                            required: true %>
         </div>
 
+        <%# Lauks medikamenta lietošanas biežuma norādīšanai. %>
         <div class="form-group">
           <%= f.label :frequency, "Lietošanas biežums" %>
           <%= f.text_field :frequency,
@@ -59,6 +67,7 @@
                            maxlength: 150 %>
         </div>
 
+        <%# Norāda medikamentu kursa sākuma un beigu datumu. %>
         <div class="form-row">
           <div class="form-group">
             <%= f.label :start_date, "Sākuma datums" %>
@@ -71,6 +80,8 @@
           </div>
         </div>
 
+        <%# Piedāvā piesaistīt medikamentu kursu kādam no lietotāja veterinārārsta apmeklējumiem. %>
+        <%# Apmeklējumi tiek sakārtoti pēc datuma, sākot ar jaunākajiem. %>
         <div class="form-group">
           <%= f.label :vet_visit_id, "Saistītais veterinārārsta apmeklējums" %>
           <%= f.collection_select :vet_visit_id,
@@ -80,6 +91,7 @@
                                   { include_blank: "Nav norādīts" } %>
         </div>
 
+        <%# Papildu informācijas vai piezīmju ievadīšanas lauks. %>
         <div class="form-group">
           <%= f.label :notes, "Piezīmes" %>
           <%= f.text_area :notes,
@@ -87,6 +99,7 @@
                           placeholder: "Papildu informācija..." %>
         </div>
 
+        <%# Piedāvā atcelt darbību vai saglabāt jauno medikamentu kursu. %>
         <div class="form-actions">
           <%= link_to "Atcelt", medications_path, class: "cancel-button" %>
           <%= f.submit "Saglabāt medikamentu", class: "primary-button" %>

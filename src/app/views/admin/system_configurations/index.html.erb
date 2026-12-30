@@ -1,9 +1,13 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content admin-config-page">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
+
+    <!-- Lapas virsraksts un apraksts. -->
     <header class="dashboard-header">
       <div>
         <h1>Sistēmas konfigurācija</h1>
@@ -11,16 +15,23 @@
       </div>
     </header>
 
+    <!-- Sadaļa ar sistēmas vispārīgajiem iestatījumiem. -->
     <section class="dashboard-section">
       <div class="section-heading">
         <h2>Vispārīgie iestatījumi</h2>
         <p>Šīs vērtības nosaka sistēmas automātisko darbību.</p>
       </div>
 
+      <!-- Izveido iestatījumu kartīti katram konfigurācijas ierakstam. -->
       <% @configurations.each do |configuration| %>
+
+        <!-- Izlaiž konfigurācijas parametrus, kuri šajā skatā netiek attēloti. -->
         <% next if %w[event_check_interval_minutes homepage_information_text].include?(configuration.name) %>
+
         <div class="admin-config-card">
           <div class="admin-config-info">
+
+            <!-- Atkarībā no konfigurācijas parametra nosaukuma attēlo tā virsrakstu un aprakstu. -->
             <% case configuration.name %>
             <% when "vaccination_reminder_days" %>
               <h3>Atgādinājuma ziņas sūtīšana</h3>
@@ -31,16 +42,19 @@
             <% end %>
           </div>
 
+          <!-- Izveido formu izvēlētā konfigurācijas parametra vērtības maiņai. -->
           <%= form_with model: [:admin, configuration],
                         method: :patch,
                         class: "admin-config-form" do |form| %>
 
+            <!-- E-pasta paziņojumu iestatījumam piedāvā izvēlēties ieslēgtu vai izslēgtu vērtību. -->
             <% if configuration.name == "email_notifications_enabled" %>
               <%= form.select :value,
                               [["Ieslēgts", "true"], ["Izslēgts", "false"]],
                               {},
                               class: "admin-config-input" %>
 
+              <!-- Pārējiem attēlotajiem iestatījumiem izmanto skaitlisku ievades lauku. -->
             <% else %>
               <%= form.number_field :value,
                                     min: (configuration.name == "vaccination_reminder_days" ? 0 : 1),
@@ -48,6 +62,7 @@
                                     class: "admin-config-input" %>
             <% end %>
 
+            <!-- Saglabā veiktās izmaiņas konfigurācijas parametrā. -->
             <%= form.submit "Saglabāt", class: "admin-config-save" %>
           <% end %>
         </div>

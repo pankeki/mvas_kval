@@ -1,41 +1,80 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title><%= content_for(:title) || "App" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="App">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<head>
+  <%# Nosaka lapas virsrakstu, ja konkrētajā skatā tas ir norādīts. %>
+  <title><%= content_for(:title) || "App" %></title>
 
-    <%= yield :head %>
+  <%# Iestata lapas attēlošanu dažāda izmēra ierīcēs. %>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+  <%# Norāda lietotnes nosaukumu un iespēju to izmantot mobilajā ierīcē. %>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="App">
+  <meta name="mobile-web-app-capable" content="yes">
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+  <%# Pievieno aizsardzības metadatus formu un pieprasījumu drošībai. %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
-  </head>
+  <%# Ļauj atsevišķiem skatiem pievienot papildu saturu lapas galvenē. %>
+  <%= yield :head %>
 
-  <body>
-  <% if notice.present? %>
-    <div class="flash-message flash-notice">
-      <%= notice %>
-    </div>
-  <% end %>
+  <%# PWA manifestu var ieslēgt, ja tiek aktivizēta attiecīgā konfigurācija. %>
+  <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-  <% if alert.present? %>
-    <div class="flash-message flash-alert">
-      <%= alert %>
-    </div>
-  <% end %>
+  <%# Pievieno lietotnes ikonas pārlūkprogrammai un mobilajām ierīcēm. %>
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
 
-  <%= yield %>
-  </body>
+  <%# Ielādē lietotnes CSS stilus un JavaScript moduļus. %>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+
+  <%# Pievieno Flatpickr bibliotēku datumu izvēles lauku attēlošanai. %>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+
+  <%# Ielādē Flatpickr latviešu valodas lokalizāciju. %>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/lv.js"></script>
+
+  <script>
+      // Pēc lapas ielādes inicializē datumu izvēles laukus.
+      document.addEventListener("turbo:load", () => {
+          flatpickr('input[type="date"]', {
+              locale: "lv",
+              dateFormat: "Y-m-d",
+              altInput: true,
+              altFormat: "d.m.Y",
+              allowInput: true,
+              disableMobile: true
+          });
+      });
+
+      // Pirms Turbo saglabā lapu kešatmiņā, iznīcina datumu izvēles elementus.
+      // novērš atkārtotu inicializēšanu ar iepriekšējo stāvokli.
+      document.addEventListener("turbo:before-cache", () => {
+          document.querySelectorAll("input.flatpickr-input").forEach((el) => el._flatpickr?.destroy());
+      });
+  </script>
+</head>
+
+<body>
+<%# Attēlo paziņojumu, ja darbība sistēmā ir izpildīta veiksmīgi. %>
+<% if notice.present? %>
+  <div class="flash-message flash-notice">
+    <%= notice %>
+  </div>
+<% end %>
+
+<%# Attēlo brīdinājumu vai kļūdas paziņojumu, ja tāds ir pieejams. %>
+<% if alert.present? %>
+  <div class="flash-message flash-alert">
+    <%= alert %>
+  </div>
+<% end %>
+
+<%# Ievieto konkrētās lapas saturu galvenajā izkārtojumā. %>
+<%= yield %>
+</body>
 </html>

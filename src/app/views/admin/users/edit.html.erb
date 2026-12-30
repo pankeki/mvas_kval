@@ -1,9 +1,13 @@
 <div class="app-layout">
 
+  <!-- Iekļauj administratora navigācijas sānjoslu. -->
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content admin-edit-page">
+    <!-- Iekļauj globālo meklēšanas lauku. -->
     <%= render "shared/global_search" %>
+
+    <!-- Lapas virsraksts un apraksts. -->
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">ADMINISTRATORA PANELIS</p>
@@ -15,6 +19,7 @@
     </header>
 
     <section class="dashboard-section">
+      <!-- Attēlo rediģējamā lietotāja vārdu un sadaļas aprakstu. -->
       <div class="section-heading">
         <div>
           <h2><%= @user.first_name %> <%= @user.last_name %></h2>
@@ -22,12 +27,16 @@
         </div>
       </div>
 
+      <!-- Kartīte ar lietotāja informācijas rediģēšanas formu. -->
       <div class="admin-edit-card">
         <%= form_with model: [:admin, @user], local: true do |form| %>
+
+          <!-- Pārbauda, vai lietotāja datu saglabāšanas laikā radušās kļūdas. -->
           <% if @user.errors.any? %>
             <div class="admin-form-errors">
               <strong>Neizdevās saglabāt izmaiņas:</strong>
               <ul>
+                <!-- Attēlo visas lietotāja datu validācijas kļūdas. -->
                 <% @user.errors.full_messages.each do |message| %>
                   <li><%= message %></li>
                 <% end %>
@@ -35,24 +44,31 @@
             </div>
           <% end %>
 
+          <!-- Lietotāja profila datu ievades lauki. -->
           <div class="admin-form-grid">
             <div class="admin-form-field">
+              <!-- Lietotāja vārda ievades lauks. -->
               <%= form.label :first_name, "Vārds" %>
               <%= form.text_field :first_name, required: true %>
             </div>
 
             <div class="admin-form-field">
+              <!-- Lietotāja uzvārda ievades lauks. -->
               <%= form.label :last_name, "Uzvārds" %>
               <%= form.text_field :last_name, required: true %>
             </div>
 
             <div class="admin-form-field">
+              <!-- Lietotāja e-pasta adreses ievades lauks. -->
               <%= form.label :email, "E-pasta adrese" %>
               <%= form.email_field :email, required: true %>
             </div>
 
             <div class="admin-form-field">
+              <!-- Lietotāja lomas izvēle. -->
               <%= form.label :role, "Lietotāja loma" %>
+
+              <!-- Ja administrators rediģē savu profilu, lomas maiņa nav pieejama. -->
               <% if @user == current_user %>
                 <%= form.select :role,
                                 [["Administrators", "admin"]],
@@ -62,6 +78,7 @@
                   Savu administratora lomu mainīt nevar.
                 </p>
               <% else %>
+                <!-- Citu lietotāju kontiem iespējams izvēlēties vienu no divām lomām. -->
                 <%= form.select :role,
                                 [["Mājdzīvnieka īpašnieks", "owner"],
                                  ["Administrators", "admin"]] %>
@@ -69,6 +86,7 @@
             </div>
           </div>
 
+          <!-- Formas darbību pogas – atcelšana un izmaiņu saglabāšana. -->
           <div class="admin-form-actions">
             <%= link_to "Atcelt",
                         admin_user_path(@user),
@@ -80,6 +98,7 @@
         <% end %>
       </div>
 
+      <!-- Saite, lai atgrieztos pie konkrētā lietotāja profila. -->
       <%= link_to "← Atpakaļ uz lietotāja profilu",
                   admin_user_path(@user),
                   class: "admin-back-link" %>

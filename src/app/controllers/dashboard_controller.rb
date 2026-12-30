@@ -21,6 +21,7 @@ class DashboardController < ApplicationController
                              .where("visit_date >= ?", Date.current)
 
     # Apvieno visus tuvākos notikumus
+    # Vakcinācijas un vizītes apvieno vienā sarakstā, lai sākumlapā tās varētu kārtot kopā.
     @upcoming_events = []
 
     @upcoming_vaccinations.each do |vaccination|

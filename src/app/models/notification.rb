@@ -1,4 +1,5 @@
 class Notification < ApplicationRecord
+  # Atspējo Rails STI mehānismu, lai kolonna "type" tiktu izmantota kā parasts datu lauks.
   self.inheritance_column = :_type_disabled
 
   belongs_to :user

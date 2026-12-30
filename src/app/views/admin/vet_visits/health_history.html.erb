@@ -1,14 +1,18 @@
 <div class="app-layout">
 
+  <%# Attēlo administratora sānjoslu. %>
   <%= render "shared/admin_sidebar" %>
 
   <main class="main-content health-history-page">
+    <%# Pievieno globālo meklēšanas lauku. %>
     <%= render "shared/global_search" %>
 
+    <%# Saite atgriešanai pie veterinārārsta apmeklējumu sadaļas. %>
     <%= link_to "← Atpakaļ uz vakcīnu katalogu",
                 admin_vet_visits_path,
                 class: "back-link" %>
 
+    <%# Lapas virsraksts un īss sadaļas apraksts. %>
     <header class="dashboard-header">
       <div>
         <p class="eyebrow">ADMINISTRATORA PANELIS</p>
@@ -20,14 +24,18 @@
       </div>
     </header>
 
+    <%# Pārbauda, vai sistēmā ir reģistrēti mājdzīvnieki. %>
     <% if @pets.any? %>
+      <%# Izveido atsevišķu sadaļu katram mājdzīvniekam. %>
       <% @pets.each do |pet| %>
         <section class="dashboard-section">
           <div class="section-heading">
             <div>
+              <%# Attēlo mājdzīvnieka vārdu un sugu. %>
               <h2>
                 <%= pet.name %> · <%= pet.species %>
               </h2>
+              <%# Norāda mājdzīvnieka īpašnieku. %>
               <p>
                 Īpašnieks:
                 <%= pet.user.first_name %>
@@ -35,24 +43,29 @@
               </p>
             </div>
 
+            <%# Saite uz konkrētā mājdzīvnieka profilu administratora panelī. %>
             <%= link_to "Mājdzīvnieka profils",
                         admin_pet_path(pet),
                         class: "admin-view-button" %>
           </div>
 
+          <%# Attēlo mājdzīvnieka vakcināciju vēsturi. %>
           <h3>Vakcinācijas</h3>
 
           <% if pet.vaccinations.any? %>
             <div class="vaccination-list">
+              <%# Izveido kartīti katrai reģistrētajai vakcinācijai. %>
               <% pet.vaccinations.each do |vaccination| %>
                 <div class="vaccination-card">
                   <div class="vaccination-info">
+                    <%# Vakcīnas nosaukums un vakcinācijas datums. %>
                     <h3><%= vaccination.vaccine.name %></h3>
                     <p>
                       Vakcinācijas datums:
                       <%= vaccination.vaccination_date.strftime("%d.%m.%Y") %>
                     </p>
 
+                    <%# Nākamās vakcinācijas datumu attēlo tikai tad, ja tas ir norādīts. %>
                     <% if vaccination.next_vaccination_date.present? %>
                       <p>
                         Nākamā vakcinācija:
@@ -61,6 +74,7 @@
                     <% end %>
                   </div>
 
+                  <%# Saite uz konkrētās vakcinācijas detalizēto informāciju. %>
                   <%= link_to "Apskatīt",
                               admin_vaccination_path(vaccination),
                               class: "admin-view-button" %>
@@ -68,28 +82,34 @@
               <% end %>
             </div>
           <% else %>
+            <%# Paziņojums, ja mājdzīvniekam nav reģistrētu vakcināciju. %>
             <p>Nav reģistrētu vakcināciju.</p>
           <% end %>
 
+          <%# Attēlo mājdzīvnieka veterinārārsta apmeklējumu vēsturi. %>
           <h3>Veterinārārsta apmeklējumi</h3>
 
           <% if pet.vet_visits.any? %>
             <div class="vaccination-list">
+              <%# Izveido kartīti katram veterinārārsta apmeklējumam. %>
               <% pet.vet_visits.each do |visit| %>
                 <div class="vaccination-card">
                   <div class="vaccination-info">
+                    <%# Attēlo klīnikas nosaukumu un apmeklējuma datumu. %>
                     <h3><%= visit.clinic %></h3>
                     <p>
                       Datums:
                       <%= visit.visit_date.strftime("%d.%m.%Y") %>
                     </p>
                     <p>Veterinārārsts: <%= visit.veterinarian %></p>
+                    <%# Ja diagnoze nav norādīta, attēlo paskaidrojošu tekstu. %>
                     <p>
                       Diagnoze:
                       <%= visit.diagnosis.presence || "Nav norādīta" %>
                     </p>
                   </div>
 
+                  <%# Saite uz konkrētā apmeklējuma detalizēto informāciju. %>
                   <%= link_to "Apskatīt",
                               admin_vet_visit_path(visit),
                               class: "admin-view-button" %>
@@ -97,19 +117,24 @@
               <% end %>
             </div>
           <% else %>
+            <%# Paziņojums, ja nav reģistrētu veterinārārsta apmeklējumu. %>
             <p>Nav reģistrētu veterinārārsta apmeklējumu.</p>
           <% end %>
 
+          <%# Attēlo mājdzīvniekam reģistrētos medikamentu lietošanas kursus. %>
           <h3>Medikamentu kursi</h3>
 
           <% if pet.medication_courses.any? %>
             <div class="vaccination-list">
+              <%# Izveido kartīti katram medikamentu kursam. %>
               <% pet.medication_courses.each do |course| %>
                 <div class="vaccination-card">
                   <div class="vaccination-info">
+                    <%# Attēlo medikamenta nosaukumu, devu un lietošanas biežumu. %>
                     <h3><%= course.medication.name %></h3>
                     <p>Deva: <%= course.dose %></p>
                     <p>Biežums: <%= course.frequency %></p>
+                    <%# Attēlo kursa sākuma un beigu datumu. %>
                     <p>
                       Periods:
                       <%= course.start_date.strftime("%d.%m.%Y") %>
@@ -118,6 +143,7 @@
                     </p>
                   </div>
 
+                  <%# Saite uz konkrētā medikamentu kursa detalizēto informāciju. %>
                   <%= link_to "Apskatīt",
                               admin_medication_course_path(course),
                               class: "admin-view-button" %>
@@ -125,11 +151,13 @@
               <% end %>
             </div>
           <% else %>
+            <%# Paziņojums, ja mājdzīvniekam nav reģistrētu medikamentu kursu. %>
             <p>Nav reģistrētu medikamentu kursu.</p>
           <% end %>
         </section>
       <% end %>
     <% else %>
+      <%# Attēlo paziņojumu, ja sistēmā vēl nav neviena mājdzīvnieka. %>
       <div class="empty-state">
         <h3>Sistēmā nav mājdzīvnieku</h3>
         <p>Veselības vēsture būs pieejama pēc mājdzīvnieku reģistrēšanas.</p>

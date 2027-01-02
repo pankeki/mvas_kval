@@ -10,6 +10,7 @@ class Admin::VaccinationsController < ApplicationController
 
     @upcoming_vaccinations = Vaccination
                                .includes(:pet, :vaccine, pet: :user)
+                               .latest_per_vaccine
                                .where("next_vaccination_date >= ?", Date.current)
                                .order(next_vaccination_date: :asc)
   end
@@ -20,7 +21,7 @@ class Admin::VaccinationsController < ApplicationController
   def destroy
     if @vaccination.destroy
       redirect_to admin_vaccinations_path,
-                  notice: "Vakcinācija veiksmīgi dzēsta!"
+                  notice: "Ieraksts veiksmīgi dzēsts"
     else
       redirect_to admin_vaccination_path(@vaccination),
                   alert: "Vakcināciju neizdevās dzēst."

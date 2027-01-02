@@ -1,6 +1,8 @@
 class VetVisit < ApplicationRecord
   belongs_to :pet
 
+  before_destroy :remove_unread_reminders
+
   has_many :vaccinations, dependent: :destroy
   has_many :medication_courses, dependent: :nullify
 
@@ -19,7 +21,7 @@ class VetVisit < ApplicationRecord
   validate :completed_visit_date_not_in_future
 
   after_update_commit :remove_unread_reminders,
-                      if: -> { saved_change_to_status? && status == "Noticis" }
+                      if: -> { saved_change_to_visit_date? || (saved_change_to_status? && status == "Noticis") }
 
   private
 
@@ -28,7 +30,7 @@ class VetVisit < ApplicationRecord
     return unless visit_date.present?
 
     if visit_date > Date.current
-      errors.add(:status, :cannot_be_completed_before_date)
+      errors.add(:base, :cannot_be_completed_before_date)
     end
   end
 

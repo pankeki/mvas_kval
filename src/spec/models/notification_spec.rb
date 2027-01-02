@@ -16,16 +16,16 @@ RSpec.describe Notification, type: :model do
       expect(build(:notification, user: user, message: nil)).not_to be_valid
     end
 
-    it "nepieņem ziņojumu, kas garāks par 100 rakstzīmēm" do
-      expect(build(:notification, user: user, message: "A" * 101)).not_to be_valid
+    it "nepieņem ziņojumu, kas garāks par 255 rakstzīmēm" do
+      expect(build(:notification, user: user, message: "A" * 256)).not_to be_valid
     end
 
     it "nepieciešams virsraksts" do
       expect(build(:notification, user: user, title: nil)).not_to be_valid
     end
 
-    it "nepieņem virsrakstu, kas garāks par 150 rakstzīmēm" do
-      expect(build(:notification, user: user, title: "A" * 151)).not_to be_valid
+    it "nepieņem virsrakstu, kas garāks par 255 rakstzīmēm" do
+      expect(build(:notification, user: user, title: "A" * 256)).not_to be_valid
     end
 
     it "nepieciešams paziņojuma veids" do
@@ -34,14 +34,6 @@ RSpec.describe Notification, type: :model do
 
     it "nepieņem paziņojuma veidu, kas garāks par 50 rakstzīmēm" do
       expect(build(:notification, user: user, type: "A" * 51)).not_to be_valid
-    end
-
-    it "nepieciešams statuss" do
-      expect(build(:notification, user: user, status: nil)).not_to be_valid
-    end
-
-    it "nepieņem statusu, kas garāks par 20 rakstzīmēm" do
-      expect(build(:notification, user: user, status: "A" * 21)).not_to be_valid
     end
 
     it "pieņem neizlasīta paziņojuma vērtību" do

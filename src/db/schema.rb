@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_182506) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_205547) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -74,10 +74,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_182506) do
     t.bigint "vaccination_id"
     t.bigint "vet_visit_id"
     t.bigint "medication_course_id"
-    t.string "title", limit: 150, null: false
+    t.string "title", limit: 255, null: false
     t.string "type", limit: 50, null: false
-    t.string "status", limit: 20, null: false
     t.datetime "sent_at"
+    t.date "event_date"
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
@@ -89,7 +89,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_182506) do
     t.string "gender", limit: 15
     t.date "birth_date"
     t.string "microchip_number", limit: 15
-    t.string "photo", limit: 250
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["microchip_number"], name: "index_pets_on_unique_microchip_number", unique: true, where: "((microchip_number IS NOT NULL) AND ((microchip_number)::text <> ''::text))"

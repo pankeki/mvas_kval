@@ -12,11 +12,17 @@ class User < ApplicationRecord
   # Pārbauda, vai lietotāja vārds ir norādīts un nepārsniedz 100 rakstzīmes.
   validates :first_name, presence: true, length: { maximum: 100 }
 
+  # Pārbauda, vai paroles garums nepārsniedz BCrypt 72 baitu ierobežojumu.
+  validate :password_must_fit_bcrypt, if: :password_required?
+
   # Pārbauda, vai lietotāja uzvārds ir norādīts un nepārsniedz 100 rakstzīmes.
   validates :last_name, presence: true, length: { maximum: 100 }
 
-  # Pārbauda, vai e-pasta adreses garums nepārsniedz 254 rakstzīmes.
-  validates :email, length: { maximum: 254 }
+  # Pārbauda, vai e-pasts ir norādīts, atbilst derīgam formātam un nepārsniedz 254 rakstzīmes.
+  validates :email,
+            presence: true,
+            length: { maximum: 254 },
+            format: { with: URI::MailTo::EMAIL_REGEXP }
 
   # Atļauj izmantot tikai divas lietotāju lomas – owner un admin.
   validates :role, inclusion: { in: %w[owner admin] }
@@ -42,5 +48,12 @@ class User < ApplicationRecord
   def set_default_role
     # Ja lietotājam nav norādīta loma, pēc noklusējuma piešķir owner lomu.
     self.role ||= "owner"
+  end
+
+  def password_must_fit_bcrypt
+    # Neļauj saglabāt paroli, kas pārsniedz BCrypt pieļaujamos 72 baitus.
+    if password.present? && password.bytesize > 72
+      errors.add(:password, "nedrīkst pārsniegt 72 baitus")
+    end
   end
 end

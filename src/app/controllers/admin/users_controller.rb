@@ -41,7 +41,7 @@ class Admin::UsersController < ApplicationController
     if @user.update(user_params)
       # Ja atjaunināšana ir veiksmīga, atver lietotāja informācijas lapu.
       redirect_to admin_user_path(@user),
-                  notice: "Lietotāja dati veiksmīgi atjaunināti!"
+                  notice: "Dati veiksmīgi atjaunināti"
     else
       # Ja atjaunināšana neizdodas, atkārtoti parāda rediģēšanas formu ar kļūdu paziņojumiem.
       render :edit, status: :unprocessable_entity
@@ -60,7 +60,7 @@ class Admin::UsersController < ApplicationController
     if @user.destroy
       # Ja dzēšana ir veiksmīga, atgriež administratoru lietotāju sarakstā.
       redirect_to admin_users_path,
-                  notice: "Lietotāja konts veiksmīgi dzēsts!"
+                  notice: "Ieraksts veiksmīgi dzēsts"
     else
       # Ja dzēšana neizdodas, parāda kļūdas paziņojumu.
       redirect_to admin_users_path,

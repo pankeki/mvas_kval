@@ -34,7 +34,7 @@ class Admin::VaccinesController < ApplicationController
     if @vaccine.save
       # Ja saglabāšana ir veiksmīga, atgriež administratoru vakcīnu sarakstā.
       redirect_to admin_vaccines_path,
-                  notice: "Vakcīna veiksmīgi pievienota!"
+                  notice: "Dati veiksmīgi saglabāti"
     else
       # Ja saglabāšana neizdodas, atkārtoti parāda pievienošanas formu ar kļūdu paziņojumiem.
       render :new, status: :unprocessable_entity
@@ -50,7 +50,7 @@ class Admin::VaccinesController < ApplicationController
     if @vaccine.update(vaccine_params)
       # Ja atjaunināšana ir veiksmīga, atver vakcīnas informācijas lapu.
       redirect_to admin_vaccine_path(@vaccine),
-                  notice: "Vakcīnas informācija veiksmīgi atjaunota!"
+                  notice: "Dati veiksmīgi atjaunināti"
     else
       # Ja atjaunināšana neizdodas, atkārtoti parāda rediģēšanas formu ar kļūdu paziņojumiem.
       render :edit, status: :unprocessable_entity
@@ -62,7 +62,7 @@ class Admin::VaccinesController < ApplicationController
     if @vaccine.destroy
       # Ja dzēšana ir veiksmīga, atgriež administratoru vakcīnu sarakstā.
       redirect_to admin_vaccines_path,
-                  notice: "Vakcīna veiksmīgi dzēsta!"
+                  notice: "Ieraksts veiksmīgi dzēsts"
     else
       # Ja dzēšana neizdodas, parāda kļūdas paziņojumu.
       redirect_to admin_vaccines_path,

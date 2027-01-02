@@ -36,7 +36,7 @@ lv:
       updated_not_active: "Tava parole ir veiksmīgi nomainīta."
 
     registrations:
-      destroyed: "Tavs konts ir veiksmīgi dzēsts."
+      destroyed: "Ieraksts veiksmīgi dzēsts."
       signed_up: "Laipni lūdzam! Tavs konts ir veiksmīgi izveidots."
       signed_up_but_inactive: "Tavs konts ir izveidots, bet vēl nav aktivizēts."
       signed_up_but_locked: "Tavs konts ir izveidots, bet ir bloķēts."

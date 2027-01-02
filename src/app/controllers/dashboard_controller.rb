@@ -10,6 +10,7 @@ class DashboardController < ApplicationController
     @upcoming_vaccinations = Vaccination
                                .includes(:pet, :vaccine)
                                .where(pet_id: pet_ids)
+                               .latest_per_vaccine
                                .where.not(next_vaccination_date: nil)
                                .where("next_vaccination_date >= ?", Date.current)
 

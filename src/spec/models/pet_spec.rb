@@ -16,12 +16,18 @@ RSpec.describe Pet, type: :model do
       expect(build(:pet, user: user, species: nil)).not_to be_valid
     end
 
-    it "nepieņem vārdu, kas garāks par 150 rakstzīmēm" do
-      expect(build(:pet, user: user, name: "A" * 151)).not_to be_valid
+    it "pieņem visas atļautās sugas" do
+      ["Suns", "Kaķis", "Cits"].each do |species|
+        expect(build(:pet, user: user, species: species)).to be_valid
+      end
     end
 
-    it "nepieņem sugu, kas garāka par 100 rakstzīmēm" do
-      expect(build(:pet, user: user, species: "A" * 101)).not_to be_valid
+    it "nepieņem neatļautu sugu" do
+      expect(build(:pet, user: user, species: "Putns")).not_to be_valid
+    end
+
+    it "nepieņem vārdu, kas garāks par 150 rakstzīmēm" do
+      expect(build(:pet, user: user, name: "A" * 151)).not_to be_valid
     end
 
     it "nepieņem šķirni, kas garāka par 100 rakstzīmēm" do
@@ -55,20 +61,38 @@ RSpec.describe Pet, type: :model do
     end
 
     it "nepieņem atkārtotu mikročipa numuru" do
-      create(:pet, user: user, microchip_number: "123456789")
+      create(:pet, user: user, microchip_number: "123456789012345")
 
       another_pet = build(
         :pet,
         user: user,
-        microchip_number: "123456789"
+        microchip_number: "123456789012345"
       )
 
       expect(another_pet).not_to be_valid
     end
 
-    it "nepieņem mikročipa numuru, kas garāks par 15 rakstzīmēm" do
+    it "pieņem mikročipa numuru ar tieši 15 cipariem" do
+      expect(
+        build(:pet, user: user, microchip_number: "123456789012345")
+      ).to be_valid
+    end
+
+    it "nepieņem mikročipa numuru ar mazāk nekā 15 cipariem" do
+      expect(
+        build(:pet, user: user, microchip_number: "12345678901234")
+      ).not_to be_valid
+    end
+
+    it "nepieņem mikročipa numuru, kas garāks par 15 cipariem" do
       expect(
         build(:pet, user: user, microchip_number: "1" * 16)
+      ).not_to be_valid
+    end
+
+    it "nepieņem mikročipa numuru, kurā ir burti" do
+      expect(
+        build(:pet, user: user, microchip_number: "12345678901234A")
       ).not_to be_valid
     end
 
@@ -78,13 +102,26 @@ RSpec.describe Pet, type: :model do
   end
 
   describe "attēla validācija" do
-    it "pieļauj attēlu ar attēla MIME tipu" do
+    it "pieļauj PNG attēlu" do
       pet = build(:pet, user: user)
 
       pet.image.attach(
         io: StringIO.new("test image"),
         filename: "pet.png",
         content_type: "image/png",
+        identify: false
+      )
+
+      expect(pet).to be_valid
+    end
+
+    it "pieļauj GIF attēlu" do
+      pet = build(:pet, user: user)
+
+      pet.image.attach(
+        io: StringIO.new("test image"),
+        filename: "pet.gif",
+        content_type: "image/gif",
         identify: false
       )
 

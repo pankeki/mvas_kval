@@ -118,7 +118,7 @@ class VetVisitController < ApplicationController
 
     # Pēc dzēšanas atgriež lietotāju apmeklējumu sarakstā.
     redirect_to vet_visits_path,
-                notice: "Veterinārārsta apmeklējums veiksmīgi dzēsts!"
+                notice: "Ieraksts veiksmīgi dzēsts"
   end
 
   private

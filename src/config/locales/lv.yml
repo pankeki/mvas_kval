@@ -25,7 +25,7 @@ lv:
         breed: "Šķirne"
         gender: "Dzimums"
         birth_date: "Dzimšanas datums"
-        microchip_number: "Mikroshēmas numurs"
+        microchip_number: "Mikročipa numurs"
         image: "Attēls"
 
       vaccine:
@@ -88,7 +88,7 @@ lv:
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
             email:
               invalid: "nav derīga e-pasta adrese"
-              taken: "jau tiek izmantots"
+              taken: "jau ir reģistrēts"
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
             password:
               blank: "nedrīkst būt tukša"
@@ -110,7 +110,7 @@ lv:
               inclusion: "nav atļauta vērtība"
             microchip_number:
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
-              taken: "jau tiek izmantots"
+              taken: "jau ir reģistrēts"
             birth_date:
               in_future: "nedrīkst būt nākotnē"
             image:
@@ -133,7 +133,6 @@ lv:
             visit_date:
               blank: "nedrīkst būt tukšs"
             status:
-              cannot_be_completed_before_date: "nevar atzīmēt kā notikušu pirms tā norises datuma."
               blank: "nedrīkst būt tukšs"
               inclusion: "nav atļauts"
             veterinarian:
@@ -146,12 +145,14 @@ lv:
               too_long: "ir pārāk gara (maksimums %{count} rakstzīmes)"
             notes:
               too_long: "ir pārāk garas (maksimums %{count} rakstzīmes)"
+            base:
+              cannot_be_completed_before_date: "Apmeklējumu nevar atzīmēt kā notikušu pirms tā norises datuma."
 
         vaccine:
           attributes:
             name:
               blank: "nedrīkst būt tukšs"
-              taken: "ar šādu nosaukumu jau eksistē"
+              taken: "jau ir reģistrēts"
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
             description:
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
@@ -160,7 +161,7 @@ lv:
           attributes:
             name:
               blank: "nedrīkst būt tukšs"
-              taken: "ar šādu nosaukumu jau eksistē"
+              taken: "jau ir reģistrēts"
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
             description:
               too_long: "ir pārāk garš (maksimums %{count} rakstzīmes)"
@@ -178,7 +179,7 @@ lv:
             notes:
               too_long: "ir pārāk garas (maksimums %{count} rakstzīmes)"
             end_date:
-              before_start_date: "nedrīkst būt pirms sākuma datuma"
+              before_start_date: "nedrīkst būt agrāks par sākuma datumu"
 
         notification:
           attributes:

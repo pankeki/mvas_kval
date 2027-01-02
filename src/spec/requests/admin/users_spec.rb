@@ -27,7 +27,7 @@ RSpec.describe "Administratora lietotāju pārvaldība", type: :request do
       expect(User.exists?(admin_id)).to be(true)
     end
 
-    it "neļauj administratoram dzēst cita administratora kontu" do
+    it "ļauj administratoram dzēst cita administratora kontu, ja sistēmā paliek cits administrators" do
       sign_in admin
       another_admin = create(:user, role: "admin")
       another_admin_id = another_admin.id

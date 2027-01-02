@@ -25,7 +25,7 @@ class Admin::MedicationCoursesController < ApplicationController
     if @medication_course.destroy
       # Ja dzēšana ir veiksmīga, atgriež administratoru kursu sarakstā.
       redirect_to admin_medication_courses_path,
-                  notice: "Medikamenta kurss veiksmīgi dzēsts!"
+                  notice: "Ieraksts veiksmīgi dzēsts"
     else
       # Ja dzēšana neizdodas, atgriež administratoru konkrētā kursa lapā un parāda kļūdas paziņojumu.
       redirect_to admin_medication_course_path(@medication_course),

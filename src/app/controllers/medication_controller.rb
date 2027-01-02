@@ -45,7 +45,7 @@ class MedicationController < ApplicationController
     @medication_course.vet_visit = vet_visit
 
     if @medication_course.save
-      redirect_to medications_path, notice: "Medikaments veiksmīgi saglabāts!"
+      redirect_to medications_path, notice: "Dati veiksmīgi saglabāti"
     else
       render :new, status: :unprocessable_entity
     end
@@ -74,7 +74,7 @@ class MedicationController < ApplicationController
     if @medication_course.update(
       medication_course_params.merge(pet: pet, vet_visit: vet_visit)
     )
-      redirect_to medications_path, notice: "Medikaments veiksmīgi atjaunināts!"
+      redirect_to medications_path, notice: "Dati veiksmīgi atjaunināti"
     else
       render :edit, status: :unprocessable_entity
     end
@@ -84,7 +84,7 @@ class MedicationController < ApplicationController
     @medication_course.destroy
 
     redirect_to medications_path,
-                notice: "Medikamenta kurss veiksmīgi dzēsts!"
+                notice: "Ieraksts veiksmīgi dzēsts"
   end
 
   private

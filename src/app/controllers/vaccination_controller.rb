@@ -4,7 +4,6 @@ class VaccinationController < ApplicationController
   def index
     pet_ids = current_user.pets.select(:id)
 
-    # Ieraksti tiek sakārtoti pēc vakcinācijas datuma, sākot ar jaunākajiem.
     @vaccinations = Vaccination
                       .includes(:pet, :vaccine)
                       .where(pet_id: pet_ids)
@@ -16,10 +15,16 @@ class VaccinationController < ApplicationController
                                 .where("vaccination_date <= ?", Date.current)
                                 .count
 
-    @upcoming_vaccinations = @vaccinations
-                               .where.not(next_vaccination_date: nil)
+    # vecie ieraksti, kuriem jau ir jaunāka vakcinācija, netiek ņemti
+    latest = @vaccinations.latest_per_vaccine
+
+    @upcoming_vaccinations = latest
                                .where("next_vaccination_date >= ?", Date.current)
-                               .order(:next_vaccination_date)
+                               .reorder(:next_vaccination_date)
+
+    @overdue_vaccinations = latest
+                              .where("next_vaccination_date < ?", Date.current)
+                              .reorder(:next_vaccination_date)
   end
 
   def new
@@ -63,15 +68,9 @@ class VaccinationController < ApplicationController
 
     @vaccination.errors.add(:pet, "nav atrasts vai tev nepieder") unless pet
     @vaccination.errors.add(:vaccine, "nav atrasta") unless vaccine
-    @vaccination.errors.add(:vet_visit, "nav atrasts vai tev nepieder") unless vet_visit
 
-    # Pārbauda, vai veterinārārsta apmeklējums ir saistīts ar izvēlēto mājdzīvnieku.
-    if pet && vet_visit && pet.id != vet_visit.pet_id
-      # Pievieno kļūdas paziņojumu, ja izvēlētais apmeklējums pieder citam mājdzīvniekam.
-      @vaccination.errors.add(
-        :vet_visit,
-        "jābūt saistītam ar izvēlēto mājdzīvnieku"
-      )
+    unless vet_visit && (pet.nil? || vet_visit.pet_id == pet.id)
+      @vaccination.errors.add(:base, "Izvēlētais veterinārārsta apmeklējums neatbilst izvēlētajam mājdzīvniekam.")
     end
 
     # Ja ir atrastas kļūdas, atkārtoti ielādē formas izvēlnēm nepieciešamos datus un parāda vakcinācijas rediģēšanas formu.
@@ -83,7 +82,7 @@ class VaccinationController < ApplicationController
     elsif @vaccination.save
       # Pēc veiksmīgas saglabāšanas atgriež lietotāju vakcināciju sarakstā.
       redirect_to vaccinations_path,
-                  notice: "Vakcinācija veiksmīgi atjaunināta!"
+                  notice: "Dati veiksmīgi atjaunināti"
 
       # Ja saglabāšana neizdodas, atkārtoti ielādē formas datus un parāda rediģēšanas formu ar kļūdu paziņojumiem.
     else
@@ -122,14 +121,9 @@ class VaccinationController < ApplicationController
     # vai lietotājam nav tiesību tam piekļūt.
     @vaccination.errors.add(:pet, "nav atrasts vai tev nepieder") unless pet
     @vaccination.errors.add(:vaccine, "nav atrasta") unless vaccine
-    @vaccination.errors.add(:vet_visit, "nav atrasts vai tev nepieder") unless vet_visit
 
-    # Pārbauda, vai veterinārārsta apmeklējums ir saistīts ar izvēlēto mājdzīvnieku.
-    if pet && vet_visit && pet.id != vet_visit.pet_id
-      @vaccination.errors.add(
-        :vet_visit,
-        "jābūt saistītam ar izvēlēto mājdzīvnieku"
-      )
+    unless vet_visit && (pet.nil? || vet_visit.pet_id == pet.id)
+      @vaccination.errors.add(:base, "Izvēlētais veterinārārsta apmeklējums neatbilst izvēlētajam mājdzīvniekam.")
     end
 
     # Ja ir atrastas kļūdas, ielādē formas izvēlnēm nepieciešamos datus un atkārtoti parāda vakcinācijas pievienošanas formu.
@@ -141,7 +135,7 @@ class VaccinationController < ApplicationController
     elsif @vaccination.save
       # Pēc veiksmīgas saglabāšanas atgriež lietotāju vakcināciju sarakstā.
       redirect_to vaccinations_path,
-                  notice: "Vakcinācija veiksmīgi pievienota!"
+                  notice: "Dati veiksmīgi saglabāti"
 
       # Ja saglabāšana neizdodas, atkārtoti ielādē formas datus un parāda formu ar kļūdu paziņojumiem.
     else
@@ -162,7 +156,7 @@ class VaccinationController < ApplicationController
 
     # Pēc dzēšanas atgriež lietotāju vakcināciju sarakstā.
     redirect_to vaccinations_path,
-                notice: "Vakcinācija veiksmīgi dzēsta!"
+                notice: "Ieraksts veiksmīgi dzēsts"
   end
 
   private

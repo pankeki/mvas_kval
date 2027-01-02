@@ -35,6 +35,16 @@ RSpec.describe Vaccination, type: :model do
              )).not_to be_valid
     end
 
+    it "pieņem vakcinācijas datumu nākotnē" do
+      expect(build(
+               :vaccination,
+               pet: pet,
+               vaccine: vaccine,
+               vet_visit: vet_visit,
+               vaccination_date: Date.current + 1.day
+             )).to be_valid
+    end
+
     it "pieņem nākamo vakcinācijas datumu, kas ir vēlāk" do
       expect(build(
                :vaccination,

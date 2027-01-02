@@ -5,7 +5,6 @@ FactoryBot.define do
     read { false }
     title { "Atgādinājums" }
     type { "vaccination" }
-    status { "sent" }
     sent_at { Time.current }
   end
 end

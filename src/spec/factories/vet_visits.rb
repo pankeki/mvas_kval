@@ -8,5 +8,6 @@ FactoryBot.define do
     diagnosis { "Testa diagnoze" }
     treatment { "Testa ārstēšana" }
     notes { "Testa piezīmes" }
+    status { visit_date.present? && visit_date > Date.current ? "Plānots" : "Noticis" }
   end
 end

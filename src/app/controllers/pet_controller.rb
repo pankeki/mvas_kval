@@ -20,7 +20,7 @@ class PetController < ApplicationController
     @pet = current_user.pets.build(pet_params)
 
     if @pet.save
-      redirect_to pets_path, notice: "Mājdzīvnieks veiksmīgi pievienots!"
+      redirect_to pets_path, notice: "Dati veiksmīgi saglabāti"
     else
       render :new, status: :unprocessable_entity
     end
@@ -34,7 +34,7 @@ class PetController < ApplicationController
 
   def update
     if @pet.update(pet_params)
-      redirect_to pet_path(@pet), notice: "Mājdzīvnieka informācija veiksmīgi atjaunināta!"
+      redirect_to pet_path(@pet), notice: "Dati veiksmīgi atjaunināti"
     else
       render :edit, status: :unprocessable_entity
     end
@@ -42,7 +42,7 @@ class PetController < ApplicationController
 
   def destroy
     if @pet.destroy
-      redirect_to pets_path, notice: "Mājdzīvnieks veiksmīgi dzēsts!"
+      redirect_to pets_path, notice: "Ieraksts veiksmīgi dzēsts"
     else
       redirect_to pet_path(@pet), alert: "Mājdzīvnieku nevar izdzēst."
     end

@@ -112,6 +112,71 @@
     <section class="dashboard-section">
       <div class="section-heading">
         <div>
+          <h2>Nokavētās vakcinācijas</h2>
+          <p>
+            Kopā: <%= @overdue_vaccinations.count %> nokavētas vakcinācijas
+          </p>
+        </div>
+      </div>
+
+      <div class="vaccination-list">
+        <% if @overdue_vaccinations.any? %>
+          <% @overdue_vaccinations.each do |vaccination| %>
+            <div class="vaccination-card">
+              <div class="vaccination-icon">
+                <% if vaccination.pet.image.attached? %>
+                  <%= image_tag vaccination.pet.image,
+                                alt: vaccination.pet.name,
+                                class: "vaccination-pet-photo" %>
+                <% else %>
+                  <%= vaccination.pet.species == "Kaķis" ? "🐱" :
+                        vaccination.pet.species == "Suns" ? "🐶" : "🐾" %>
+                <% end %>
+              </div>
+
+              <div class="vaccination-info">
+            <span class="pet-type">
+              <%= vaccination.pet.name.upcase %>
+              · <%= vaccination.pet.species.upcase %>
+            </span>
+
+                <h3><%= vaccination.vaccine.name %></h3>
+
+                <p>
+                  Nākamā vakcinācija bija paredzēta:
+                  <%= vaccination.next_vaccination_date.strftime("%d.%m.%Y") %>
+                </p>
+
+                <p><strong>Vakcinācija ir nokavēta.</strong></p>
+              </div>
+
+              <%= link_to "Rediģēt",
+                          edit_vaccination_path(vaccination),
+                          class: "cancel-button" %>
+
+              <%= button_to "Dzēst",
+                            vaccination_path(vaccination),
+                            method: :delete,
+                            class: "delete-button",
+                            form: {
+                              data: {
+                                turbo_confirm: "Vai tiešām vēlies dzēst šo vakcināciju?"
+                              }
+                            } %>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="empty-state">
+            <h3>Nav nokavētu vakcināciju</h3>
+            <p>Visas vakcinācijas ir veiktas vai vēl nav pienācis to termiņš.</p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <div>
           <h2>Vakcināciju vēsture</h2>
           <p>Visu mājdzīvnieku reģistrētās vakcinācijas.</p>
         </div>

@@ -31,7 +31,7 @@ module Admin
       if @medication.save
         # Ja saglabāšana ir veiksmīga, atver pievienotā medikamenta informācijas lapu.
         redirect_to admin_medication_path(@medication),
-                    notice: "Medikaments veiksmīgi pievienots."
+                    notice: "Dati veiksmīgi saglabāti"
       else
         # Ja saglabāšana neizdodas, atkārtoti parāda pievienošanas formu ar kļūdu paziņojumiem.
         render :new, status: :unprocessable_entity
@@ -47,7 +47,7 @@ module Admin
       if @medication.update(medication_params)
         # Ja atjaunināšana ir veiksmīga, atver medikamenta informācijas lapu.
         redirect_to admin_medication_path(@medication),
-                    notice: "Medikaments veiksmīgi atjaunināts."
+                    notice: "Dati veiksmīgi atjaunināti"
       else
         # Ja atjaunināšana neizdodas, atkārtoti parāda rediģēšanas formu ar kļūdu paziņojumiem.
         render :edit, status: :unprocessable_entity
@@ -59,7 +59,7 @@ module Admin
       if @medication.destroy
         # Ja dzēšana ir veiksmīga, atgriež administratoru medikamentu sarakstā.
         redirect_to admin_medications_path,
-                    notice: "Medikaments veiksmīgi dzēsts."
+                    notice: "Ieraksts veiksmīgi dzēsts"
       else
         # Ja medikamentu nevar dzēst, atgriež tā informācijas lapā un parāda kļūdas paziņojumu.
         redirect_to admin_medication_path(@medication),

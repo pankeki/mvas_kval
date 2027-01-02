@@ -4,7 +4,14 @@ RSpec.describe VaccinationReminderService, type: :service do
   let(:user) { create(:user) }
   let(:pet) { create(:pet, user: user) }
   let(:vaccine) { create(:vaccine) }
-  let(:vet_visit) { create(:vet_visit, pet: pet) }
+  let(:vet_visit) do
+    create(
+      :vet_visit,
+      pet: pet,
+      visit_date: Date.current - 2.days,
+      status: "Noticis"
+    )
+  end
 
   let!(:vaccination) do
     create(

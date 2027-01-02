@@ -15,7 +15,7 @@ class Admin::NotificationsController < ApplicationController
   def destroy
     if @notification.destroy
       redirect_to admin_notifications_path,
-                  notice: "Paziņojums veiksmīgi dzēsts!"
+                  notice: "Ieraksts veiksmīgi dzēsts"
     else
       redirect_to admin_notification_path(@notification),
                   alert: "Paziņojumu neizdevās dzēst."
